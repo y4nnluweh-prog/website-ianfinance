@@ -543,7 +543,7 @@
         }
 
         formStatus.className = 'form-status is-ok';
-        formStatus.textContent = 'Saran berhasil dikirim ke @IANFintechNotifyBot. Terima kasih atas masukannya.';
+        formStatus.textContent = 'Permintaan saran berhasil diterima server. Terima kasih atas masukannya.';
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status is-err';
