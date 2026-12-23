@@ -7,9 +7,15 @@ export async function apiRequest(session, path, options = {}) {
     ...(options.headers || {}),
   };
   const res = await fetch(url, { ...options, headers, cache: 'no-store' });
-  const data = await res.json().catch(() => ({}));
+  const raw = await res.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch { data = { error: raw.slice(0, 240) }; }
   if (!res.ok) {
-    const err = new Error(data.error || `HTTP ${res.status}`);
+    let message = data.error || `HTTP ${res.status}`;
+    if (res.status === 404 && path.startsWith('/api/admin/media')) {
+      message = 'Endpoint upload media tidak ditemukan pada Worker aktif. Deploy ulang backend/worker/admin-api-worker.js versi 3.5.0 ke Worker ian-fintech-admin-api, lalu coba lagi.';
+    }
+    const err = new Error(message);
     err.status = res.status;
     throw err;
   }
