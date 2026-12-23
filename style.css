@@ -1048,3 +1048,11 @@ article[tabindex="0"]:focus-visible {
     background: rgba(255, 255, 255, 0.94);
   }
 }
+
+
+@media (max-width: 420px) {
+  .iphone-screen { height: 540px; }
+  .float-glass { font-size: 0.72rem; padding: 6px 11px; }
+  .pad-card { padding: 18px; }
+  .cta-glass { padding: 28px 18px; }
+}
