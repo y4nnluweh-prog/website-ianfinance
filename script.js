@@ -2,6 +2,69 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pastikan gambar galeri yang belum ada langsung menampilkan fallback tanpa ikon rusak
+  document.querySelectorAll('.shot-frame img').forEach((img) => {
+    const fallback = img.nextElementSibling;
+    const showFallback = () => {
+      img.hidden = true;
+      if (fallback) fallback.hidden = false;
+    };
+    const showImage = () => {
+      img.hidden = false;
+      if (fallback) fallback.hidden = true;
+    };
+
+    img.addEventListener('error', showFallback);
+    img.addEventListener('load', showImage);
+
+    if (img.complete) {
+      if (img.naturalWidth === 0) showFallback();
+      else showImage();
+    }
+  });
+
+  // Dynamic iPhone Mockup: jam real-time, Dynamic Island interaktif, & toggle Live/Preview
+  const iphoneTime = document.getElementById('iphoneTime');
+  const dynamicIsland = document.getElementById('dynamicIsland');
+  const liveDemoFrame = document.getElementById('liveDemoFrame');
+  const demoFallback = document.getElementById('demoFallback');
+  const demoModeToggle = document.getElementById('demoModeToggle');
+
+  const updateIphoneClock = () => {
+    if (!iphoneTime) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    iphoneTime.textContent = `${hh}:${mm}`;
+  };
+  updateIphoneClock();
+  setInterval(updateIphoneClock, 30000);
+
+  if (dynamicIsland) {
+    dynamicIsland.addEventListener('click', () => {
+      const expanded = dynamicIsland.classList.toggle('is-expanded');
+      dynamicIsland.setAttribute('aria-expanded', String(expanded));
+    });
+  }
+
+  let showingFallback = false;
+  const setDemoView = (fallbackMode) => {
+    showingFallback = fallbackMode;
+    if (liveDemoFrame) liveDemoFrame.hidden = fallbackMode;
+    if (demoFallback) demoFallback.hidden = !fallbackMode;
+    if (demoModeToggle) {
+      demoModeToggle.textContent = fallbackMode ? 'Muat Live' : 'Ringkasan';
+    }
+  };
+
+  if (demoModeToggle) {
+    setDemoView(false);
+    demoModeToggle.addEventListener('click', () => {
+      setDemoView(!showingFallback);
+    });
+  }
+
   const counters = document.querySelectorAll('[data-target]');
 
   const animateCounter = (el) => {
@@ -240,7 +303,7 @@
   // Progress bar scroll + compact navbar + parallax halus pada hero stage
   const navGlass = document.querySelector('.nav-glass');
   const heroStage = document.querySelector('.hero-stage');
-  const phoneGlass = document.querySelector('.phone-glass');
+  const iphoneMockup = document.getElementById('iphoneMockup');
   const noteTop = document.querySelector('.note-top');
   const noteBottom = document.querySelector('.note-bottom');
 
@@ -273,7 +336,7 @@
       const phoneOffset = (progress * -10).toFixed(1);
       const badgeOffset = (progress * -14).toFixed(1);
 
-      if (phoneGlass) phoneGlass.style.setProperty('--phone-y', `${phoneOffset}px`);
+      if (iphoneMockup) iphoneMockup.style.setProperty('--phone-y', `${phoneOffset}px`);
       if (noteTop) noteTop.style.setProperty('--badge-y', `${badgeOffset}px`);
       if (noteBottom) noteBottom.style.setProperty('--badge-y', `${badgeOffset}px`);
     }
@@ -368,7 +431,7 @@
   // Efek pantulan cahaya lembut (specular glare) di kartu Liquid Glass
   if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     const glassTargets = document.querySelectorAll(
-      '.glass-card, .phone-glass, .cta-glass, .nav-glass, .drawer-glass'
+      '.glass-card, .cta-glass, .nav-glass, .drawer-glass'
     );
 
     glassTargets.forEach((card) => {
