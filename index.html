@@ -18,7 +18,7 @@
     <span class="blob blob-4"></span>
   </div>
 
-  <!-- Navbar Pill Liquid Glass -->
+  <!-- Navbar Pill Liquid Glass + Drawer Menu -->
   <header class="nav-wrap">
     <nav class="nav-glass" aria-label="Navigasi utama">
       <a href="#top" class="brand">
@@ -26,38 +26,51 @@
         <span>IAN Finance</span>
       </a>
       <div class="nav-links">
+        <a href="#fitur">Fitur</a>
         <a href="#alur">Cara Pakai</a>
-        <a href="#fitur">Isinya</a>
-        <a href="#bot">Bot Telegram</a>
+        <a href="#layar">Layar</a>
+        <a href="#akses">Akses Gratis</a>
         <a href="#faq">Tanya Jawab</a>
+        <a href="#kontak">Kontak</a>
       </div>
-      <a href="#mulai" class="btn btn-ink btn-sm">Coba Demo</a>
+      <button type="button" class="btn btn-ink btn-sm" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        Menu
+      </button>
     </nav>
+
+    <aside class="drawer-glass" id="mobileDrawer" hidden aria-label="Menu navigasi">
+      <a href="#fitur">Fitur</a>
+      <a href="#alur">Cara Pakai</a>
+      <a href="#layar">Layar</a>
+      <a href="#akses">Akses Gratis</a>
+      <a href="#faq">Tanya Jawab</a>
+      <a href="#kontak">Kontak</a>
+    </aside>
   </header>
 
   <main id="top">
     <!-- Hero -->
     <section class="hero container">
       <div class="hero-copy">
-        <span class="pill-sticker">Gratis • Tanpa Langganan</span>
-        <h1>Catat jajan &amp; struk biar <span>nggak lupa</span>.</h1>
+        <span class="pill-sticker">Web &amp; APK • Sinkron @IANFintechBot</span>
+        <h1>Semua yang kamu butuh, <span>di satu layar</span>.</h1>
         <p class="lead">
           Web app &amp; APK buatan pribadi buat nyatet duit masuk-keluar bareng bot Telegram.
-          Data disimpen di HP sendiri, nggak ada fitur yang dikunci atau disuruh bayar.
+          Data disimpen di HP sendiri, tanpa paket terkunci atau tagihan bulanan.
         </p>
         <div class="hero-cta">
-          <a href="#mulai" class="btn btn-glass-tint">Buka Demo Web</a>
-          <a href="#mulai" class="btn btn-white">Download APK</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-glass-tint">Buka Demo Fullscreen</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white">Halaman Aplikasi</a>
         </div>
         <div class="mini-chips">
           <span>12 Kategori</span>
-          <span>Bisa Offline</span>
-          <span>Backup JSON</span>
+          <span>PIN 6 Digit + Sidik Jari</span>
+          <span>Offline Ready</span>
         </div>
       </div>
 
       <div class="hero-stage" aria-label="Pratinjau tampilan aplikasi">
-        <div class="float-glass note-top">✨ Struk langsung kebaca</div>
+        <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
         <div class="phone-glass">
           <div class="phone-head">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -80,7 +93,7 @@
             <b>+Rp 500.000</b>
           </div>
         </div>
-        <div class="float-glass note-bottom">🤖 Sinkron @IANFintechBot</div>
+        <div class="float-glass note-bottom">🔒 PIN &amp; Biometrik aktif</div>
       </div>
     </section>
 
@@ -97,6 +110,104 @@
       <div class="glass-card strip-card tint-sky">
         <strong data-target="100">0</strong>
         <span>% gratis, tanpa iklan</span>
+      </div>
+      <div class="glass-card strip-card tint-mint">
+        <strong data-target="3">0</strong>
+        <span>Jalur: Web, APK, Bot</span>
+      </div>
+    </section>
+
+    <!-- Fitur Nyata -->
+    <section id="fitur" class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-sky">Isi Proyek</span>
+        <h2>Semua kebuka dari awal, nggak ada paket pro</h2>
+        <p class="sublead">Tiap layar fokus ke satu hal: kasih jawaban cepat tanpa muter-muter menu.</p>
+      </div>
+      <div class="bento-layout">
+        <article class="glass-card pad-card bento-wide" id="bot">
+          <div>
+            <h3>Nyambung ke @IANFintechBot</h3>
+            <p>
+              Males buka aplikasi? Chat aja di Telegram. Antrean catatan bakal langsung
+              masuk begitu kamu buka IAN Finance.
+            </p>
+          </div>
+          <div class="chat-preview">
+            <div class="bubble user">Kopi susu 18rb</div>
+            <div class="bubble bot">Oke, masuk! Jajan / Ngemil • Rp 18.000 ✅</div>
+          </div>
+        </article>
+        <article class="glass-card pad-card tint-mint">
+          <h3>Data di HP sendiri</h3>
+          <p>Disimpan lokal pakai IndexedDB. Ada kunci PIN 6 digit dan opsi sidik jari biar aman.</p>
+        </article>
+        <article class="glass-card pad-card tint-yellow">
+          <h3>Jalan walau offline</h3>
+          <p>Nggak ada sinyal tetep bisa nyatet. Pas online lagi, sinkronan dari bot langsung nyusul.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 Pilar -->
+    <section class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-yellow">Kenapa Bertahan</span>
+        <h2>Tiga hal yang nggak dikompromiin</h2>
+      </div>
+      <div class="grid-3">
+        <article class="glass-card pad-card">
+          <span class="step-badge">3s</span>
+          <h3>Kejelasan</h3>
+          <p>Satu tampilan buat cek sisa uang hari ini tanpa buka banyak tab.</p>
+          <ul class="check-list">
+            <li>Grafik &amp; kategori jelas</li>
+            <li>Pengingat jatuh tempo</li>
+            <li>Backup &amp; restore JSON</li>
+          </ul>
+        </article>
+        <article class="glass-card pad-card">
+          <span class="step-badge">0.4s</span>
+          <h3>Kecepatan</h3>
+          <p>Tetap bisa nyatet walau sinyal hilang, sinkron nyusul pas online.</p>
+          <ul class="check-list">
+            <li>Simpan lokal IndexedDB</li>
+            <li>Scan struk otomatis</li>
+            <li>Laporan PDF siap cetak</li>
+          </ul>
+        </article>
+        <article class="glass-card pad-card">
+          <span class="step-badge">0</span>
+          <h3>Kendali Data</h3>
+          <p>Catatan pribadi tetap di perangkatmu, bukan dijual ke pihak ketiga.</p>
+          <ul class="check-list">
+            <li>Kunci PIN 6 digit</li>
+            <li>Dukungan sidik jari</li>
+            <li>Export kapan saja</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Isi Layar -->
+    <section id="layar" class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-sky">Isi Layar</span>
+        <h2>Dirancang layar demi layar</h2>
+      </div>
+      <div class="grid-3">
+        <article class="glass-card pad-card tint-mint">
+          <h3>Overview</h3>
+          <p>Saldo aktif, pemasukan, pengeluaran hari ini, dan jam analog di beranda.</p>
+        </article>
+        <article class="glass-card pad-card tint-yellow">
+          <h3>Insights</h3>
+          <p>Porsi 12 kategori biar kelihatan pos mana yang paling cepat habis.</p>
+        </article>
+        <article class="glass-card pad-card tint-sky">
+          <h3>Goals &amp; Cicilan</h3>
+          <p>Pantau tabungan, utang/cicilan, servis kendaraan, dan jadwal tagihan.</p>
+        </article>
       </div>
     </section>
 
@@ -125,33 +236,49 @@
       </div>
     </section>
 
-    <!-- Fitur Nyata -->
-    <section id="fitur" class="container section">
+    <!-- Akses Gratis -->
+    <section id="akses" class="container section">
       <div class="section-head">
-        <span class="pill-sticker tint-sky">Isi Proyek</span>
-        <h2>Semua kebuka dari awal, nggak ada paket pro</h2>
+        <span class="pill-sticker tint-yellow">Tanpa Paket Berbayar</span>
+        <h2>Semua jalur akses terbuka gratis</h2>
       </div>
-      <div class="bento-layout">
-        <article class="glass-card pad-card bento-wide" id="bot">
-          <div>
-            <h3>Nyambung ke @IANFintechBot</h3>
-            <p>
-              Males buka aplikasi? Chat aja di Telegram. Antrean catatan bakal langsung
-              masuk begitu kamu buka IAN Finance.
-            </p>
-          </div>
-          <div class="chat-preview">
-            <div class="bubble user">Kopi susu 18rb</div>
-            <div class="bubble bot">Oke, masuk! Jajan / Ngemil • Rp 18.000 ✅</div>
-          </div>
+      <div class="grid-3">
+        <article class="glass-card pad-card">
+          <h3>Demo Web</h3>
+          <p class="price-free">Gratis</p>
+          <p>Coba alur dashboard, scan struk, dan laporan tanpa instal apa pun.</p>
         </article>
         <article class="glass-card pad-card tint-mint">
-          <h3>Data di HP sendiri</h3>
-          <p>Disimpan lokal pakai IndexedDB. Ada kunci PIN 6 digit dan opsi sidik jari biar aman.</p>
+          <h3>APK Android</h3>
+          <p class="price-free">Gratis</p>
+          <p>Mode aplikasi penuh di HP dengan penyimpanan lokal &amp; notifikasi.</p>
         </article>
-        <article class="glass-card pad-card tint-yellow">
-          <h3>Jalan walau offline</h3>
-          <p>Nggak ada sinyal tetep bisa nyatet. Pas online lagi, sinkronan dari bot langsung nyusul.</p>
+        <article class="glass-card pad-card tint-sky">
+          <h3>Bot Telegram</h3>
+          <p class="price-free">Gratis</p>
+          <p>Kirim catatan cepat ke @IANFintechBot lalu tarik ke antrean aplikasi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Catatan Pakai -->
+    <section class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-sky">Catatan Pakai</span>
+        <h2>Dipakai buat rutinitas harian</h2>
+      </div>
+      <div class="grid-3">
+        <article class="glass-card pad-card">
+          <p>"Enak buat rekap belanja toko &amp; jajan harian tanpa harus buka Excel di laptop."</p>
+          <strong>Rizky • Bisnis Ritel</strong>
+        </article>
+        <article class="glass-card pad-card">
+          <p>"Foto struk langsung kebaca kategorinya, jadi akhir bulan nggak kaget lihat total."</p>
+          <strong>Nadia • Mahasiswa</strong>
+        </article>
+        <article class="glass-card pad-card">
+          <p>"Backup JSON-nya bikin tenang kalau ganti browser atau bersihin cache HP."</p>
+          <strong>Dimas • Freelancer</strong>
         </article>
       </div>
     </section>
@@ -184,16 +311,49 @@
         <h2>Langsung cobain aja</h2>
         <p>Pilih mau buka versi demo di browser atau cek repo GitHub-nya.</p>
         <div class="hero-cta center">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-ink">Buka Demo Fullscreen</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-ink">Buka Demo Fullscreen</a>
           <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white">Lihat Repo GitHub</a>
         </div>
       </div>
     </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-mint">Kontak</span>
+        <h2>Kirim masukan atau laporan bug</h2>
+      </div>
+      <form class="glass-card pad-card contact-form" id="contactForm">
+        <label>
+          <span>Nama</span>
+          <input type="text" name="name" placeholder="Nama kamu" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="nama@email.com" required />
+        </label>
+        <label>
+          <span>Pesan</span>
+          <textarea name="message" rows="4" placeholder="Tulis saran fitur atau kendala..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-ink">Kirim Pesan</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="container footer">
-    <span>© 2026 IAN Finance • Soft Neo-Brutalism &amp; Liquid Glass</span>
-    <a href="#top">Balik ke atas ↑</a>
+    <div class="footer-col">
+      <strong>IAN Finance</strong>
+      <span>© 2026 IAN Finance • Soft Neo-Brutalism &amp; Liquid Glass</span>
+    </div>
+    <div class="footer-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#layar">Layar</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/y4nnluweh-prog/website-ianfinance">GitHub</a>
+      <a href="#top">Balik ke atas ↑</a>
+    </div>
   </footer>
 
   <script src="script.js"></script>
