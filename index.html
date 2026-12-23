@@ -90,9 +90,9 @@
         </div>
       </div>
 
-      <!-- Dynamic iPhone Mockup • Live Demo Read Only -->
+      <!-- Dynamic iPhone Mockup • Ringkas & Enak Dilihat -->
       <div class="hero-stage" id="live-demo" aria-label="Mockup iPhone interaktif live demo IAN Finance">
-        <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
+        <div class="float-glass note-top draggable-glass" data-draggable title="Tahan &amp; geser">⏰ Pengingat • Tagihan jatuh tempo</div>
 
         <div class="iphone-frame" id="iphoneMockup">
           <div class="iphone-screen">
@@ -109,15 +109,7 @@
               </span>
             </div>
 
-            <!-- Bar Info Read Only + Switcher -->
-            <div class="demo-bar">
-              <span class="readonly-pill">🔒 Mode Demo • Read Only</span>
-              <button type="button" class="demo-toggle" id="demoModeToggle" title="Ganti tampilan preview">
-                Muat Live
-              </button>
-            </div>
-
-            <!-- Konten Live Demo Iframe -->
+            <!-- Konten Live Demo Iframe (banner ganda dihilangkan, fokus ke app) -->
             <div class="iphone-viewport">
               <iframe
                 id="liveDemoFrame"
@@ -127,7 +119,7 @@
                 referrerpolicy="no-referrer"
               ></iframe>
 
-              <!-- Fallback / Quick Preview Read Only jika offline atau iframe lambat -->
+              <!-- Fallback / Quick Preview Read Only jika offline -->
               <div class="demo-fallback" id="demoFallback" hidden>
                 <div class="wallet-glass">
                   <small>Sisa Budget Bulan Ini</small>
@@ -156,7 +148,7 @@
           </div>
         </div>
 
-        <div class="float-glass note-bottom">🔒 PIN &amp; Biometrik aktif</div>
+        <div class="float-glass note-bottom draggable-glass" data-draggable title="Tahan &amp; geser">🔒 PIN &amp; Biometrik aktif</div>
       </div>
     </section>
 
@@ -180,76 +172,138 @@
       </div>
     </section>
 
-    <!-- Galeri Screenshot Asli IAN Finance -->
+    <!-- Galeri Layar: 1 Kolom Carousel Geser Kanan-Kiri dengan Mockup Otomatis -->
     <section id="galeri" class="container section">
-      <div class="section-head">
-        <span class="pill-sticker tint-mint">Galeri Layar</span>
-        <h2>Cuplikan layar aplikasi IAN Finance</h2>
-        <p class="sublead">
-          Klik kartu buat buka pratinjau besar. Taruh gambar asli dari repo <code>IAN-Finance-apk</code> di folder <code>assets/</code> lalu sesuaikan nama filenya.
-        </p>
+      <div class="section-head gallery-head-row">
+        <div>
+          <span class="pill-sticker tint-mint">Galeri Layar</span>
+          <h2>Cuplikan layar aplikasi IAN Finance</h2>
+          <p class="sublead">Geser kanan-kiri atau pakai tombol panah. Ketuk kartu buat lihat detail dalam tampilan iOS Liquid Glass.</p>
+        </div>
+        <div class="carousel-controls" aria-label="Navigasi galeri">
+          <button type="button" class="icon-glass-btn" id="galleryPrev" aria-label="Geser ke kiri">‹</button>
+          <button type="button" class="icon-glass-btn" id="galleryNext" aria-label="Geser ke kanan">›</button>
+        </div>
       </div>
-      <div class="gallery-grid">
-        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Beranda &amp; Scan Struk" data-shot-src="assets/shot-dashboard.png" data-shot-desc="Sapaan sesuai waktu, jam analog, tombol scan struk, dan ringkasan arus kas.">
-          <div class="shot-frame tint-mint">
-            <img
-              src="assets/shot-dashboard.png"
-              alt="Tangkapan layar beranda IAN Finance dengan jam analog dan ringkasan saldo"
-              loading="lazy"
-            />
-            <div class="shot-fallback" hidden>
-              <span class="shot-tag">01 • Beranda</span>
-              <strong>Dashboard &amp; Jam</strong>
-              <small>assets/shot-dashboard.png</small>
+
+      <div class="gallery-carousel" id="galleryCarousel" aria-roledescription="carousel">
+        <!-- Slide 1: Dashboard & Jam -->
+        <article
+          class="glass-card gallery-card is-active"
+          tabindex="0"
+          role="button"
+          data-shot-id="dashboard"
+          data-shot-title="Beranda &amp; Scan Struk"
+          data-shot-badge="01 • Beranda"
+          data-shot-desc="Sapaan sesuai waktu, jam analog real-time, tombol scan struk otomatis, dan ringkasan arus kas harian di satu layar."
+        >
+          <div class="shot-frame auto-preview tint-mint">
+            <div class="mini-app-ui">
+              <div class="mini-topbar">
+                <span class="mini-dot-row"><i></i><i></i><i></i></span>
+                <span class="mini-title">Dashboard Utama</span>
+                <span class="mini-pill">Tema</span>
+              </div>
+              <div class="mini-greet">
+                <div>
+                  <small>Selamat Malam, Kak!</small>
+                  <strong>Sisa Budget: Rp 1.850.000</strong>
+                </div>
+                <div class="mini-clock" aria-hidden="true">
+                  <span class="hand-h"></span>
+                  <span class="hand-m"></span>
+                  <span class="hand-dot"></span>
+                </div>
+              </div>
+              <div class="mini-stats-row">
+                <div class="mini-stat in"><small>Masuk</small><b>+500rb</b></div>
+                <div class="mini-stat out"><small>Keluar</small><b>-65rb</b></div>
+                <div class="mini-stat scan"><small>Aksi</small><b>📷 Scan</b></div>
+              </div>
             </div>
           </div>
           <div class="gallery-meta">
+            <span class="meta-tag">01 • Beranda</span>
             <h3>Beranda &amp; Scan Struk</h3>
             <p>Sapaan sesuai waktu, jam analog, tombol scan struk, dan ringkasan arus kas.</p>
           </div>
         </article>
 
-        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Sinkron Bot Telegram" data-shot-src="assets/shot-telegram.png" data-shot-desc="Catatan dan foto struk dari antrean KV langsung masuk ke 12 kategori.">
-          <div class="shot-frame tint-yellow">
-            <img
-              src="assets/shot-telegram.png"
-              alt="Tangkapan layar sinkronisasi bot Telegram IAN Finance"
-              loading="lazy"
-            />
-            <div class="shot-fallback" hidden>
-              <span class="shot-tag">02 • Bot</span>
-              <strong>Antrean @IANFintechBot</strong>
-              <small>assets/shot-telegram.png</small>
+        <!-- Slide 2: Sinkron Bot Telegram -->
+        <article
+          class="glass-card gallery-card"
+          tabindex="0"
+          role="button"
+          data-shot-id="telegram"
+          data-shot-title="Sinkron Bot Telegram"
+          data-shot-badge="02 • Bot"
+          data-shot-desc="Catatan teks dan foto struk yang dikirim ke @IANFintechBot langsung masuk ke antrean KV dan dipilah otomatis ke 12 kategori."
+        >
+          <div class="shot-frame auto-preview tint-yellow">
+            <div class="mini-app-ui">
+              <div class="mini-topbar">
+                <span class="mini-title">✈️ @IANFintechBot</span>
+                <span class="mini-status-live">● Terhubung</span>
+              </div>
+              <div class="mini-chat-list">
+                <div class="mini-bbl user">Nasi padang siang 25rb</div>
+                <div class="mini-bbl bot">Oke, masuk! <b>Makan &amp; Minum</b> • Rp 25.000 ✅</div>
+                <div class="mini-bbl user">Pertalite 40rb</div>
+                <div class="mini-bbl bot">Tersimpan ke <b>Transportasi / Bensin</b> • Rp 40.000</div>
+              </div>
             </div>
           </div>
           <div class="gallery-meta">
+            <span class="meta-tag">02 • Bot</span>
             <h3>Sinkron Bot Telegram</h3>
             <p>Catatan dan foto struk dari antrean KV langsung masuk ke 12 kategori.</p>
           </div>
         </article>
 
-        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Laporan PDF &amp; Backup" data-shot-src="assets/shot-report.png" data-shot-desc="Tabel berbingkai rapi dengan kategori berwarna serta export/restore JSON.">
-          <div class="shot-frame tint-sky">
-            <img
-              src="assets/shot-report.png"
-              alt="Tangkapan layar laporan PDF dan cadangan JSON IAN Finance"
-              loading="lazy"
-            />
-            <div class="shot-fallback" hidden>
-              <span class="shot-tag">03 • Arsip</span>
-              <strong>PDF &amp; Backup JSON</strong>
-              <small>assets/shot-report.png</small>
+        <!-- Slide 3: Laporan PDF & Backup -->
+        <article
+          class="glass-card gallery-card"
+          tabindex="0"
+          role="button"
+          data-shot-id="report"
+          data-shot-title="Laporan PDF &amp; Backup JSON"
+          data-shot-badge="03 • Arsip"
+          data-shot-desc="Export laporan bulanan berbingkai rapi siap cetak PDF, lengkap dengan fitur backup dan restore file JSON lokal."
+        >
+          <div class="shot-frame auto-preview tint-sky">
+            <div class="mini-app-ui">
+              <div class="mini-topbar">
+                <span class="mini-title">📊 Laporan Bulanan</span>
+                <span class="mini-pill">PDF / JSON</span>
+              </div>
+              <div class="mini-bars">
+                <div class="bar-row"><span>Makan</span><i style="width: 78%"></i><b>45%</b></div>
+                <div class="bar-row"><span>Belanja</span><i style="width: 52%"></i><b>28%</b></div>
+                <div class="bar-row"><span>Bensin</span><i style="width: 34%"></i><b>17%</b></div>
+                <div class="bar-row"><span>Lainnya</span><i style="width: 20%"></i><b>10%</b></div>
+              </div>
+              <div class="mini-export-row">
+                <span class="mini-chip">⬇ Export JSON</span>
+                <span class="mini-chip dark">🖨 Cetak PDF</span>
+              </div>
             </div>
           </div>
           <div class="gallery-meta">
+            <span class="meta-tag">03 • Arsip</span>
             <h3>Laporan PDF &amp; Backup</h3>
             <p>Tabel berbingkai rapi dengan kategori berwarna serta export/restore JSON.</p>
           </div>
         </article>
       </div>
+
+      <div class="carousel-dots" id="galleryDots" role="tablist" aria-label="Pilih cuplikan layar">
+        <button type="button" class="dot-pill is-active" data-slide="0" aria-label="Cuplikan 1"></button>
+        <button type="button" class="dot-pill" data-slide="1" aria-label="Cuplikan 2"></button>
+        <button type="button" class="dot-pill" data-slide="2" aria-label="Cuplikan 3"></button>
+      </div>
     </section>
 
-    <!-- Fitur Nyata + Simulator 12 Kategori Bot -->
+    <!-- Isi Proyek: Kolom Chat Liquid Glass Ala iOS -->
     <section id="fitur" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-sky">Isi Proyek</span>
@@ -257,13 +311,23 @@
         <p class="sublead">Tiap layar fokus ke satu hal: kasih jawaban cepat tanpa muter-muter menu.</p>
       </div>
       <div class="bento-layout">
-        <article class="glass-card pad-card bento-wide" id="bot">
-          <div>
-            <h3>Nyambung ke @IANFintechBot</h3>
-            <p>
-              Coba pilih kategori di bawah buat lihat contoh catatan yang masuk ke antrean sinkron
-              <code>ian-finance-apk.y4nnluweh.workers.dev</code>.
-            </p>
+        <article class="glass-card pad-card bento-wide chat-window" id="bot">
+          <div class="chat-win-head">
+            <div class="chat-avatar">🤖</div>
+            <div>
+              <strong>@IANFintechBot</strong>
+              <small>Sinkron aktif • <code>ian-finance-apk.y4nnluweh.workers.dev</code></small>
+            </div>
+            <span class="chat-online-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="chat-thread" id="chatThread">
+            <div class="bubble bot">Halo! Tap kategori di bawah buat nyoba simulasi catat otomatis.</div>
+            <div class="bubble user" id="catSampleUser">Nasi padang siang 25rb</div>
+            <div class="bubble bot is-accent" id="catSampleBot">Oke, masuk! Makan &amp; Minum • Rp 25.000 ✅</div>
+          </div>
+
+          <div class="chat-composer">
             <div class="cat-chips" id="catChips" role="group" aria-label="Pilih kategori transaksi">
               <button type="button" class="cat-chip is-active" data-cat="Makan &amp; Minum" data-sample="Nasi padang siang 25rb" data-amount="Rp 25.000">Makan &amp; Minum</button>
               <button type="button" class="cat-chip" data-cat="Belanja Harian" data-sample="Beras &amp; minyak 68rb" data-amount="Rp 68.000">Belanja Harian</button>
@@ -272,10 +336,6 @@
               <button type="button" class="cat-chip" data-cat="Tagihan / Listrik" data-sample="Token listrik 100rb" data-amount="Rp 100.000">Tagihan / Listrik</button>
               <button type="button" class="cat-chip" data-cat="Pulsa / Kuota / Wifi" data-sample="Paket data 55rb" data-amount="Rp 55.000">Pulsa / Kuota / Wifi</button>
             </div>
-          </div>
-          <div class="chat-preview">
-            <div class="bubble user" id="catSampleUser">Nasi padang siang 25rb</div>
-            <div class="bubble bot" id="catSampleBot">Oke, masuk! Makan &amp; Minum • Rp 25.000 ✅</div>
           </div>
         </article>
         <article class="glass-card pad-card tint-mint">
@@ -401,29 +461,47 @@
       </div>
     </section>
 
-    <!-- Catatan Pakai -->
+    <!-- Komentar & Catatan Pakai dengan Avatar AI sesuai Gender -->
     <section class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-sky">Catatan Pakai</span>
         <h2>Dipakai buat rutinitas harian</h2>
       </div>
-      <div class="grid-3">
-        <article class="glass-card pad-card">
-          <p>"Enak buat rekap belanja toko &amp; jajan harian tanpa harus buka Excel di laptop."</p>
-          <strong>Rizky • Bisnis Ritel</strong>
+      <div class="grid-3 testimonial-grid">
+        <article class="glass-card pad-card testimonial-card tint-sky">
+          <p class="quote-text">"Enak buat rekap belanja toko &amp; jajan harian tanpa harus buka Excel di laptop."</p>
+          <div class="user-row">
+            <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=RizkyMale&amp;backgroundColor=b6e3f4" alt="Avatar Rizky" loading="lazy" />
+            <div>
+              <strong>Rizky Pratama</strong>
+              <span>Pemilik Toko • Laki-laki</span>
+            </div>
+          </div>
         </article>
-        <article class="glass-card pad-card">
-          <p>"Foto struk langsung kebaca kategorinya, jadi akhir bulan nggak kaget lihat total."</p>
-          <strong>Nadia • Mahasiswa</strong>
+        <article class="glass-card pad-card testimonial-card tint-mint">
+          <p class="quote-text">"Foto struk langsung kebaca kategorinya, jadi akhir bulan nggak kaget lihat total."</p>
+          <div class="user-row">
+            <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=NadiaFemale&amp;backgroundColor=c0aede" alt="Avatar Nadia" loading="lazy" />
+            <div>
+              <strong>Nadia Safitri</strong>
+              <span>Mahasiswa • Perempuan</span>
+            </div>
+          </div>
         </article>
-        <article class="glass-card pad-card">
-          <p>"Backup JSON-nya bikin tenang kalau ganti browser atau bersihin cache HP."</p>
-          <strong>Dimas • Freelancer</strong>
+        <article class="glass-card pad-card testimonial-card tint-yellow">
+          <p class="quote-text">"Backup JSON-nya bikin tenang kalau ganti browser atau bersihin cache HP."</p>
+          <div class="user-row">
+            <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=DimasMale&amp;backgroundColor=ffdfbf" alt="Avatar Dimas" loading="lazy" />
+            <div>
+              <strong>Dimas Saputra</strong>
+              <span>Freelancer • Laki-laki</span>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ dengan Simbol Terbuka / Tertutup -->
     <section id="faq" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-yellow">Tanya Jawab</span>
@@ -431,15 +509,24 @@
       </div>
       <div class="faq-wrap">
         <details class="glass-card" open>
-          <summary>Ini beneran gratis atau ada fitur berbayar?</summary>
+          <summary>
+            <span>Ini beneran gratis atau ada fitur berbayar?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
           <p>Gratis semua. Nggak ada langganan, nggak ada tombol upgrade, emang dibikin buat dipakai sendiri &amp; dibagiin.</p>
         </details>
         <details class="glass-card">
-          <summary>Kalau internet mati masih bisa dipakai?</summary>
+          <summary>
+            <span>Kalau internet mati masih bisa dipakai?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
           <p>Masih. Catatan lokal tetap aman jalan di HP, nanti sinkronan dari Telegram tinggal nyusul pas online.</p>
         </details>
         <details class="glass-card">
-          <summary>Data keuangannya disimpen di mana?</summary>
+          <summary>
+            <span>Data keuangannya disimpen di mana?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
           <p>Langsung di penyimpanan lokal perangkatmu. Kamu juga bisa export ke file JSON buat cadangan.</p>
         </details>
       </div>
@@ -457,49 +544,82 @@
       </div>
     </section>
 
-    <!-- Kontak -->
+    <!-- Kontak & Saran Terhubung ke Telegram Developer -->
     <section id="kontak" class="container section">
       <div class="section-head">
-        <span class="pill-sticker tint-mint">Kontak</span>
-        <h2>Kirim masukan atau laporan bug</h2>
+        <span class="pill-sticker tint-mint">Kontak &amp; Saran</span>
+        <h2>Kirim masukan atau laporan bug ke Telegram</h2>
+        <p class="sublead">Pesan langsung diarahkan ke Telegram developer <strong>@ianabcd</strong> dalam format rapi.</p>
       </div>
-      <form class="glass-card pad-card contact-form" id="contactForm">
-        <label>
-          <span>Nama</span>
-          <input type="text" name="name" placeholder="Nama kamu" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" placeholder="nama@email.com" required />
-        </label>
-        <label>
-          <span>Pesan</span>
-          <textarea name="message" rows="4" placeholder="Tulis saran fitur atau kendala..." required></textarea>
-        </label>
-        <button type="submit" class="btn btn-ink" data-mood="focus">Kirim Pesan</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+      <div class="contact-layout">
+        <form class="glass-card pad-card contact-form" id="contactForm">
+          <div class="form-row-2">
+            <label>
+              <span>Nama</span>
+              <input type="text" name="name" placeholder="Nama kamu" required />
+            </label>
+            <label>
+              <span>Kategori Pesan</span>
+              <select name="topic">
+                <option value="Saran Fitur">💡 Saran Fitur</option>
+                <option value="Laporan Bug">🐞 Laporan Bug</option>
+                <option value="Kritik &amp; Masukan">💬 Kritik &amp; Masukan</option>
+                <option value="Tanya Umum">❓ Tanya Umum</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Pesan / Detail</span>
+            <textarea name="message" rows="4" placeholder="Tulis saran fitur, kritik, atau kendala yang ditemui..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-ink" data-mood="focus">✈️ Kirim via Telegram</button>
+            <a href="https://t.me/ianabcd" target="_blank" rel="noopener noreferrer" class="btn btn-white">Chat Langsung @ianabcd</a>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="glass-card pad-card dev-card tint-sky">
+          <div class="dev-badge">Developer Contact</div>
+          <h3>Ian (@ianabcd)</h3>
+          <p>Kalau nemu bug tampilan, error sinkron bot, atau punya ide fitur baru, langsung lempar aja lewat form di samping atau chat Telegram.</p>
+          <ul class="check-list">
+            <li>Format pesan otomatis rapi</li>
+            <li>Bisa lampirkan screenshot di Telegram</li>
+            <li>Respon langsung dari developer</li>
+          </ul>
+        </aside>
+      </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal Galeri -->
+  <!-- Lightbox Modal Galeri (iOS Liquid Glass) -->
   <div class="lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-card glass-card">
       <div class="lightbox-head">
-        <strong id="lightboxTitle">Pratinjau Layar</strong>
+        <div>
+          <span class="meta-tag" id="lightboxBadge">01 • Beranda</span>
+          <strong id="lightboxTitle">Pratinjau Layar</strong>
+        </div>
         <button type="button" class="btn btn-ink btn-sm" id="lightboxClose">Tutup</button>
       </div>
-      <div class="lightbox-body">
-        <img id="lightboxImg" src="" alt="" hidden />
-        <div class="shot-fallback" id="lightboxFallback">
-          <span class="shot-tag">Belum ada file gambar</span>
-          <strong id="lightboxFallbackName">assets/shot-dashboard.png</strong>
-          <small>Upload screenshot asli ke folder assets/ di repo kamu.</small>
-        </div>
-      </div>
+      <div class="lightbox-body" id="lightboxBody"></div>
       <p id="lightboxDesc" class="lightbox-desc"></p>
     </div>
   </div>
+
+  <!-- Tombol Floating Draggable Ala Liquid Glass iOS -->
+  <a
+    href="#kontak"
+    class="floating-tg draggable-glass"
+    id="floatingTg"
+    data-draggable
+    title="Tahan &amp; geser ke mana saja"
+    aria-label="Kirim saran via Telegram"
+  >
+    <span class="ftg-dot" aria-hidden="true"></span>
+    <span>✈️ Saran</span>
+  </a>
 
   <footer class="container footer">
     <div class="footer-col">
