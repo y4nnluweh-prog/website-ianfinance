@@ -249,7 +249,7 @@ async function renderIdentityView(ws) {
             </div>
           </div>
           <div class="form-actions">
-            <input type="file" id="idLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+            <input type="file" id="idLogoFile" accept="image/png,image/jpeg,image/webp" />
             <button type="button" class="btn btn-soft btn-sm" id="btnResetLogo">Reset ke Teks Default</button>
           </div>
         </div>
@@ -628,7 +628,7 @@ async function renderMediaView(ws) {
       <form class="glass-panel card-pad" id="mediaUploadForm">
         <h3>Upload Gambar / Aset Baru</h3>
         <div class="form-actions">
-          <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" required />
+          <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp" required />
           <button type="submit" class="btn btn-primary btn-sm">Upload Sekarang</button>
         </div>
       </form>
