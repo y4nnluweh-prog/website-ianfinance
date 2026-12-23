@@ -1,8 +1,9 @@
 export async function apiRequest(session, path, options = {}) {
-  const url = `${session.apiUrl.replace(/\/+$/, '')}${path}`;
+  const baseUrl = String(session?.apiUrl || '').replace(/\/+$/, '');
+  const url = `${baseUrl}${path}`;
   const headers = {
     'Content-Type': 'application/json',
-    ...(session.token ? { Authorization: `Bearer ${session.token}` } : {}),
+    ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
     ...(options.headers || {}),
   };
   const res = await fetch(url, { ...options, headers });
@@ -15,7 +16,7 @@ export async function apiRequest(session, path, options = {}) {
   return data;
 }
 
-export async function checkExistingTelegramHealth(healthUrl) {
+export async function checkEndpointHealth(healthUrl) {
   const start = performance.now();
   const res = await fetch(healthUrl, { method: 'GET', cache: 'no-store' });
   const ms = Math.round(performance.now() - start);
