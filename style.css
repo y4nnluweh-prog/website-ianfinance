@@ -106,8 +106,7 @@ code {
 .glass-card,
 .float-glass,
 .cta-glass,
-.icon-glass-btn,
-.floating-tg {
+.icon-glass-btn {
   position: relative;
   overflow: hidden;
   background: var(--glass-bg);
@@ -132,26 +131,6 @@ code {
   );
   opacity: 0.72;
   transition: opacity 0.2s ease;
-}
-
-/* Efek Liquid Glass Draggable saat ditahan/digeser */
-.draggable-glass {
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  transition: transform 0.3s var(--ease-ios), box-shadow 0.25s ease, filter 0.25s ease;
-}
-.draggable-glass.is-dragging {
-  cursor: grabbing;
-  z-index: 50 !important;
-  backdrop-filter: blur(32px) saturate(230%);
-  -webkit-backdrop-filter: blur(32px) saturate(230%);
-  box-shadow:
-    0 22px 46px rgba(24, 38, 68, 0.22),
-    0 0 0 2px rgba(255, 255, 255, 0.92),
-    inset 0 2px 12px rgba(255, 255, 255, 0.95);
-  transition: box-shadow 0.16s ease;
 }
 
 /* Navbar Pill & Drawer */
@@ -242,24 +221,33 @@ code {
   transform: rotate(-1deg);
 }
 
-/* Hero */
+/* Hero (1 kolom terpusat rapi sehingga demo iPhone berada tepat di posisi tanda merah) */
 .hero {
-  display: grid; grid-template-columns: 1.12fr 0.88fr;
-  gap: 32px; align-items: center; padding: 52px 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 46px 0 28px;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
 }
 .hero-copy > * { animation: heroEnter 0.7s var(--ease-ios) both; }
 .hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
 .hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
 .hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
 .hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
-.hero-copy > *:nth-child(6) { animation-delay: 0.3s; }
 
 @keyframes heroEnter {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-h1 { font-size: clamp(2.3rem, 4.8vw, 3.5rem); line-height: 1.08; margin: 16px 0; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.4rem); line-height: 1.08; margin: 16px 0; }
 h1 span {
   display: inline-block;
   padding: 2px 14px;
@@ -269,12 +257,12 @@ h1 span {
   box-shadow: 3px 3px 0 rgba(30, 36, 48, 0.16);
   transform: rotate(0.8deg);
 }
-.lead { font-size: 1.02rem; max-width: 50ch; margin: 0 0 20px; opacity: 0.92; }
+.lead { font-size: 1.02rem; max-width: 54ch; margin: 0 0 10px; opacity: 0.92; }
 .sublead { margin: 8px 0 0; max-width: 62ch; opacity: 0.86; }
-.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 .hero-cta.center { justify-content: center; }
 
-.mini-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.mini-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
 .mini-chips span {
   background: rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(14px);
@@ -290,8 +278,10 @@ h1 span {
   border-radius: 22px;
   display: flex;
   align-items: center;
+  text-align: left;
   gap: 14px;
   max-width: 460px;
+  width: 100%;
 }
 .mascot-btn {
   flex: 0 0 auto;
@@ -332,81 +322,89 @@ h1 span {
 .mascot-copy { display: grid; gap: 2px; font-size: 0.86rem; }
 .mascot-copy span { opacity: 0.8; font-size: 0.8rem; }
 
-/* Dynamic iPhone Mockup (Diperkecil & Proporsional) */
-.hero-stage { position: relative; display: grid; place-items: center; padding: 24px 0; }
+/* Dynamic iPhone Mockup — Proporsional seperti gambar ke-3 (pas, tidak sempit, tidak terlalu pendek/kurus) */
+.hero-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 26px 0 22px;
+  margin: 6px 0 8px;
+}
 
 .iphone-frame {
-  width: min(276px, 100%);
-  padding: 8px;
-  border-radius: 38px;
-  background: linear-gradient(160deg, #2b3342 0%, #151a24 100%);
-  border: 2px solid rgba(255, 255, 255, 0.36);
+  width: min(334px, 94vw);
+  padding: 10px;
+  border-radius: 46px;
+  background: linear-gradient(160deg, #2b3342 0%, #141821 100%);
+  border: 2px solid rgba(255, 255, 255, 0.34);
   box-shadow:
-    6px 8px 0 rgba(30, 36, 48, 0.18),
-    0 24px 48px rgba(18, 26, 42, 0.24),
+    8px 12px 0 rgba(30, 36, 48, 0.16),
+    0 26px 56px rgba(18, 26, 42, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translate3d(0, var(--phone-y, 0px), 0);
   transition: transform 0.25s var(--ease-ios);
-  animation: heroEnter 0.82s var(--ease-ios) 0.12s both;
 }
 
 .iphone-screen {
   position: relative;
-  border-radius: 30px;
+  border-radius: 36px;
   overflow: hidden;
   background: #f4f9fc;
   display: flex;
   flex-direction: column;
-  height: 452px;
+  height: 618px;
 }
 
 .iphone-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px 7px;
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(30, 36, 48, 0.08);
-  font-size: 0.68rem;
+  padding: 10px 18px 8px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(30, 36, 48, 0.06);
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--ink);
   z-index: 2;
 }
-.status-time { min-width: 32px; }
+.status-time { min-width: 38px; text-align: left; }
 
+/* Dynamic Island Kosongan Ala iOS */
 .dynamic-island {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  justify-content: flex-end;
+  width: 96px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: 999px;
-  background: #141821;
-  color: #ffffff;
+  background: #0d1016;
   border: 0;
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
   cursor: pointer;
-  transition: transform 0.24s var(--ease-ios), padding 0.24s var(--ease-ios);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  transition: width 0.28s var(--ease-ios), height 0.28s var(--ease-ios), transform 0.24s var(--ease-ios);
 }
-.dynamic-island:hover,
 .dynamic-island.is-expanded {
-  transform: scale(1.06);
-  padding: 4px 11px;
+  width: 132px;
+  height: 30px;
 }
-.island-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: #4ade80; box-shadow: 0 0 6px #4ade80;
+.island-lens {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3b55 0%, #0b0e14 68%);
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.22);
 }
 
-.status-icons { display: inline-flex; align-items: center; gap: 4px; }
-.sig-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
-.sig-bars i { display: block; width: 2px; background: var(--ink); border-radius: 1px; }
-.sig-bars i:nth-child(1) { height: 3.5px; }
-.sig-bars i:nth-child(2) { height: 5.5px; }
-.sig-bars i:nth-child(3) { height: 8px; }
+.status-icons { display: inline-flex; align-items: center; gap: 5px; }
+.sig-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+.sig-bars i { display: block; width: 2.5px; background: var(--ink); border-radius: 1px; }
+.sig-bars i:nth-child(1) { height: 4px; }
+.sig-bars i:nth-child(2) { height: 6.5px; }
+.sig-bars i:nth-child(3) { height: 9px; }
 .bat-pill {
-  width: 16px; height: 8px; border: 1.3px solid var(--ink); border-radius: 2.5px;
+  width: 20px; height: 10px; border: 1.4px solid var(--ink); border-radius: 3px;
   padding: 1px; display: flex; align-items: center;
 }
 .bat-pill i { display: block; width: 78%; height: 100%; background: #22c55e; border-radius: 1px; }
@@ -429,45 +427,45 @@ h1 span {
 .demo-fallback {
   position: absolute;
   inset: 0;
-  padding: 12px;
+  padding: 14px;
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 10px;
   background: linear-gradient(155deg, #eef7fb 0%, #eaf6f3 55%, #fff9e6 100%);
 }
 .wallet-glass {
   background: linear-gradient(135deg, rgba(184, 242, 230, 0.85), rgba(160, 231, 255, 0.78));
   border: 1.5px solid rgba(30, 36, 48, 0.22);
-  border-radius: 18px; padding: 12px;
+  border-radius: 18px; padding: 14px;
 }
-.wallet-glass strong { display: block; font-size: 1.35rem; font-family: "Fredoka", sans-serif; margin-top: 2px; }
+.wallet-glass strong { display: block; font-size: 1.45rem; font-family: "Fredoka", sans-serif; margin-top: 2px; }
 .tx-glass {
   display: flex; justify-content: space-between; gap: 6px;
   background: rgba(255, 255, 255, 0.86);
   border: 1.5px solid rgba(30, 36, 48, 0.14);
-  border-radius: 12px; padding: 8px 10px; font-size: 0.78rem;
+  border-radius: 12px; padding: 10px 12px; font-size: 0.82rem;
 }
 .tx-glass.in { background: rgba(255, 243, 204, 0.9); }
 .fallback-btn { margin-top: 4px; width: 100%; }
 
 .iphone-home {
-  width: 92px; height: 4px; border-radius: 999px;
-  background: rgba(30, 36, 48, 0.35); margin: 6px auto 7px; flex: 0 0 auto;
+  width: 108px; height: 4px; border-radius: 999px;
+  background: rgba(30, 36, 48, 0.35); margin: 7px auto 8px; flex: 0 0 auto;
 }
 
 .float-glass {
   position: absolute;
   z-index: 4;
   border-radius: 999px;
-  padding: 7px 13px;
+  padding: 7px 14px;
   font-weight: 700; font-size: 0.78rem;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   border: 1.5px solid #ffffff;
   box-shadow: var(--shadow-sm);
   white-space: nowrap;
 }
-.note-top { top: 4px; right: 0; }
-.note-bottom { bottom: 6px; left: 0; }
+.note-top { top: 4px; right: 12px; }
+.note-bottom { bottom: 4px; left: 12px; }
 
 /* Scroll reveal + stagger */
 [data-reveal] {
@@ -760,7 +758,7 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* CTA & Contact Telegram Layout */
+/* CTA & Contact Layout */
 .cta-glass {
   border-radius: 34px; padding: 38px 24px; text-align: center;
   background: linear-gradient(135deg, rgba(255, 230, 109, 0.66), rgba(184, 242, 230, 0.62));
@@ -782,7 +780,9 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
   color: var(--ink); font-family: inherit; font-size: 0.94rem;
 }
 .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.form-status { margin: 0; font-weight: 700; font-size: 0.9rem; }
+.form-status { margin: 0; font-weight: 700; font-size: 0.9rem; min-height: 1.3em; }
+.form-status.is-ok { color: #0f766e; }
+.form-status.is-err { color: #b91c1c; }
 
 .dev-card { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .dev-badge {
@@ -819,31 +819,97 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
 }
 .lightbox-desc { margin: 0; font-size: 0.94rem; font-weight: 600; opacity: 0.92; }
 
-/* Floating Draggable Button Ala Liquid Glass iOS */
-.floating-tg {
+/* Bottom Floating Navbar Ala iOS Liquid Glass (seperti video referensi) */
+.ios-tabbar-wrap {
   position: fixed;
-  right: 16px;
-  bottom: 18px;
+  left: 0;
+  right: 0;
+  bottom: 14px;
   z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 16px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.86rem;
-  background: rgba(255, 255, 255, 0.64);
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  pointer-events: none;
 }
-.ftg-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #0ea5e9; box-shadow: 0 0 8px rgba(14, 165, 233, 0.7);
+.ios-tabbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  width: min(410px, 100%);
+  padding: 5px;
+  border-radius: 999px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 18px 40px rgba(24, 38, 68, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(30, 36, 48, 0.06);
+}
+.ios-tab-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 8px 20px rgba(24, 38, 68, 0.12),
+    inset 0 2px 4px rgba(255, 255, 255, 1);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.34s var(--ease-ios), background 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.ios-tabbar.is-dragging .ios-tab-indicator {
+  transition: none;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px) saturate(240%);
+  -webkit-backdrop-filter: blur(18px) saturate(240%);
+  box-shadow:
+    0 12px 28px rgba(24, 38, 68, 0.18),
+    inset 0 0 14px rgba(255, 255, 255, 0.95);
+}
+.ios-tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border: 0;
+  background: transparent;
+  color: rgba(30, 36, 48, 0.68);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s var(--ease-ios);
+}
+.ios-tab.is-active {
+  color: var(--ink);
+}
+.ios-tab-ico {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.ios-tab-txt {
+  font-size: 0.66rem;
+  line-height: 1.1;
 }
 
 .footer {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-  padding: 24px 0 84px; font-weight: 600; font-size: 0.9rem;
+  padding: 24px 0 96px; font-weight: 600; font-size: 0.9rem;
 }
 .footer-col { display: grid; gap: 2px; }
 .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -860,10 +926,10 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
 }
 
 @media (max-width: 860px) {
-  .hero, .strip-grid, .grid-3, .bento-layout, .form-row-2 { grid-template-columns: 1fr; }
+  .strip-grid, .grid-3, .bento-layout, .form-row-2 { grid-template-columns: 1fr; }
   .nav-links { display: none; }
-  .note-top { right: 6px; }
-  .note-bottom { left: 6px; }
+  .note-top { right: 4px; top: 0; }
+  .note-bottom { left: 4px; bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -872,7 +938,7 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
     animation: none !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .btn, .pad-card, .gallery-card, .cat-chip, .mascot-btn, .mascot-face, .dynamic-island, .draggable-glass, .nav-glass::after, .drawer-glass::after, .glass-card::after, .cta-glass::after {
+  .btn, .pad-card, .gallery-card, .cat-chip, .mascot-btn, .mascot-face, .dynamic-island, .ios-tab-indicator, .nav-glass::after, .drawer-glass::after, .glass-card::after, .cta-glass::after {
     transition: none;
   }
 }
