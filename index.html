@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IAN Finance — Catat Duit Tanpa Ribet</title>
+  <title>IAN Fintech — Catat Keuangan Harian Tanpa Ribet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Latar belakang cair untuk efek Liquid Glass -->
+  <!-- Latar belakang lembut untuk efek Liquid Glass -->
   <div class="liquid-bg" aria-hidden="true">
     <span class="blob blob-1"></span>
     <span class="blob blob-2"></span>
@@ -18,12 +18,12 @@
     <span class="blob blob-4"></span>
   </div>
 
-  <!-- Navbar Pill Liquid Glass + Drawer Menu -->
+  <!-- Navbar Atas + Mobile Navigation Drawer (Draggable) -->
   <header class="nav-wrap">
     <nav class="nav-glass" aria-label="Navigasi utama">
       <a href="#top" class="brand">
         <span class="brand-badge">IF</span>
-        <span>IAN Finance</span>
+        <span>IAN Fintech</span>
       </a>
       <div class="nav-links">
         <a href="#fitur">Fitur</a>
@@ -39,6 +39,7 @@
     </nav>
 
     <aside class="drawer-glass" id="mobileDrawer" hidden aria-label="Menu navigasi">
+      <div class="drawer-drag-handle" aria-hidden="true"><span></span></div>
       <a href="#fitur">Fitur</a>
       <a href="#galeri">Galeri</a>
       <a href="#alur">Cara Pakai</a>
@@ -52,20 +53,20 @@
     <!-- Hero -->
     <section class="hero container">
       <div class="hero-copy">
-        <span class="pill-sticker">Web &amp; APK • Sinkron @IANFintechBot</span>
-        <h1>Semua yang kamu butuh, <span>di satu layar.</span></h1>
+        <span class="pill-sticker">Web &amp; APK • Terhubung ke @IANFintechBot</span>
+        <h1>Catat dan pantau keuanganmu <span>dengan lebih mudah.</span></h1>
         <p class="lead">
-          Web app &amp; APK buatan pribadi buat nyatet duit masuk-keluar bareng bot Telegram.
-          Data disimpen di HP sendiri, tanpa paket terkunci atau tagihan bulanan.
+          Aplikasi web dan APK untuk mencatat uang masuk dan keluar bersama bot Telegram.
+          Semua data disimpan di HP kamu sendiri, gratis tanpa biaya langganan.
         </p>
 
-        <!-- Halaman Live Demo tepat di area tombol hero (posisi tanda merah) -->
-        <div class="hero-stage" id="live-demo" aria-label="Mockup iPhone interaktif live demo IAN Finance">
+        <!-- Live Demo iPhone Mockup -->
+        <div class="hero-stage" id="live-demo" aria-label="Pratinjau langsung IAN Fintech">
           <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
 
           <div class="iphone-frame" id="iphoneMockup">
             <div class="iphone-screen">
-              <!-- Status Bar & Dynamic Island Kosongan Ala iOS -->
+              <!-- Status Bar & Dynamic Island -->
               <div class="iphone-status">
                 <span class="status-time" id="iphoneTime">23:25</span>
                 <button type="button" class="dynamic-island" id="dynamicIsland" aria-expanded="false" aria-label="Dynamic Island">
@@ -81,13 +82,13 @@
               <div class="iphone-viewport">
                 <iframe
                   id="liveDemoFrame"
-                  title="Live Demo IAN Finance"
+                  title="Live Demo IAN Fintech"
                   src="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1"
                   loading="lazy"
                   referrerpolicy="no-referrer"
                 ></iframe>
 
-                <!-- Fallback / Quick Preview jika offline -->
+                <!-- Fallback jika offline -->
                 <div class="demo-fallback" id="demoFallback" hidden>
                   <div class="wallet-glass">
                     <small>Sisa Budget Bulan Ini</small>
@@ -116,11 +117,11 @@
             </div>
           </div>
 
-          <div class="float-glass note-bottom">🔒 PIN &amp; Biometrik aktif</div>
+          <div class="float-glass note-bottom">🔒 PIN &amp; Sidik Jari aktif</div>
         </div>
 
         <div class="hero-cta">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-glass-tint" data-mood="happy">Buka Fullscreen Demo</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-glass-tint" data-mood="happy">Buka Demo Layar Penuh</a>
           <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
           <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus">
             Salin Link Demo
@@ -130,11 +131,11 @@
         <div class="mini-chips">
           <span>12 Kategori</span>
           <span>PIN 6 Digit + Sidik Jari</span>
-          <span>Offline Ready</span>
+          <span>Bisa Dipakai Offline</span>
         </div>
 
         <!-- Maskot Kawaii Interaktif -->
-        <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Finance">
+        <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Fintech">
           <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot">
             <span class="mascot-face" id="mascotFace" aria-hidden="true">
               <span class="eye left"></span>
@@ -145,8 +146,8 @@
             </span>
           </button>
           <div class="mascot-copy">
-            <strong id="mascotLabel">Siap nyatet struk hari ini</strong>
-            <span id="mascotHint">Arahin kursor ke tombol atau tap maskot buat ganti ekspresi.</span>
+            <strong id="mascotLabel">Siap mencatat pengeluaran hari ini</strong>
+            <span id="mascotHint">Arahkan kursor ke tombol atau ketuk maskot untuk ganti ekspresi.</span>
           </div>
         </div>
       </div>
@@ -172,13 +173,13 @@
       </div>
     </section>
 
-    <!-- Galeri Layar: 1 Kolom Carousel Geser Kanan-Kiri dengan Mockup Otomatis -->
+    <!-- Galeri Layar: 1 Kolom Carousel + Draggable Pagination Dots -->
     <section id="galeri" class="container section">
       <div class="section-head gallery-head-row">
         <div>
           <span class="pill-sticker tint-mint">Galeri Layar</span>
-          <h2>Cuplikan layar aplikasi IAN Finance</h2>
-          <p class="sublead">Geser kanan-kiri atau pakai tombol panah. Ketuk kartu buat lihat detail dalam tampilan iOS Liquid Glass.</p>
+          <h2>Cuplikan layar aplikasi IAN Fintech</h2>
+          <p class="sublead">Geser untuk melihat tampilan lainnya. Ketuk salah satu gambar kalau ingin melihat lebih jelas.</p>
         </div>
         <div class="carousel-controls" aria-label="Navigasi galeri">
           <button type="button" class="icon-glass-btn" id="galleryPrev" aria-label="Geser ke kiri">‹</button>
@@ -187,27 +188,28 @@
       </div>
 
       <div class="gallery-carousel" id="galleryCarousel" aria-roledescription="carousel">
-        <!-- Slide 1: Dashboard & Jam -->
+        <!-- Slide 1: Dashboard Utama (sesuai screenshot referensi 1000852969.jpg) -->
         <article
           class="glass-card gallery-card is-active"
           tabindex="0"
           role="button"
           data-shot-id="dashboard"
-          data-shot-title="Beranda &amp; Scan Struk"
+          data-shot-title="Beranda &amp; Ringkasan Utama"
           data-shot-badge="01 • Beranda"
-          data-shot-desc="Sapaan sesuai waktu, jam analog real-time, tombol scan struk otomatis, dan ringkasan arus kas harian di satu layar."
+          data-shot-desc="Sapaan sesuai waktu, jam analog, ringkasan saldo, pemasukan, pengeluaran, tabungan, cicilan, hingga grafik 6 bulan."
         >
           <div class="shot-frame auto-preview tint-mint">
-            <div class="mini-app-ui">
-              <div class="mini-topbar">
-                <span class="mini-dot-row"><i></i><i></i><i></i></span>
-                <span class="mini-title">Dashboard Utama</span>
-                <span class="mini-pill">Tema</span>
+            <div class="mini-app-ui ref-dashboard">
+              <div class="ref-topbar">
+                <span class="ref-burger">☰</span>
+                <span class="ref-top-title">Dashboard Utama</span>
+                <span class="ref-top-pills"><i>Tema</i><i>🔔1</i><i class="ref-add">+ Transaksi</i></span>
               </div>
-              <div class="mini-greet">
+              <div class="ref-hero-card">
                 <div>
-                  <small>Selamat Malam, Kak!</small>
-                  <strong>Sisa Budget: Rp 1.850.000</strong>
+                  <strong class="ref-greet">🌙 Selamat Malam, Kak!</strong>
+                  <span class="ref-badge">INFO APLIKASI</span>
+                  <p class="ref-info">IAN Fintech membantu mencatat transaksi, mengatur anggaran, memantau pengeluaran, dan melihat ringkasan keuangan dengan bantuan AI.</p>
                 </div>
                 <div class="mini-clock" aria-hidden="true">
                   <span class="hand-h"></span>
@@ -215,100 +217,157 @@
                   <span class="hand-dot"></span>
                 </div>
               </div>
-              <div class="mini-stats-row">
-                <div class="mini-stat in"><small>Masuk</small><b>+500rb</b></div>
-                <div class="mini-stat out"><small>Keluar</small><b>-65rb</b></div>
-                <div class="mini-stat scan"><small>Aksi</small><b>📷 Scan</b></div>
+              <div class="ref-section-pill">RINGKASAN UTAMA</div>
+              <div class="ref-kpi-grid">
+                <div class="ref-kpi g"><small>Total Saldo</small><b>Rp0</b></div>
+                <div class="ref-kpi b"><small>Pemasukan Bulan Ini</small><b>Rp0</b></div>
+                <div class="ref-kpi p"><small>Pengeluaran Bulan Ini</small><b>Rp0</b></div>
+                <div class="ref-kpi y"><small>Arus Kas Bersih</small><b>Rp0</b></div>
+                <div class="ref-kpi v"><small>Total Tabungan</small><b>Rp0</b></div>
+                <div class="ref-kpi w"><small>Sisa Cicilan Aktif</small><b>Rp0</b></div>
+              </div>
+              <div class="ref-chart-box">
+                <small>Pemasukan vs Pengeluaran (6 Bulan)</small>
+                <span class="ref-tg-float">✈️ Catat via Telegram</span>
+              </div>
+              <div class="ref-bottom-nav">
+                <span class="active">🏠 Home</span>
+                <span>💸 Transaksi</span>
+                <span class="scan-pill">📷 Scan Struk</span>
+                <span>📄 Laporan</span>
+                <span>PI Profil</span>
               </div>
             </div>
           </div>
           <div class="gallery-meta">
             <span class="meta-tag">01 • Beranda</span>
-            <h3>Beranda &amp; Scan Struk</h3>
-            <p>Sapaan sesuai waktu, jam analog, tombol scan struk, dan ringkasan arus kas.</p>
+            <h3>Beranda &amp; Ringkasan Utama</h3>
+            <p>Sapaan sesuai waktu, jam analog, ringkasan 6 kartu utama, dan grafik 6 bulan.</p>
           </div>
         </article>
 
-        <!-- Slide 2: Sinkron Bot Telegram -->
+        <!-- Slide 2: Catat via Telegram (sesuai screenshot referensi 1000852961.png) -->
         <article
           class="glass-card gallery-card"
           tabindex="0"
           role="button"
           data-shot-id="telegram"
-          data-shot-title="Sinkron Bot Telegram"
-          data-shot-badge="02 • Bot"
-          data-shot-desc="Catatan teks dan foto struk yang dikirim ke @IANFintechBot langsung masuk ke antrean KV dan dipilah otomatis ke 12 kategori."
+          data-shot-title="Catat via Telegram"
+          data-shot-badge="02 • Bot Telegram"
+          data-shot-desc="Kirim catatan langsung seperti 'Makan siang 20rb' atau unggah foto struk lewat @IANFintechBot."
         >
           <div class="shot-frame auto-preview tint-yellow">
-            <div class="mini-app-ui">
-              <div class="mini-topbar">
-                <span class="mini-title">✈️ @IANFintechBot</span>
-                <span class="mini-status-live">● Terhubung</span>
+            <div class="mini-app-ui ref-telegram">
+              <div class="ref-topbar">
+                <span class="ref-burger">☰</span>
+                <span class="ref-top-title">Catat via Telegram</span>
+                <span class="ref-top-pills"><i>Tema</i><i>🔔1</i><i class="ref-add">+ Transaksi</i></span>
               </div>
-              <div class="mini-chat-list">
-                <div class="mini-bbl user">Nasi padang siang 25rb</div>
-                <div class="mini-bbl bot">Oke, masuk! <b>Makan &amp; Minum</b> • Rp 25.000 ✅</div>
-                <div class="mini-bbl user">Pertalite 40rb</div>
-                <div class="mini-bbl bot">Tersimpan ke <b>Transportasi / Bensin</b> • Rp 40.000</div>
+              <div class="ref-tg-head">
+                <strong>✈️ Catat via Telegram</strong>
+                <span class="ref-tg-status">Lokal / Siap Sync</span>
+              </div>
+              <div class="ref-tg-actions">
+                <span class="b">Sync</span>
+                <span class="g">Buka Bot</span>
+                <span class="p">Hapus</span>
+              </div>
+              <div class="ref-tg-chips">
+                <span>Makan siang 20rb</span>
+                <span>Jajan momoyo 15rb</span>
+                <span>Isi bensin 25rb</span>
+              </div>
+              <div class="ref-tg-bubble">
+                Kirim catatan pengeluaran atau pemasukan langsung di sini (contoh: "jajan momoyo 15rb" atau "gaji 500rb"), atau unggah foto struk lewat tombol gambar. Transaksi otomatis masuk ke IAN Fintech.
+                <small>00.14 WIB</small>
+              </div>
+              <div class="ref-tg-menu">
+                <span>🔑 Kode Sync Saya</span>
+                <span>📊 Cek Antrean</span>
+                <span>📷 Cara Scan Struk</span>
+                <span>❓ Panduan Catat</span>
+                <span class="full">🗑️ Kosongkan Antrean</span>
+              </div>
+              <div class="ref-tg-input">
+                <span class="ico">🖼️</span>
+                <span class="field">Ketik catatan (cth: kopi 18rb)...</span>
+                <span class="send">Kirim</span>
               </div>
             </div>
           </div>
           <div class="gallery-meta">
-            <span class="meta-tag">02 • Bot</span>
-            <h3>Sinkron Bot Telegram</h3>
-            <p>Catatan dan foto struk dari antrean KV langsung masuk ke 12 kategori.</p>
+            <span class="meta-tag">02 • Bot Telegram</span>
+            <h3>Catat via Telegram</h3>
+            <p>Kirim teks singkat atau foto struk dari @IANFintechBot langsung ke aplikasi.</p>
           </div>
         </article>
 
-        <!-- Slide 3: Laporan PDF & Backup -->
+        <!-- Slide 3: Laporan Transaksi PDF (sesuai screenshot referensi 1000852966.png) -->
         <article
           class="glass-card gallery-card"
           tabindex="0"
           role="button"
           data-shot-id="report"
-          data-shot-title="Laporan PDF &amp; Backup JSON"
-          data-shot-badge="03 • Arsip"
-          data-shot-desc="Export laporan bulanan berbingkai rapi siap cetak PDF, lengkap dengan fitur backup dan restore file JSON lokal."
+          data-shot-title="Laporan Transaksi PDF"
+          data-shot-badge="03 • Laporan"
+          data-shot-desc="Cetak laporan transaksi bulanan berbingkai rapi dengan ringkasan pemasukan, pengeluaran, dan arus kas bersih."
         >
           <div class="shot-frame auto-preview tint-sky">
-            <div class="mini-app-ui">
-              <div class="mini-topbar">
-                <span class="mini-title">📊 Laporan Bulanan</span>
-                <span class="mini-pill">PDF / JSON</span>
+            <div class="mini-app-ui ref-pdf">
+              <div class="ref-pdf-banner">
+                <strong>IAN FINTECH - LAPORAN TRANSAKSI</strong>
+                <small>Periode: 01/12/2026 s/d 24/12/2026 • Dicetak: 24/12/2026</small>
               </div>
-              <div class="mini-bars">
-                <div class="bar-row"><span>Makan</span><i style="width: 78%"></i><b>45%</b></div>
-                <div class="bar-row"><span>Belanja</span><i style="width: 52%"></i><b>28%</b></div>
-                <div class="bar-row"><span>Bensin</span><i style="width: 34%"></i><b>17%</b></div>
-                <div class="bar-row"><span>Lainnya</span><i style="width: 20%"></i><b>10%</b></div>
+              <div class="ref-pdf-subhead">RINGKASAN KEUANGAN</div>
+              <div class="ref-pdf-cards">
+                <div class="b"><small>Total Pemasukan</small><b>Rp0</b></div>
+                <div class="p"><small>Total Pengeluaran</small><b>Rp0</b></div>
+                <div class="y"><small>Arus Kas Bersih</small><b>Rp0</b></div>
               </div>
-              <div class="mini-export-row">
-                <span class="mini-chip">⬇ Export JSON</span>
-                <span class="mini-chip dark">🖨 Cetak PDF</span>
+              <div class="ref-pdf-subhead">RINCIAN TRANSAKSI (0 DATA)</div>
+              <div class="ref-pdf-table">
+                <div class="th">
+                  <span class="b">Tanggal</span>
+                  <span class="g">Jenis</span>
+                  <span class="v">Kategori</span>
+                  <span class="y">Akun</span>
+                  <span class="w">Catatan</span>
+                  <span class="p">Nominal</span>
+                </div>
+                <div class="td-empty">Tidak ada transaksi pada periode yang dipilih.</div>
+                <div class="tfoot">TOTAL ARUS KAS BERSIH : Rp0</div>
+              </div>
+              <div class="ref-pdf-foot">
+                <span>Dokumen dihasilkan otomatis oleh IAN Fintech • Lokal / IndexedDB</span>
+                <span>Halaman 1</span>
               </div>
             </div>
           </div>
           <div class="gallery-meta">
-            <span class="meta-tag">03 • Arsip</span>
-            <h3>Laporan PDF &amp; Backup</h3>
-            <p>Tabel berbingkai rapi dengan kategori berwarna serta export/restore JSON.</p>
+            <span class="meta-tag">03 • Laporan</span>
+            <h3>Laporan Transaksi PDF</h3>
+            <p>Tabel berwarna rapi dengan ringkasan arus kas bersih, siap cetak atau simpan PDF.</p>
           </div>
         </article>
       </div>
 
-      <div class="carousel-dots" id="galleryDots" role="tablist" aria-label="Pilih cuplikan layar">
-        <button type="button" class="dot-pill is-active" data-slide="0" aria-label="Cuplikan 1"></button>
-        <button type="button" class="dot-pill" data-slide="1" aria-label="Cuplikan 2"></button>
-        <button type="button" class="dot-pill" data-slide="2" aria-label="Cuplikan 3"></button>
+      <!-- Draggable Carousel Pagination Indicator -->
+      <div class="carousel-dots-wrap">
+        <div class="carousel-dots" id="galleryDots" role="tablist" aria-label="Pilih cuplikan layar">
+          <div class="dots-drag-pill" id="dotsDragPill" aria-hidden="true"></div>
+          <button type="button" class="dot-pill is-active" data-slide="0" aria-label="Cuplikan 1"></button>
+          <button type="button" class="dot-pill" data-slide="1" aria-label="Cuplikan 2"></button>
+          <button type="button" class="dot-pill" data-slide="2" aria-label="Cuplikan 3"></button>
+        </div>
       </div>
     </section>
 
-    <!-- Isi Proyek: Kolom Chat Liquid Glass Ala iOS -->
+    <!-- Isi Proyek: Kolom Chat Bot -->
     <section id="fitur" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-sky">Isi Proyek</span>
-        <h2>Semua kebuka dari awal, nggak ada paket pro</h2>
-        <p class="sublead">Tiap layar fokus ke satu hal: kasih jawaban cepat tanpa muter-muter menu.</p>
+        <h2>Semua fitur bisa langsung kamu gunakan tanpa biaya tambahan</h2>
+        <p class="sublead">Setiap layar dibuat sederhana agar kamu cepat mencatat dan melihat kondisi uangmu.</p>
       </div>
       <div class="bento-layout">
         <article class="glass-card pad-card bento-wide chat-window" id="bot">
@@ -322,9 +381,9 @@
           </div>
 
           <div class="chat-thread" id="chatThread">
-            <div class="bubble bot">Halo! Tap kategori di bawah buat nyoba simulasi catat otomatis.</div>
+            <div class="bubble bot">Halo! Pilih kategori di bawah untuk coba simulasi catat otomatis.</div>
             <div class="bubble user" id="catSampleUser">Nasi padang siang 25rb</div>
-            <div class="bubble bot is-accent" id="catSampleBot">Oke, masuk! Makan &amp; Minum • Rp 25.000 ✅</div>
+            <div class="bubble bot is-accent" id="catSampleBot">Sip, tercatat di Makan &amp; Minum • Rp 25.000 ✅</div>
           </div>
 
           <div class="chat-composer">
@@ -340,11 +399,11 @@
         </article>
         <article class="glass-card pad-card tint-mint">
           <h3>Data di HP sendiri</h3>
-          <p>Disimpan lokal pakai IndexedDB. Ada kunci PIN 6 digit dan opsi sidik jari biar aman.</p>
+          <p>Catatan disimpan lokal di perangkatmu pakai IndexedDB, lengkap dengan PIN 6 digit dan opsi sidik jari.</p>
         </article>
         <article class="glass-card pad-card tint-yellow">
-          <h3>Jalan walau offline</h3>
-          <p>Nggak ada sinyal tetep bisa nyatet. Pas online lagi, sinkronan dari bot langsung nyusul.</p>
+          <h3>Tetap jalan tanpa internet</h3>
+          <p>Tidak ada internet? Tenang, kamu tetap bisa mencatat transaksi seperti biasa.</p>
         </article>
       </div>
     </section>
@@ -352,24 +411,24 @@
     <!-- 3 Pilar -->
     <section class="container section">
       <div class="section-head">
-        <span class="pill-sticker tint-yellow">Kenapa Bertahan</span>
-        <h2>Tiga hal yang nggak dikompromiin</h2>
+        <span class="pill-sticker tint-yellow">Yang Diutamakan</span>
+        <h2>Tiga hal sederhana yang dijaga</h2>
       </div>
       <div class="grid-3">
         <article class="glass-card pad-card">
           <span class="step-badge">3s</span>
-          <h3>Kejelasan</h3>
-          <p>Satu tampilan buat cek sisa uang hari ini tanpa buka banyak tab.</p>
+          <h3>Jelas</h3>
+          <p>Satu tampilan untuk melihat sisa uang hari ini tanpa pindah-pindah banyak halaman.</p>
           <ul class="check-list">
-            <li>Grafik &amp; kategori jelas</li>
+            <li>Grafik dan kategori rapi</li>
             <li>Pengingat jatuh tempo</li>
-            <li>Backup &amp; restore JSON</li>
+            <li>Backup dan restore JSON</li>
           </ul>
         </article>
         <article class="glass-card pad-card">
           <span class="step-badge">0.4s</span>
-          <h3>Kecepatan</h3>
-          <p>Tetap bisa nyatet walau sinyal hilang, sinkron nyusul pas online.</p>
+          <h3>Cepat</h3>
+          <p>Tidak ada internet? Tenang, kamu tetap bisa mencatat transaksi seperti biasa.</p>
           <ul class="check-list">
             <li>Simpan lokal IndexedDB</li>
             <li>Scan struk otomatis</li>
@@ -379,11 +438,11 @@
         <article class="glass-card pad-card">
           <span class="step-badge">0</span>
           <h3>Kendali Data</h3>
-          <p>Catatan pribadi tetap di perangkatmu, bukan dijual ke pihak ketiga.</p>
+          <p>Catatan pribadimu tetap di HP sendiri, tidak dibagikan ke pihak lain.</p>
           <ul class="check-list">
             <li>Kunci PIN 6 digit</li>
             <li>Dukungan sidik jari</li>
-            <li>Export kapan saja</li>
+            <li>Bisa export kapan saja</li>
           </ul>
         </article>
       </div>
@@ -393,20 +452,20 @@
     <section id="layar" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-sky">Isi Layar</span>
-        <h2>Dirancang layar demi layar</h2>
+        <h2>Bagian yang ada di dalam aplikasi</h2>
       </div>
       <div class="grid-3">
         <article class="glass-card pad-card tint-mint">
-          <h3>Overview</h3>
-          <p>Saldo aktif, pemasukan, pengeluaran hari ini, dan jam analog di beranda.</p>
+          <h3>Beranda</h3>
+          <p>Saldo aktif, pemasukan, pengeluaran hari ini, dan jam analog langsung terlihat.</p>
         </article>
         <article class="glass-card pad-card tint-yellow">
-          <h3>Insights</h3>
-          <p>Porsi 12 kategori biar kelihatan pos mana yang paling cepat habis.</p>
+          <h3>Ringkasan</h3>
+          <p>Pembagian 12 kategori supaya kelihatan pengeluaran mana yang paling besar.</p>
         </article>
         <article class="glass-card pad-card tint-sky">
-          <h3>Goals &amp; Cicilan</h3>
-          <p>Pantau tabungan, utang/cicilan, servis kendaraan, dan jadwal tagihan.</p>
+          <h3>Tabungan &amp; Cicilan</h3>
+          <p>Pantau tabungan, utang atau cicilan, servis kendaraan, dan jadwal tagihan.</p>
         </article>
       </div>
     </section>
@@ -415,23 +474,23 @@
     <section id="alur" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-mint">Cara Pakai</span>
-        <h2>3 langkah doang dari struk ke catatan</h2>
+        <h2>Cukup 3 langkah dari struk ke catatan</h2>
       </div>
       <div class="grid-3">
         <article class="glass-card pad-card">
           <span class="step-badge">01</span>
           <h3>Kirim chat atau foto struk</h3>
-          <p>Lempar nominal atau foto struk ke @IANFintechBot, atau langsung ketik di aplikasinya.</p>
+          <p>Kirim nominal atau foto struk ke @IANFintechBot, atau langsung tulis di aplikasinya.</p>
         </article>
         <article class="glass-card pad-card">
           <span class="step-badge">02</span>
           <h3>Masuk ke kategori yang pas</h3>
-          <p>Otomatis dipilah ke 12 kategori harian kayak Makan &amp; Minum, Jajan, sampai Tagihan.</p>
+          <p>Catatan otomatis masuk ke 12 kategori harian seperti Makan &amp; Minum, Jajan, sampai Tagihan.</p>
         </article>
         <article class="glass-card pad-card">
           <span class="step-badge">03</span>
-          <h3>Cek sisa duit &amp; cetak PDF</h3>
-          <p>Pantau pengeluaran kapan aja, simpan cadangan JSON, atau cetak laporan bulanan.</p>
+          <h3>Cek sisa uang &amp; cetak PDF</h3>
+          <p>Pantau pengeluaran kapan saja, simpan cadangan JSON, atau cetak laporan bulanan.</p>
         </article>
       </div>
     </section>
@@ -439,95 +498,95 @@
     <!-- Akses Gratis -->
     <section id="akses" class="container section">
       <div class="section-head">
-        <span class="pill-sticker tint-yellow">Tanpa Paket Berbayar</span>
-        <h2>Semua jalur akses terbuka gratis</h2>
+        <span class="pill-sticker tint-yellow">Gratis Tanpa Biaya</span>
+        <h2>Semua fitur bisa langsung dipakai</h2>
       </div>
       <div class="grid-3">
         <article class="glass-card pad-card">
           <h3>Demo Web</h3>
           <p class="price-free">Gratis</p>
-          <p>Coba alur dashboard, scan struk, dan laporan tanpa instal apa pun.</p>
+          <p>Coba tampilan dashboard, scan struk, dan laporan tanpa perlu instal dulu.</p>
         </article>
         <article class="glass-card pad-card tint-mint">
           <h3>APK Android</h3>
           <p class="price-free">Gratis</p>
-          <p>Mode aplikasi penuh di HP dengan penyimpanan lokal &amp; notifikasi.</p>
+          <p>Pakai langsung di HP dengan penyimpanan lokal dan pengingat.</p>
         </article>
         <article class="glass-card pad-card tint-sky">
           <h3>Bot Telegram</h3>
           <p class="price-free">Gratis</p>
-          <p>Kirim catatan cepat ke @IANFintechBot lalu tarik ke antrean aplikasi.</p>
+          <p>Kirim catatan cepat ke @IANFintechBot lalu tarik ke dalam aplikasi.</p>
         </article>
       </div>
     </section>
 
-    <!-- Komentar & Catatan Pakai dengan Avatar AI sesuai Gender -->
+    <!-- Catatan Pengguna -->
     <section class="container section">
       <div class="section-head">
-        <span class="pill-sticker tint-sky">Catatan Pakai</span>
-        <h2>Dipakai buat rutinitas harian</h2>
+        <span class="pill-sticker tint-sky">Catatan Pengguna</span>
+        <h2>Dipakai untuk kebutuhan harian</h2>
       </div>
       <div class="grid-3 testimonial-grid">
         <article class="glass-card pad-card testimonial-card tint-sky">
-          <p class="quote-text">"Enak buat rekap belanja toko &amp; jajan harian tanpa harus buka Excel di laptop."</p>
+          <p class="quote-text">"Membantu banget buat rekap belanja dan jajan harian tanpa harus buka laptop."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=RizkyMale&amp;backgroundColor=b6e3f4" alt="Avatar Rizky" loading="lazy" />
             <div>
               <strong>Rizky Pratama</strong>
-              <span>Pemilik Toko • Laki-laki</span>
+              <span>Pemilik Toko</span>
             </div>
           </div>
         </article>
         <article class="glass-card pad-card testimonial-card tint-mint">
-          <p class="quote-text">"Foto struk langsung kebaca kategorinya, jadi akhir bulan nggak kaget lihat total."</p>
+          <p class="quote-text">"Foto struk langsung kebaca kategorinya, jadi akhir bulan lebih gampang dicek."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=NadiaFemale&amp;backgroundColor=c0aede" alt="Avatar Nadia" loading="lazy" />
             <div>
               <strong>Nadia Safitri</strong>
-              <span>Mahasiswa • Perempuan</span>
+              <span>Mahasiswa</span>
             </div>
           </div>
         </article>
         <article class="glass-card pad-card testimonial-card tint-yellow">
-          <p class="quote-text">"Backup JSON-nya bikin tenang kalau ganti browser atau bersihin cache HP."</p>
+          <p class="quote-text">"Backup JSON-nya bikin tenang kalau sewaktu-waktu ganti HP atau hapus cache."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=DimasMale&amp;backgroundColor=ffdfbf" alt="Avatar Dimas" loading="lazy" />
             <div>
               <strong>Dimas Saputra</strong>
-              <span>Freelancer • Laki-laki</span>
+              <span>Freelancer</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- FAQ dengan Simbol Terbuka / Tertutup -->
+    <!-- FAQ -->
     <section id="faq" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-yellow">Tanya Jawab</span>
-        <h2>Yang sering ditanyain</h2>
+        <h2>Yang sering ditanyakan</h2>
       </div>
       <div class="faq-wrap">
         <details class="glass-card" open>
           <summary>
-            <span>Ini beneran gratis atau ada fitur berbayar?</span>
+            <span>Apakah IAN Fintech benar-benar gratis?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
-          <p>Gratis semua. Nggak ada langganan, nggak ada tombol upgrade, emang dibikin buat dipakai sendiri &amp; dibagiin.</p>
+          <p>Iya, gratis semua. Tidak ada paket berbayar, biaya langganan, atau fitur yang dikunci.</p>
         </details>
         <details class="glass-card">
           <summary>
             <span>Kalau internet mati masih bisa dipakai?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
-          <p>Masih. Catatan lokal tetap aman jalan di HP, nanti sinkronan dari Telegram tinggal nyusul pas online.</p>
+          <p>Masih bisa. Catatan lokal tetap jalan di HP, nanti sinkron dari Telegram bisa menyusul saat online lagi.</p>
         </details>
         <details class="glass-card">
           <summary>
-            <span>Data keuangannya disimpen di mana?</span>
+            <span>Data keuangannya disimpan di mana?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
-          <p>Langsung di penyimpanan lokal perangkatmu. Kamu juga bisa export ke file JSON buat cadangan.</p>
+          <p>Langsung di penyimpanan lokal perangkatmu. Kamu juga bisa export ke file JSON untuk cadangan.</p>
         </details>
       </div>
     </section>
@@ -535,8 +594,8 @@
     <!-- CTA -->
     <section id="mulai" class="container section">
       <div class="cta-glass">
-        <h2>Langsung cobain aja</h2>
-        <p>Pilih mau buka versi demo di browser atau cek repo GitHub-nya.</p>
+        <h2>Yuk langsung coba</h2>
+        <p>Kamu bisa lihat demo langsung di browser atau cek repo GitHub-nya.</p>
         <div class="hero-cta center">
           <a href="#live-demo" class="btn btn-ink" data-mood="happy">Lihat Live Demo</a>
           <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white" data-mood="wink">Lihat Repo GitHub</a>
@@ -544,23 +603,24 @@
       </div>
     </section>
 
-    <!-- Kotak Saran Otomatis (Kirim Langsung Tanpa Redirect) -->
+    <!-- Kotak Saran Otomatis -> Cloudflare Worker -> @IANFintechNotifyBot -->
     <section id="kontak" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-mint">Kontak &amp; Saran</span>
         <h2>Kotak saran &amp; laporan bug</h2>
-        <p class="sublead">Tulis masukan atau kendala di bawah, klik kirim, dan pesan langsung masuk tanpa pindah halaman.</p>
+        <p class="sublead">Tulis masukan atau kendala di bawah. Saat dikirim, pesan diteruskan ke @IANFintechNotifyBot lewat server tanpa pindah halaman.</p>
       </div>
       <div class="contact-layout">
-        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-finance-apk.y4nnluweh.workers.dev/feedback">
+        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-finance-apk.y4nnluweh.workers.dev/feedback" novalidate>
           <div class="form-row-2">
             <label>
-              <span>Nama</span>
-              <input type="text" name="name" placeholder="Nama kamu" required />
+              <span>Nama (opsional)</span>
+              <input type="text" name="name" placeholder="Boleh dikosongkan" />
             </label>
             <label>
               <span>Kategori Pesan</span>
-              <select name="topic">
+              <select name="topic" required>
+                <option value="">-- Pilih kategori --</option>
                 <option value="Saran Fitur">💡 Saran Fitur</option>
                 <option value="Laporan Bug">🐞 Laporan Bug</option>
                 <option value="Kritik &amp; Masukan">💬 Kritik &amp; Masukan</option>
@@ -570,7 +630,7 @@
           </div>
           <label>
             <span>Pesan / Detail</span>
-            <textarea name="message" rows="4" placeholder="Tulis saran fitur, kritik, atau kendala yang ditemui..." required></textarea>
+            <textarea name="message" rows="4" placeholder="Tulis saran fitur, kritik, atau kendala yang kamu temui..." required></textarea>
           </label>
           <div class="form-actions">
             <button type="submit" class="btn btn-ink" id="sendFeedbackBtn" data-mood="focus">Kirim Saran</button>
@@ -579,20 +639,20 @@
         </form>
 
         <aside class="glass-card pad-card dev-card tint-sky">
-          <div class="dev-badge">Developer Contact</div>
+          <div class="dev-badge">Kontak Developer</div>
           <h3>Ian (@ianabcd)</h3>
-          <p>Semua pesan yang dikirim lewat kotak saran langsung tersimpan otomatis untuk ditinjau developer.</p>
+          <p>Setiap laporan yang masuk lewat kotak saran akan diteruskan ke bot notifikasi <strong>@IANFintechNotifyBot</strong> untuk dicek langsung.</p>
           <ul class="check-list">
             <li>Langsung terkirim tanpa pindah halaman</li>
-            <li>Format pesan otomatis rapi</li>
-            <li>Respon cepat untuk laporan bug</li>
+            <li>Format laporan rapi sesuai kategori</li>
+            <li>Aman karena token bot disimpan di server</li>
           </ul>
         </aside>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal Galeri (iOS Liquid Glass) -->
+  <!-- Lightbox Modal Galeri -->
   <div class="lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-card glass-card">
       <div class="lightbox-head">
@@ -607,37 +667,10 @@
     </div>
   </div>
 
-  <!-- Bottom Floating Navbar Ala iOS Liquid Glass (Draggable Pill Indicator) -->
-  <nav class="ios-tabbar-wrap" aria-label="Navigasi cepat bawah">
-    <div class="ios-tabbar" id="iosTabbar">
-      <div class="ios-tab-indicator" id="iosTabIndicator" aria-hidden="true"></div>
-      <button type="button" class="ios-tab is-active" data-target="#top" data-index="0">
-        <span class="ios-tab-ico" aria-hidden="true">⌂</span>
-        <span class="ios-tab-txt">Beranda</span>
-      </button>
-      <button type="button" class="ios-tab" data-target="#galeri" data-index="1">
-        <span class="ios-tab-ico" aria-hidden="true">◫</span>
-        <span class="ios-tab-txt">Galeri</span>
-      </button>
-      <button type="button" class="ios-tab" data-target="#fitur" data-index="2">
-        <span class="ios-tab-ico" aria-hidden="true">✦</span>
-        <span class="ios-tab-txt">Fitur</span>
-      </button>
-      <button type="button" class="ios-tab" data-target="#faq" data-index="3">
-        <span class="ios-tab-ico" aria-hidden="true">?</span>
-        <span class="ios-tab-txt">FAQ</span>
-      </button>
-      <button type="button" class="ios-tab" data-target="#kontak" data-index="4">
-        <span class="ios-tab-ico" aria-hidden="true">✉</span>
-        <span class="ios-tab-txt">Saran</span>
-      </button>
-    </div>
-  </nav>
-
   <footer class="container footer">
     <div class="footer-col">
-      <strong>IAN Finance</strong>
-      <span>© 2026 IAN Finance • Soft Neo-Brutalism &amp; Liquid Glass</span>
+      <strong>IAN Fintech</strong>
+      <span>© 2026 IAN Fintech • Gratis digunakan tanpa biaya langganan</span>
     </div>
     <div class="footer-links">
       <a href="#fitur">Fitur</a>
