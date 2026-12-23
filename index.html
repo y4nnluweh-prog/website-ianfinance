@@ -27,8 +27,8 @@
       </a>
       <div class="nav-links">
         <a href="#fitur">Fitur</a>
+        <a href="#galeri">Galeri</a>
         <a href="#alur">Cara Pakai</a>
-        <a href="#layar">Layar</a>
         <a href="#akses">Akses Gratis</a>
         <a href="#faq">Tanya Jawab</a>
         <a href="#kontak">Kontak</a>
@@ -40,8 +40,8 @@
 
     <aside class="drawer-glass" id="mobileDrawer" hidden aria-label="Menu navigasi">
       <a href="#fitur">Fitur</a>
+      <a href="#galeri">Galeri</a>
       <a href="#alur">Cara Pakai</a>
-      <a href="#layar">Layar</a>
       <a href="#akses">Akses Gratis</a>
       <a href="#faq">Tanya Jawab</a>
       <a href="#kontak">Kontak</a>
@@ -59,13 +59,30 @@
           Data disimpen di HP sendiri, tanpa paket terkunci atau tagihan bulanan.
         </p>
         <div class="hero-cta">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-glass-tint">Buka Demo Fullscreen</a>
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white">Halaman Aplikasi</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-glass-tint" data-mood="happy">Buka Demo Fullscreen</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
         </div>
         <div class="mini-chips">
           <span>12 Kategori</span>
           <span>PIN 6 Digit + Sidik Jari</span>
           <span>Offline Ready</span>
+        </div>
+
+        <!-- Maskot Kawaii Interaktif -->
+        <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Finance">
+          <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot">
+            <span class="mascot-face" id="mascotFace" aria-hidden="true">
+              <span class="eye left"></span>
+              <span class="eye right"></span>
+              <span class="cheek left"></span>
+              <span class="cheek right"></span>
+              <span class="mouth"></span>
+            </span>
+          </button>
+          <div class="mascot-copy">
+            <strong id="mascotLabel">Siap nyatet struk hari ini</strong>
+            <span id="mascotHint">Arahin kursor ke tombol atau tap maskot buat ganti ekspresi.</span>
+          </div>
         </div>
       </div>
 
@@ -114,6 +131,78 @@
       <div class="glass-card strip-card tint-mint">
         <strong data-target="3">0</strong>
         <span>Jalur: Web, APK, Bot</span>
+      </div>
+    </section>
+
+    <!-- Galeri Screenshot Asli IAN Finance -->
+    <section id="galeri" class="container section">
+      <div class="section-head">
+        <span class="pill-sticker tint-mint">Galeri Layar</span>
+        <h2>Cuplikan layar aplikasi IAN Finance</h2>
+        <p class="sublead">
+          Taruh screenshot asli dari repo <code>IAN-Finance-apk</code> di folder <code>assets/</code> lalu ganti atribut <code>src</code>-nya kalau mau tampilkan gambar aslinya.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <article class="glass-card gallery-card">
+          <div class="shot-frame tint-mint">
+            <img
+              src="assets/shot-dashboard.png"
+              alt="Tangkapan layar beranda IAN Finance dengan jam analog dan ringkasan saldo"
+              loading="lazy"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            />
+            <div class="shot-fallback" hidden>
+              <span class="shot-tag">01 • Beranda</span>
+              <strong>Dashboard &amp; Jam</strong>
+              <small>assets/shot-dashboard.png</small>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <h3>Beranda &amp; Scan Struk</h3>
+            <p>Sapaan sesuai waktu, jam analog, tombol scan struk, dan ringkasan arus kas.</p>
+          </div>
+        </article>
+
+        <article class="glass-card gallery-card">
+          <div class="shot-frame tint-yellow">
+            <img
+              src="assets/shot-telegram.png"
+              alt="Tangkapan layar sinkronisasi bot Telegram IAN Finance"
+              loading="lazy"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            />
+            <div class="shot-fallback" hidden>
+              <span class="shot-tag">02 • Bot</span>
+              <strong>Antrean @IANFintechBot</strong>
+              <small>assets/shot-telegram.png</small>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <h3>Sinkron Bot Telegram</h3>
+            <p>Catatan dan foto struk dari antrean KV langsung masuk ke 12 kategori.</p>
+          </div>
+        </article>
+
+        <article class="glass-card gallery-card">
+          <div class="shot-frame tint-sky">
+            <img
+              src="assets/shot-report.png"
+              alt="Tangkapan layar laporan PDF dan cadangan JSON IAN Finance"
+              loading="lazy"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            />
+            <div class="shot-fallback" hidden>
+              <span class="shot-tag">03 • Arsip</span>
+              <strong>PDF &amp; Backup JSON</strong>
+              <small>assets/shot-report.png</small>
+            </div>
+          </div>
+          <div class="gallery-meta">
+            <h3>Laporan PDF &amp; Backup</h3>
+            <p>Tabel berbingkai rapi dengan kategori berwarna serta export/restore JSON.</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -311,8 +400,8 @@
         <h2>Langsung cobain aja</h2>
         <p>Pilih mau buka versi demo di browser atau cek repo GitHub-nya.</p>
         <div class="hero-cta center">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-ink">Buka Demo Fullscreen</a>
-          <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white">Lihat Repo GitHub</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-ink" data-mood="happy">Buka Demo Fullscreen</a>
+          <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white" data-mood="wink">Lihat Repo GitHub</a>
         </div>
       </div>
     </section>
@@ -336,7 +425,7 @@
           <span>Pesan</span>
           <textarea name="message" rows="4" placeholder="Tulis saran fitur atau kendala..." required></textarea>
         </label>
-        <button type="submit" class="btn btn-ink">Kirim Pesan</button>
+        <button type="submit" class="btn btn-ink" data-mood="focus">Kirim Pesan</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -349,7 +438,7 @@
     </div>
     <div class="footer-links">
       <a href="#fitur">Fitur</a>
-      <a href="#layar">Layar</a>
+      <a href="#galeri">Galeri</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/y4nnluweh-prog/website-ianfinance">GitHub</a>
       <a href="#top">Balik ke atas ↑</a>
