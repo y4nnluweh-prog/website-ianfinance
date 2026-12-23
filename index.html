@@ -58,8 +58,69 @@
           Web app &amp; APK buatan pribadi buat nyatet duit masuk-keluar bareng bot Telegram.
           Data disimpen di HP sendiri, tanpa paket terkunci atau tagihan bulanan.
         </p>
+
+        <!-- Halaman Live Demo tepat di area tombol hero (posisi tanda merah) -->
+        <div class="hero-stage" id="live-demo" aria-label="Mockup iPhone interaktif live demo IAN Finance">
+          <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
+
+          <div class="iphone-frame" id="iphoneMockup">
+            <div class="iphone-screen">
+              <!-- Status Bar & Dynamic Island Kosongan Ala iOS -->
+              <div class="iphone-status">
+                <span class="status-time" id="iphoneTime">23:25</span>
+                <button type="button" class="dynamic-island" id="dynamicIsland" aria-expanded="false" aria-label="Dynamic Island">
+                  <span class="island-lens" aria-hidden="true"></span>
+                </button>
+                <span class="status-icons" aria-hidden="true">
+                  <span class="sig-bars"><i></i><i></i><i></i></span>
+                  <span class="bat-pill"><i></i></span>
+                </span>
+              </div>
+
+              <!-- Konten Live Demo Iframe -->
+              <div class="iphone-viewport">
+                <iframe
+                  id="liveDemoFrame"
+                  title="Live Demo IAN Finance"
+                  src="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                ></iframe>
+
+                <!-- Fallback / Quick Preview jika offline -->
+                <div class="demo-fallback" id="demoFallback" hidden>
+                  <div class="wallet-glass">
+                    <small>Sisa Budget Bulan Ini</small>
+                    <strong>Rp 1.850.000</strong>
+                  </div>
+                  <div class="tx-glass">
+                    <span>🍜 Makan &amp; Minum</span>
+                    <b>-Rp 25.000</b>
+                  </div>
+                  <div class="tx-glass">
+                    <span>⛽ Transportasi / Bensin</span>
+                    <b>-Rp 40.000</b>
+                  </div>
+                  <div class="tx-glass in">
+                    <span>💰 Uang Masuk</span>
+                    <b>+Rp 500.000</b>
+                  </div>
+                  <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm fallback-btn">
+                    Buka Fullscreen ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Home Indicator -->
+              <div class="iphone-home" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="float-glass note-bottom">🔒 PIN &amp; Biometrik aktif</div>
+        </div>
+
         <div class="hero-cta">
-          <a href="#live-demo" class="btn btn-glass-tint" data-mood="happy">Lihat Live Demo</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-glass-tint" data-mood="happy">Buka Fullscreen Demo</a>
           <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
           <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus">
             Salin Link Demo
@@ -88,67 +149,6 @@
             <span id="mascotHint">Arahin kursor ke tombol atau tap maskot buat ganti ekspresi.</span>
           </div>
         </div>
-      </div>
-
-      <!-- Dynamic iPhone Mockup • Ringkas & Enak Dilihat -->
-      <div class="hero-stage" id="live-demo" aria-label="Mockup iPhone interaktif live demo IAN Finance">
-        <div class="float-glass note-top draggable-glass" data-draggable title="Tahan &amp; geser">⏰ Pengingat • Tagihan jatuh tempo</div>
-
-        <div class="iphone-frame" id="iphoneMockup">
-          <div class="iphone-screen">
-            <!-- Status Bar & Dynamic Island -->
-            <div class="iphone-status">
-              <span class="status-time" id="iphoneTime">22:40</span>
-              <button type="button" class="dynamic-island" id="dynamicIsland" aria-expanded="false" aria-label="Status mode demo">
-                <span class="island-dot"></span>
-                <span class="island-label">DEMO • READ ONLY</span>
-              </button>
-              <span class="status-icons" aria-hidden="true">
-                <span class="sig-bars"><i></i><i></i><i></i></span>
-                <span class="bat-pill"><i></i></span>
-              </span>
-            </div>
-
-            <!-- Konten Live Demo Iframe (banner ganda dihilangkan, fokus ke app) -->
-            <div class="iphone-viewport">
-              <iframe
-                id="liveDemoFrame"
-                title="Live Demo IAN Finance (Read Only)"
-                src="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              ></iframe>
-
-              <!-- Fallback / Quick Preview Read Only jika offline -->
-              <div class="demo-fallback" id="demoFallback" hidden>
-                <div class="wallet-glass">
-                  <small>Sisa Budget Bulan Ini</small>
-                  <strong>Rp 1.850.000</strong>
-                </div>
-                <div class="tx-glass">
-                  <span>🍜 Makan &amp; Minum</span>
-                  <b>-Rp 25.000</b>
-                </div>
-                <div class="tx-glass">
-                  <span>⛽ Transportasi / Bensin</span>
-                  <b>-Rp 40.000</b>
-                </div>
-                <div class="tx-glass in">
-                  <span>💰 Uang Masuk</span>
-                  <b>+Rp 500.000</b>
-                </div>
-                <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm fallback-btn">
-                  Buka Fullscreen ↗
-                </a>
-              </div>
-            </div>
-
-            <!-- Home Indicator -->
-            <div class="iphone-home" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="float-glass note-bottom draggable-glass" data-draggable title="Tahan &amp; geser">🔒 PIN &amp; Biometrik aktif</div>
       </div>
     </section>
 
@@ -544,15 +544,15 @@
       </div>
     </section>
 
-    <!-- Kontak & Saran Terhubung ke Telegram Developer -->
+    <!-- Kotak Saran Otomatis (Kirim Langsung Tanpa Redirect) -->
     <section id="kontak" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-mint">Kontak &amp; Saran</span>
-        <h2>Kirim masukan atau laporan bug ke Telegram</h2>
-        <p class="sublead">Pesan langsung diarahkan ke Telegram developer <strong>@ianabcd</strong> dalam format rapi.</p>
+        <h2>Kotak saran &amp; laporan bug</h2>
+        <p class="sublead">Tulis masukan atau kendala di bawah, klik kirim, dan pesan langsung masuk tanpa pindah halaman.</p>
       </div>
       <div class="contact-layout">
-        <form class="glass-card pad-card contact-form" id="contactForm">
+        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-finance-apk.y4nnluweh.workers.dev/feedback">
           <div class="form-row-2">
             <label>
               <span>Nama</span>
@@ -573,8 +573,7 @@
             <textarea name="message" rows="4" placeholder="Tulis saran fitur, kritik, atau kendala yang ditemui..." required></textarea>
           </label>
           <div class="form-actions">
-            <button type="submit" class="btn btn-ink" data-mood="focus">✈️ Kirim via Telegram</button>
-            <a href="https://t.me/ianabcd" target="_blank" rel="noopener noreferrer" class="btn btn-white">Chat Langsung @ianabcd</a>
+            <button type="submit" class="btn btn-ink" id="sendFeedbackBtn" data-mood="focus">Kirim Saran</button>
           </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -582,11 +581,11 @@
         <aside class="glass-card pad-card dev-card tint-sky">
           <div class="dev-badge">Developer Contact</div>
           <h3>Ian (@ianabcd)</h3>
-          <p>Kalau nemu bug tampilan, error sinkron bot, atau punya ide fitur baru, langsung lempar aja lewat form di samping atau chat Telegram.</p>
+          <p>Semua pesan yang dikirim lewat kotak saran langsung tersimpan otomatis untuk ditinjau developer.</p>
           <ul class="check-list">
+            <li>Langsung terkirim tanpa pindah halaman</li>
             <li>Format pesan otomatis rapi</li>
-            <li>Bisa lampirkan screenshot di Telegram</li>
-            <li>Respon langsung dari developer</li>
+            <li>Respon cepat untuk laporan bug</li>
           </ul>
         </aside>
       </div>
@@ -608,18 +607,32 @@
     </div>
   </div>
 
-  <!-- Tombol Floating Draggable Ala Liquid Glass iOS -->
-  <a
-    href="#kontak"
-    class="floating-tg draggable-glass"
-    id="floatingTg"
-    data-draggable
-    title="Tahan &amp; geser ke mana saja"
-    aria-label="Kirim saran via Telegram"
-  >
-    <span class="ftg-dot" aria-hidden="true"></span>
-    <span>✈️ Saran</span>
-  </a>
+  <!-- Bottom Floating Navbar Ala iOS Liquid Glass (Draggable Pill Indicator) -->
+  <nav class="ios-tabbar-wrap" aria-label="Navigasi cepat bawah">
+    <div class="ios-tabbar" id="iosTabbar">
+      <div class="ios-tab-indicator" id="iosTabIndicator" aria-hidden="true"></div>
+      <button type="button" class="ios-tab is-active" data-target="#top" data-index="0">
+        <span class="ios-tab-ico" aria-hidden="true">⌂</span>
+        <span class="ios-tab-txt">Beranda</span>
+      </button>
+      <button type="button" class="ios-tab" data-target="#galeri" data-index="1">
+        <span class="ios-tab-ico" aria-hidden="true">◫</span>
+        <span class="ios-tab-txt">Galeri</span>
+      </button>
+      <button type="button" class="ios-tab" data-target="#fitur" data-index="2">
+        <span class="ios-tab-ico" aria-hidden="true">✦</span>
+        <span class="ios-tab-txt">Fitur</span>
+      </button>
+      <button type="button" class="ios-tab" data-target="#faq" data-index="3">
+        <span class="ios-tab-ico" aria-hidden="true">?</span>
+        <span class="ios-tab-txt">FAQ</span>
+      </button>
+      <button type="button" class="ios-tab" data-target="#kontak" data-index="4">
+        <span class="ios-tab-ico" aria-hidden="true">✉</span>
+        <span class="ios-tab-txt">Saran</span>
+      </button>
+    </div>
+  </nav>
 
   <footer class="container footer">
     <div class="footer-col">
