@@ -35,7 +35,7 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3, .brand, .step-badge, .strip-card strong {
+h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   font-family: "Fredoka", system-ui, sans-serif;
 }
 
@@ -70,6 +70,7 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong {
 
 /* Base Liquid Glass + Specular Glare */
 .nav-glass,
+.drawer-glass,
 .glass-card,
 .phone-glass,
 .float-glass,
@@ -83,6 +84,7 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong {
   box-shadow: var(--shadow);
 }
 .nav-glass::after,
+.drawer-glass::after,
 .glass-card::after,
 .phone-glass::after,
 .cta-glass::after {
@@ -100,7 +102,7 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong {
   transition: opacity 0.2s ease;
 }
 
-/* Navbar Pill */
+/* Navbar Pill & Drawer */
 .nav-wrap { position: sticky; top: 14px; z-index: 20; padding: 0 14px; }
 .nav-glass {
   max-width: 1040px;
@@ -124,9 +126,29 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong {
   border-radius: 12px;
   box-shadow: 2px 2px 0 rgba(30, 36, 48, 0.25);
 }
-.nav-links { display: flex; gap: 18px; }
-.nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92rem; opacity: 0.88; }
+.nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.9rem; opacity: 0.88; }
 .nav-links a:hover { opacity: 1; text-decoration: underline; }
+
+.drawer-glass {
+  max-width: 1040px;
+  margin: 10px auto 0;
+  padding: 14px 18px;
+  border-radius: 24px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.drawer-glass[hidden] { display: none; }
+.drawer-glass a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
 
 /* Buttons & Kawaii Stickers */
 .btn {
@@ -135,6 +157,8 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong {
   border: 2px solid var(--neo-line);
   text-decoration: none; font-weight: 700; color: var(--ink);
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font-family: inherit;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(30, 36, 48, 0.26); }
@@ -174,6 +198,7 @@ h1 span {
   transform: rotate(1deg);
 }
 .lead { font-size: 1.04rem; max-width: 50ch; margin: 0 0 22px; opacity: 0.92; }
+.sublead { margin: 8px 0 0; max-width: 56ch; opacity: 0.85; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-cta.center { justify-content: center; }
 
@@ -233,7 +258,7 @@ h1 span {
 .note-bottom { bottom: 0; left: 0; transform: rotate(-2.5deg); }
 
 /* Grids, Bento & Cards */
-.strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
 .strip-card { border-radius: var(--radius); padding: 20px; text-align: center; }
 .strip-card strong { display: block; font-size: 2.25rem; line-height: 1; }
 .strip-card span { font-weight: 600; font-size: 0.9rem; opacity: 0.88; }
@@ -247,10 +272,25 @@ h1 span {
 .pad-card { border-radius: var(--radius); padding: 22px; }
 
 .step-badge {
-  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  display: inline-grid; place-items: center; min-width: 44px; height: 40px; padding: 0 10px;
   background: rgba(255, 230, 109, 0.84);
   border: 2px solid var(--neo-line); border-radius: 13px;
   font-weight: 700; box-shadow: 2px 2px 0 rgba(30, 36, 48, 0.18);
+}
+
+.check-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.price-free {
+  margin: 6px 0 10px;
+  font-size: 1.55rem;
+  font-weight: 700;
 }
 
 .chat-preview { display: grid; gap: 10px; margin-top: 18px; }
@@ -261,7 +301,7 @@ h1 span {
 .bubble.user { background: rgba(255, 255, 255, 0.8); justify-self: end; }
 .bubble.bot { background: rgba(184, 242, 230, 0.78); justify-self: start; }
 
-/* FAQ & CTA */
+/* FAQ, CTA & Contact Form */
 .faq-wrap { display: grid; gap: 12px; }
 details.glass-card { border-radius: 20px; padding: 14px 18px; }
 summary { font-weight: 700; cursor: pointer; }
@@ -275,15 +315,50 @@ summary { font-weight: 700; cursor: pointer; }
 }
 .cta-glass h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
 
+.contact-form {
+  display: grid;
+  gap: 14px;
+  max-width: 680px;
+}
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--neo-line);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.form-status {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
 .footer {
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
   padding: 24px 0 42px; font-weight: 600; font-size: 0.9rem;
 }
-.footer a { color: var(--ink); }
+.footer-col { display: grid; gap: 2px; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer a { color: var(--ink); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
 
 .tint-mint { background: rgba(184, 242, 230, 0.44); }
 .tint-yellow { background: rgba(255, 230, 109, 0.48); }
 .tint-sky { background: rgba(160, 231, 255, 0.44); }
+
+@media (max-width: 960px) {
+  .strip-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 860px) {
   .hero, .strip-grid, .grid-3, .bento-layout { grid-template-columns: 1fr; }
@@ -295,7 +370,7 @@ summary { font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blob { animation: none; }
-  .btn, .nav-glass::after, .glass-card::after, .phone-glass::after, .cta-glass::after {
+  .btn, .nav-glass::after, .drawer-glass::after, .glass-card::after, .phone-glass::after, .cta-glass::after {
     transition: none;
   }
 }
