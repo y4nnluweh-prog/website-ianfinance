@@ -51,7 +51,43 @@
     }
   }
 
-  // Tutup link anchor di mobile kalau nanti ditambah drawer/menu
+  // Menu drawer toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  const setDrawerState = (open) => {
+    if (!menuToggle || !mobileDrawer) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+  };
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setDrawerState(!isOpen);
+    });
+
+    document.addEventListener('click', (event) => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      if (!isOpen) return;
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !mobileDrawer.contains(target) &&
+        !menuToggle.contains(target)
+      ) {
+        setDrawerState(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setDrawerState(false);
+      }
+    });
+  }
+
+  // Smooth scroll anchor + tutup drawer otomatis saat link diklik
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const id = link.getAttribute('href');
@@ -60,6 +96,7 @@
       if (!targetEl) return;
 
       event.preventDefault();
+      setDrawerState(false);
       targetEl.scrollIntoView({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
         block: 'start',
@@ -67,10 +104,31 @@
     });
   });
 
+  // Form kontak lokal (feedback status langsung tanpa reload)
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(contactForm);
+      const name = String(formData.get('name') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+
+      if (!name || !message) {
+        formStatus.textContent = 'Isi nama dan pesan dulu ya.';
+        return;
+      }
+
+      formStatus.textContent = `Makasih ${name}, catatanmu udah kecatat di sesi ini.`;
+      contactForm.reset();
+    });
+  }
+
   // Efek pantulan cahaya lembut (specular glare) di kartu Liquid Glass
   if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     const glassTargets = document.querySelectorAll(
-      '.glass-card, .phone-glass, .cta-glass, .nav-glass'
+      '.glass-card, .phone-glass, .cta-glass, .nav-glass, .drawer-glass'
     );
 
     glassTargets.forEach((card) => {
