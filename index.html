@@ -61,7 +61,11 @@
         <div class="hero-cta">
           <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-glass-tint" data-mood="happy">Buka Demo Fullscreen</a>
           <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
+          <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus">
+            Salin Link Demo
+          </button>
         </div>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
         <div class="mini-chips">
           <span>12 Kategori</span>
           <span>PIN 6 Digit + Sidik Jari</span>
@@ -140,11 +144,11 @@
         <span class="pill-sticker tint-mint">Galeri Layar</span>
         <h2>Cuplikan layar aplikasi IAN Finance</h2>
         <p class="sublead">
-          Taruh screenshot asli dari repo <code>IAN-Finance-apk</code> di folder <code>assets/</code> lalu ganti atribut <code>src</code>-nya kalau mau tampilkan gambar aslinya.
+          Klik kartu buat buka pratinjau besar. Taruh gambar asli dari repo <code>IAN-Finance-apk</code> di folder <code>assets/</code> lalu sesuaikan nama filenya.
         </p>
       </div>
       <div class="gallery-grid">
-        <article class="glass-card gallery-card">
+        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Beranda & Scan Struk" data-shot-src="assets/shot-dashboard.png" data-shot-desc="Sapaan sesuai waktu, jam analog, tombol scan struk, dan ringkasan arus kas.">
           <div class="shot-frame tint-mint">
             <img
               src="assets/shot-dashboard.png"
@@ -164,7 +168,7 @@
           </div>
         </article>
 
-        <article class="glass-card gallery-card">
+        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Sinkron Bot Telegram" data-shot-src="assets/shot-telegram.png" data-shot-desc="Catatan dan foto struk dari antrean KV langsung masuk ke 12 kategori.">
           <div class="shot-frame tint-yellow">
             <img
               src="assets/shot-telegram.png"
@@ -184,7 +188,7 @@
           </div>
         </article>
 
-        <article class="glass-card gallery-card">
+        <article class="glass-card gallery-card" tabindex="0" role="button" data-shot-title="Laporan PDF & Backup" data-shot-src="assets/shot-report.png" data-shot-desc="Tabel berbingkai rapi dengan kategori berwarna serta export/restore JSON.">
           <div class="shot-frame tint-sky">
             <img
               src="assets/shot-report.png"
@@ -206,7 +210,7 @@
       </div>
     </section>
 
-    <!-- Fitur Nyata -->
+    <!-- Fitur Nyata + Simulator 12 Kategori Bot -->
     <section id="fitur" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-sky">Isi Proyek</span>
@@ -218,13 +222,21 @@
           <div>
             <h3>Nyambung ke @IANFintechBot</h3>
             <p>
-              Males buka aplikasi? Chat aja di Telegram. Antrean catatan bakal langsung
-              masuk begitu kamu buka IAN Finance.
+              Coba pilih kategori di bawah buat lihat contoh catatan yang masuk ke antrean sinkron
+              <code>ian-finance-apk.y4nnluweh.workers.dev</code>.
             </p>
+            <div class="cat-chips" id="catChips" role="group" aria-label="Pilih kategori transaksi">
+              <button type="button" class="cat-chip is-active" data-cat="Makan & Minum" data-sample="Nasi padang siang 25rb" data-amount="Rp 25.000">Makan &amp; Minum</button>
+              <button type="button" class="cat-chip" data-cat="Belanja Harian" data-sample="Beras & minyak 68rb" data-amount="Rp 68.000">Belanja Harian</button>
+              <button type="button" class="cat-chip" data-cat="Jajan / Ngemil" data-sample="Kopi susu 18rb" data-amount="Rp 18.000">Jajan / Ngemil</button>
+              <button type="button" class="cat-chip" data-cat="Transportasi / Bensin" data-sample="Pertalite 40rb" data-amount="Rp 40.000">Transportasi / Bensin</button>
+              <button type="button" class="cat-chip" data-cat="Tagihan / Listrik" data-sample="Token listrik 100rb" data-amount="Rp 100.000">Tagihan / Listrik</button>
+              <button type="button" class="cat-chip" data-cat="Pulsa / Kuota / Wifi" data-sample="Paket data 55rb" data-amount="Rp 55.000">Pulsa / Kuota / Wifi</button>
+            </div>
           </div>
           <div class="chat-preview">
-            <div class="bubble user">Kopi susu 18rb</div>
-            <div class="bubble bot">Oke, masuk! Jajan / Ngemil • Rp 18.000 ✅</div>
+            <div class="bubble user" id="catSampleUser">Nasi padang siang 25rb</div>
+            <div class="bubble bot" id="catSampleBot">Oke, masuk! Makan &amp; Minum • Rp 25.000 ✅</div>
           </div>
         </article>
         <article class="glass-card pad-card tint-mint">
@@ -430,6 +442,25 @@
       </form>
     </section>
   </main>
+
+  <!-- Lightbox Modal Galeri -->
+  <div class="lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card glass-card">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle">Pratinjau Layar</strong>
+        <button type="button" class="btn btn-ink btn-sm" id="lightboxClose">Tutup</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" hidden />
+        <div class="shot-fallback" id="lightboxFallback">
+          <span class="shot-tag">Belum ada file gambar</span>
+          <strong id="lightboxFallbackName">assets/shot-dashboard.png</strong>
+          <small>Upload screenshot asli ke folder assets/ di repo kamu.</small>
+        </div>
+      </div>
+      <p id="lightboxDesc" class="lightbox-desc"></p>
+    </div>
+  </div>
 
   <footer class="container footer">
     <div class="footer-col">
