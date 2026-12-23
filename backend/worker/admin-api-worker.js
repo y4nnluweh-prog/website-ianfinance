@@ -1,5 +1,5 @@
 /**
- * IAN Fintech Admin Control Panel — Backend API Worker v3.0
+ * IAN Fintech Admin Control Panel — Backend API Worker v3.3.0
  * Terpisah dari worker notifikasi existing (ian-fintech-notify.y4nnluweh.workers.dev)
  *
  * Required Secrets (Cloudflare Dashboard):
@@ -7,6 +7,10 @@
  * - SUPABASE_ANON_KEY
  * - SUPABASE_SERVICE_ROLE_KEY
  * - ALLOWED_ORIGINS (contoh: https://y4nnluweh-prog.github.io)
+ *
+ * Optional Bindings / Secrets:
+ * - MEDIA_BUCKET (R2 Bucket Binding; jika belum dipasang otomatis fallback ke Supabase)
+ * - GITHUB_TOKEN (Fine-grained PAT Actions Read+Write untuk trigger workflow)
  */
 
 const DEFAULT_ORIGINS = ['https://y4nnluweh-prog.github.io'];
@@ -16,7 +20,7 @@ function corsHeaders(request, env) {
   const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
   const list = allowed.length ? allowed : DEFAULT_ORIGINS;
   return {
-    'Access-Control-Allow-Origin': list.includes(origin) ? origin : list[0],
+    'Access-Control-Allow-Origin': list.includes(origin) ? origin : '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Vary': 'Origin',
@@ -27,7 +31,11 @@ function corsHeaders(request, env) {
 function json(request, env, body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(request, env) },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...corsHeaders(request, env),
+    },
   });
 }
 
@@ -95,15 +103,48 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // 0. Public Read Endpoints (untuk sinkronisasi website utama GitHub Pages)
+    // 0. Public Bootstrap & Sync Endpoints (dipanggil website utama tanpa login)
+    if (request.method === 'GET' && path === '/api/public/bootstrap') {
+      const [idRes, stRes, navRes, pgRes] = await Promise.all([
+        supabaseRest(env, 'website_settings?key=eq.identity&select=value'),
+        supabaseRest(env, 'website_settings?key=eq.system&select=value'),
+        supabaseRest(env, 'website_navigation?is_active=eq.true&select=*&order=sort_order.asc,created_at.asc'),
+        supabaseRest(env, 'website_pages?status=eq.published&select=slug,title,content,updated_at&order=updated_at.desc'),
+      ]);
+      const identity = Array.isArray(idRes.data) && idRes.data[0] ? idRes.data[0].value : {};
+      const settings = Array.isArray(stRes.data) && stRes.data[0] ? stRes.data[0].value : {};
+      return json(request, env, {
+        ok: true,
+        data: {
+          identity,
+          settings,
+          navigation: Array.isArray(navRes.data) ? navRes.data : [],
+          pages: Array.isArray(pgRes.data) ? pgRes.data : [],
+        },
+        synced_at: new Date().toISOString(),
+      });
+    }
+
     if (request.method === 'GET' && path === '/api/public/identity') {
       const res = await supabaseRest(env, 'website_settings?key=eq.identity&select=value');
       const row = Array.isArray(res.data) && res.data[0] ? res.data[0].value : {};
       return json(request, env, { ok: true, data: row });
     }
+
     if (request.method === 'GET' && path === '/api/public/navigation') {
       const res = await supabaseRest(env, 'website_navigation?is_active=eq.true&select=*&order=sort_order.asc,created_at.asc');
       return json(request, env, { ok: true, data: Array.isArray(res.data) ? res.data : [] });
+    }
+
+    if (request.method === 'GET' && path.startsWith('/api/public/media/')) {
+      if (!env.MEDIA_BUCKET) return new Response('R2 not bound', { status: 404 });
+      const key = decodeURIComponent(path.replace('/api/public/media/', ''));
+      const obj = await env.MEDIA_BUCKET.get(key);
+      if (!obj) return new Response('Not found', { status: 404 });
+      const headers = new Headers();
+      obj.writeHttpMetadata(headers);
+      headers.set('etag', obj.httpEtag);
+      return new Response(obj.body, { headers });
     }
 
     // 1. Public Health Check
@@ -111,9 +152,11 @@ export default {
       return json(request, env, {
         ok: true,
         service: 'ian-fintech-admin-api',
-        version: '3.1.0',
+        version: '3.3.0',
         supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY),
         serviceRoleConfigured: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
+        r2Configured: Boolean(env.MEDIA_BUCKET),
+        githubConfigured: Boolean(env.GITHUB_TOKEN),
         timestamp: new Date().toISOString(),
       });
     }
@@ -180,7 +223,7 @@ export default {
           }),
         });
         if (!res.ok) return json(request, env, { ok: false, error: 'Gagal menyimpan identity.', detail: res.data }, res.status);
-        await writeAuditLog(env, 'UPDATE_IDENTITY', 'website_settings:identity', body);
+        await writeAuditLog(env, 'UPDATE_IDENTITY', 'website_settings:identity', { site_name: body.site_name, has_logo: Boolean(body.logo_data_url) });
         return json(request, env, { ok: true, data: body });
       }
     }
@@ -326,6 +369,159 @@ export default {
         await writeAuditLog(env, 'CREATE_BACKUP', 'website_backups');
         return json(request, env, { ok: true, data: res.data });
       }
+    }
+
+    // 9. Media Storage (Cloudflare R2 jika MEDIA_BUCKET terpasang, fallback Supabase website_settings key='media_library')
+    if (path === '/api/admin/media') {
+      if (request.method === 'GET') {
+        if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.list === 'function') {
+          const listed = await env.MEDIA_BUCKET.list({ limit: 100 });
+          const items = (listed.objects || []).map((obj) => ({
+            id: obj.key,
+            name: obj.key,
+            size: obj.size,
+            uploaded_at: obj.uploaded,
+            source: 'r2',
+            url: `${url.origin}/api/public/media/${encodeURIComponent(obj.key)}`,
+          }));
+          return json(request, env, { ok: true, source: 'r2', data: items });
+        }
+        const res = await supabaseRest(env, 'website_settings?key=eq.media_library&select=value');
+        const list = Array.isArray(res.data) && res.data[0] && Array.isArray(res.data[0].value) ? res.data[0].value : [];
+        return json(request, env, { ok: true, source: 'supabase', data: list });
+      }
+      if (request.method === 'POST') {
+        const body = await request.json().catch(() => ({}));
+        if (!body.name || !body.data_url) {
+          return json(request, env, { ok: false, error: 'Nama file dan data_url wajib diisi.' }, 400);
+        }
+        const safeName = `${Date.now()}-${String(body.name).replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.put === 'function') {
+          const parts = String(body.data_url).split(',');
+          const b64 = parts[1] || '';
+          const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+          await env.MEDIA_BUCKET.put(safeName, bin, {
+            httpMetadata: { contentType: body.type || 'image/png' },
+          });
+          await writeAuditLog(env, 'UPLOAD_MEDIA', `r2:${safeName}`, { name: safeName, size: bin.byteLength });
+          return json(request, env, {
+            ok: true,
+            source: 'r2',
+            data: {
+              id: safeName,
+              name: safeName,
+              size: bin.byteLength,
+              uploaded_at: new Date().toISOString(),
+              url: `${url.origin}/api/public/media/${encodeURIComponent(safeName)}`,
+            },
+          });
+        }
+        const cur = await supabaseRest(env, 'website_settings?key=eq.media_library&select=value');
+        const list = Array.isArray(cur.data) && cur.data[0] && Array.isArray(cur.data[0].value) ? cur.data[0].value : [];
+        const newItem = {
+          id: safeName,
+          name: body.name,
+          type: body.type || 'image/png',
+          size: Number(body.size || 0),
+          uploaded_at: new Date().toISOString(),
+          url: body.data_url,
+          source: 'supabase',
+        };
+        const updated = [newItem, ...list].slice(0, 30);
+        const saveRes = await supabaseRest(env, 'website_settings?on_conflict=key', {
+          method: 'POST',
+          prefer: 'resolution=merge-duplicates,return=representation',
+          body: JSON.stringify({ key: 'media_library', value: updated, updated_at: new Date().toISOString() }),
+        });
+        if (!saveRes.ok) return json(request, env, { ok: false, error: 'Gagal menyimpan media ke Supabase.' }, saveRes.status);
+        await writeAuditLog(env, 'UPLOAD_MEDIA', `supabase:${safeName}`, { name: body.name });
+        return json(request, env, { ok: true, source: 'supabase', data: newItem });
+      }
+    }
+
+    if (path.startsWith('/api/admin/media/') && request.method === 'DELETE') {
+      const id = decodeURIComponent(path.split('/').pop());
+      if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.delete === 'function') {
+        await env.MEDIA_BUCKET.delete(id);
+        await writeAuditLog(env, 'DELETE_MEDIA', `r2:${id}`);
+        return json(request, env, { ok: true });
+      }
+      const cur = await supabaseRest(env, 'website_settings?key=eq.media_library&select=value');
+      const list = Array.isArray(cur.data) && cur.data[0] && Array.isArray(cur.data[0].value) ? cur.data[0].value : [];
+      const updated = list.filter((it) => it.id !== id);
+      await supabaseRest(env, 'website_settings?on_conflict=key', {
+        method: 'POST',
+        prefer: 'resolution=merge-duplicates,return=representation',
+        body: JSON.stringify({ key: 'media_library', value: updated, updated_at: new Date().toISOString() }),
+      });
+      await writeAuditLog(env, 'DELETE_MEDIA', `supabase:${id}`);
+      return json(request, env, { ok: true });
+    }
+
+    // 10. GitHub Actions Deployment Status & Trigger
+    if (path === '/api/admin/deployment/status' && request.method === 'GET') {
+      const repo = env.GITHUB_REPO || 'y4nnluweh-prog/website-ianfinance';
+      const branch = env.GITHUB_BRANCH || 'main';
+      if (!env.GITHUB_TOKEN) {
+        return json(request, env, {
+          ok: true,
+          mode: 'ready-no-token',
+          repo,
+          branch,
+          message: 'Worker deployment aktif & siap. Tambahkan secret GITHUB_TOKEN di Cloudflare Worker untuk trigger workflow otomatis.',
+          runs: [],
+        });
+      }
+      const ghRes = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=10`, {
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'ian-fintech-admin-api',
+        },
+      });
+      const ghData = await ghRes.json().catch(() => ({}));
+      if (!ghRes.ok) {
+        return json(request, env, { ok: false, error: ghData.message || 'Gagal membaca GitHub Actions.' }, ghRes.status);
+      }
+      const runs = (ghData.workflow_runs || []).map((r) => ({
+        id: r.id,
+        name: r.name,
+        status: r.status,
+        conclusion: r.conclusion,
+        head_branch: r.head_branch,
+        created_at: r.created_at,
+        html_url: r.html_url,
+      }));
+      return json(request, env, { ok: true, mode: 'connected', repo, branch, runs });
+    }
+
+    if (path === '/api/admin/deployment/trigger' && request.method === 'POST') {
+      const repo = env.GITHUB_REPO || 'y4nnluweh-prog/website-ianfinance';
+      const body = await request.json().catch(() => ({}));
+      const ref = body.ref || env.GITHUB_BRANCH || 'main';
+      const workflow = body.workflow || env.GITHUB_WORKFLOW || 'deploy.yml';
+      if (!env.GITHUB_TOKEN) {
+        return json(request, env, {
+          ok: false,
+          error: 'Secret GITHUB_TOKEN belum ditambahkan di Cloudflare Worker ian-fintech-admin-api.',
+        }, 400);
+      }
+      const ghRes = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'ian-fintech-admin-api',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ref }),
+      });
+      if (!ghRes.ok) {
+        const errText = await ghRes.text();
+        return json(request, env, { ok: false, error: `GitHub API error (${ghRes.status}): ${errText}` }, ghRes.status);
+      }
+      await writeAuditLog(env, 'TRIGGER_DEPLOY', `github:${repo}/${workflow}`, { ref });
+      return json(request, env, { ok: true, message: `Workflow ${workflow} berhasil di-trigger pada branch ${ref}.` });
     }
 
     return json(request, env, { ok: false, error: `Endpoint tidak ditemukan: ${request.method} ${path}` }, 404);
