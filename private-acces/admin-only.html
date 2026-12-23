@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>IAN Fintech — Admin Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="admin-style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <section class="auth-screen" id="authScreen" aria-label="Login Administrator">
+    <form class="glass-panel auth-card" id="loginForm" novalidate>
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">IF</div>
+        <div>
+          <strong class="brand-title">IAN Fintech</strong>
+          <span class="brand-sub">Admin Control Panel</span>
+        </div>
+      </div>
+
+      <div class="auth-intro">
+        <h1>Masuk Administrator</h1>
+        <p>Autentikasi diproses melalui backend API (<code>/api/admin/auth/login</code>) dengan otorisasi RBAC di server. Tidak ada kredensial yang disimpan di kode frontend.</p>
+      </div>
+
+      <div class="field-group">
+        <label for="loginApiUrl">Admin API Base URL</label>
+        <input type="url" id="loginApiUrl" name="apiUrl" placeholder="https://ian-fintech-admin-api.y4nnluweh.workers.dev" required />
+      </div>
+
+      <div class="field-group">
+        <label for="loginEmail">Email Administrator</label>
+        <input type="email" id="loginEmail" name="email" autocomplete="username" placeholder="admin@ianfintech.id" required />
+      </div>
+
+      <div class="field-group">
+        <label for="loginPassword">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Masukkan password" required />
+          <button type="button" class="icon-btn" id="togglePasswordBtn" aria-label="Tampilkan atau sembunyikan password">
+            <i data-lucide="eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="rememberSession" />
+        <span>Ingat sesi di tab ini (sessionStorage)</span>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+        <i data-lucide="shield-check"></i>
+        <span>Masuk Dashboard</span>
+      </button>
+
+      <p class="form-alert" id="loginAlert" role="alert" aria-live="polite"></p>
+      <div class="auth-foot">
+        <a href="https://y4nnluweh-prog.github.io/website-ianfinance/" target="_blank" rel="noopener noreferrer">Kembali ke Website Utama</a>
+        <span>v2.0.0</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- MAIN ADMIN SHELL -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <!-- SIDEBAR -->
+    <aside class="sidebar glass-panel" id="adminSidebar" aria-label="Navigasi Admin">
+      <div class="sidebar-head">
+        <div class="brand-header">
+          <div class="brand-mark" aria-hidden="true">IF</div>
+          <div>
+            <strong class="brand-title">IAN Fintech</strong>
+            <span class="brand-sub">Control Panel</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Tutup menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">Utama</div>
+        <button type="button" class="nav-item is-active" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="identity">
+          <i data-lucide="palette"></i><span>Identity &amp; Branding</span>
+        </button>
+        <button type="button" class="nav-item" data-view="content">
+          <i data-lucide="file-text"></i><span>CMS &amp; Section Builder</span>
+        </button>
+        <button type="button" class="nav-item" data-view="navigation">
+          <i data-lucide="menu"></i><span>Navigation Manager</span>
+        </button>
+        <button type="button" class="nav-item" data-view="media">
+          <i data-lucide="folder-open"></i><span>Media &amp; Files</span>
+        </button>
+
+        <div class="nav-group-label">Integrasi &amp; Monitoring</div>
+        <button type="button" class="nav-item" data-view="telegram">
+          <i data-lucide="send"></i><span>Telegram Integration</span>
+        </button>
+        <button type="button" class="nav-item" data-view="monitoring">
+          <i data-lucide="activity"></i><span>Worker &amp; API Monitor</span>
+        </button>
+        <button type="button" class="nav-item" data-view="analytics">
+          <i data-lucide="bar-chart-3"></i><span>Analytics &amp; SEO</span>
+        </button>
+        <button type="button" class="nav-item" data-view="deployment">
+          <i data-lucide="git-branch"></i><span>GitHub Deployment</span>
+        </button>
+
+        <div class="nav-group-label">Keamanan &amp; Sistem</div>
+        <button type="button" class="nav-item" data-view="users">
+          <i data-lucide="users"></i><span>Admin &amp; Roles</span>
+        </button>
+        <button type="button" class="nav-item" data-view="security">
+          <i data-lucide="shield"></i><span>Security &amp; Audit Logs</span>
+        </button>
+        <button type="button" class="nav-item" data-view="backups">
+          <i data-lucide="database-backup"></i><span>Backup &amp; Restore</span>
+        </button>
+        <button type="button" class="nav-item" data-view="notifications">
+          <i data-lucide="bell"></i><span>Notifications</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <i data-lucide="settings"></i><span>System Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div class="avatar-circle" id="adminAvatar">AD</div>
+          <div class="user-meta">
+            <strong id="adminName">Administrator</strong>
+            <span id="adminRole">Super Admin</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft btn-full" id="logoutBtn">
+          <i data-lucide="log-out"></i><span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="main-area">
+      <header class="topbar glass-panel">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Buka menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="globalSearchInput" placeholder="Cari modul atau pengaturan (Ctrl+K)..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-soft btn-sm" id="commandPaletteBtn" title="Command Palette">
+            <i data-lucide="command"></i><span>Ctrl+K</span>
+          </button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Ganti tema terang/gelap">
+            <i data-lucide="moon"></i>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="refreshAllBtn">
+            <i data-lucide="refresh-cw"></i><span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <!-- Dynamic view rendered by modular JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="modal-backdrop" id="commandModal" hidden>
+    <div class="glass-panel modal-card">
+      <div class="modal-head">
+        <strong>Command Palette</strong>
+        <button type="button" class="icon-btn" id="closeCommandModal" aria-label="Tutup">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <input type="search" id="commandSearch" placeholder="Ketik nama modul..." />
+      <div class="command-list" id="commandList"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="config/admin-config.example.js"></script>
+  <script type="module" src="admin-script.js"></script>
+</body>
+</html>
