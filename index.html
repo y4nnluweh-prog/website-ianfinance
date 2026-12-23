@@ -53,13 +53,13 @@
     <section class="hero container">
       <div class="hero-copy">
         <span class="pill-sticker">Web &amp; APK • Sinkron @IANFintechBot</span>
-        <h1>Semua yang kamu butuh, <span>di satu layar</span>.</h1>
+        <h1>Semua yang kamu butuh, <span>di satu layar.</span></h1>
         <p class="lead">
           Web app &amp; APK buatan pribadi buat nyatet duit masuk-keluar bareng bot Telegram.
           Data disimpen di HP sendiri, tanpa paket terkunci atau tagihan bulanan.
         </p>
         <div class="hero-cta">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-glass-tint" data-mood="happy">Buka Demo Fullscreen</a>
+          <a href="#live-demo" class="btn btn-glass-tint" data-mood="happy">Lihat Live Demo</a>
           <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
           <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus">
             Salin Link Demo
@@ -90,30 +90,72 @@
         </div>
       </div>
 
-      <div class="hero-stage" aria-label="Pratinjau tampilan aplikasi">
+      <!-- Dynamic iPhone Mockup • Live Demo Read Only -->
+      <div class="hero-stage" id="live-demo" aria-label="Mockup iPhone interaktif live demo IAN Finance">
         <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
-        <div class="phone-glass">
-          <div class="phone-head">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <small>IAN Finance</small>
-          </div>
-          <div class="wallet-glass">
-            <small>Sisa Budget Bulan Ini</small>
-            <strong>Rp 1.850.000</strong>
-          </div>
-          <div class="tx-glass">
-            <span>🍜 Makan &amp; Minum</span>
-            <b>-Rp 25.000</b>
-          </div>
-          <div class="tx-glass">
-            <span>⛽ Transportasi / Bensin</span>
-            <b>-Rp 40.000</b>
-          </div>
-          <div class="tx-glass in">
-            <span>💰 Uang Masuk</span>
-            <b>+Rp 500.000</b>
+
+        <div class="iphone-frame" id="iphoneMockup">
+          <div class="iphone-screen">
+            <!-- Status Bar & Dynamic Island -->
+            <div class="iphone-status">
+              <span class="status-time" id="iphoneTime">22:40</span>
+              <button type="button" class="dynamic-island" id="dynamicIsland" aria-expanded="false" aria-label="Status mode demo">
+                <span class="island-dot"></span>
+                <span class="island-label">DEMO • READ ONLY</span>
+              </button>
+              <span class="status-icons" aria-hidden="true">
+                <span class="sig-bars"><i></i><i></i><i></i></span>
+                <span class="bat-pill"><i></i></span>
+              </span>
+            </div>
+
+            <!-- Bar Info Read Only + Switcher -->
+            <div class="demo-bar">
+              <span class="readonly-pill">🔒 Mode Demo • Read Only</span>
+              <button type="button" class="demo-toggle" id="demoModeToggle" title="Ganti tampilan preview">
+                Muat Live
+              </button>
+            </div>
+
+            <!-- Konten Live Demo Iframe -->
+            <div class="iphone-viewport">
+              <iframe
+                id="liveDemoFrame"
+                title="Live Demo IAN Finance (Read Only)"
+                src="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              ></iframe>
+
+              <!-- Fallback / Quick Preview Read Only jika offline atau iframe lambat -->
+              <div class="demo-fallback" id="demoFallback" hidden>
+                <div class="wallet-glass">
+                  <small>Sisa Budget Bulan Ini</small>
+                  <strong>Rp 1.850.000</strong>
+                </div>
+                <div class="tx-glass">
+                  <span>🍜 Makan &amp; Minum</span>
+                  <b>-Rp 25.000</b>
+                </div>
+                <div class="tx-glass">
+                  <span>⛽ Transportasi / Bensin</span>
+                  <b>-Rp 40.000</b>
+                </div>
+                <div class="tx-glass in">
+                  <span>💰 Uang Masuk</span>
+                  <b>+Rp 500.000</b>
+                </div>
+                <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-sm fallback-btn">
+                  Buka Fullscreen ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Home Indicator -->
+            <div class="iphone-home" aria-hidden="true"></div>
           </div>
         </div>
+
         <div class="float-glass note-bottom">🔒 PIN &amp; Biometrik aktif</div>
       </div>
     </section>
@@ -154,7 +196,6 @@
               src="assets/shot-dashboard.png"
               alt="Tangkapan layar beranda IAN Finance dengan jam analog dan ringkasan saldo"
               loading="lazy"
-              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
             />
             <div class="shot-fallback" hidden>
               <span class="shot-tag">01 • Beranda</span>
@@ -174,7 +215,6 @@
               src="assets/shot-telegram.png"
               alt="Tangkapan layar sinkronisasi bot Telegram IAN Finance"
               loading="lazy"
-              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
             />
             <div class="shot-fallback" hidden>
               <span class="shot-tag">02 • Bot</span>
@@ -194,7 +234,6 @@
               src="assets/shot-report.png"
               alt="Tangkapan layar laporan PDF dan cadangan JSON IAN Finance"
               loading="lazy"
-              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
             />
             <div class="shot-fallback" hidden>
               <span class="shot-tag">03 • Arsip</span>
@@ -412,7 +451,7 @@
         <h2>Langsung cobain aja</h2>
         <p>Pilih mau buka versi demo di browser atau cek repo GitHub-nya.</p>
         <div class="hero-cta center">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" class="btn btn-ink" data-mood="happy">Buka Demo Fullscreen</a>
+          <a href="#live-demo" class="btn btn-ink" data-mood="happy">Lihat Live Demo</a>
           <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white" data-mood="wink">Lihat Repo GitHub</a>
         </div>
       </div>
