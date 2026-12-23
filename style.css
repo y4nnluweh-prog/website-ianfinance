@@ -977,54 +977,87 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
 }
 
 
-/* Dark Mode — permukaan berlapis (bukan hitam pekat), kontras terjaga */
+/* Dark Mode — pastel slate berwarna, tetap terang dan nyaman dibaca */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111824;
-    --ink: #eef4fb;
-    --white: #0f1622;
-    --glass-bg: rgba(24, 34, 50, 0.56);
-    --glass-border: rgba(210, 232, 255, 0.24);
-    --neo-line: rgba(226, 238, 252, 0.45);
+    color-scheme: dark;
+    --bg: #dce7f0;
+    --ink: #26384b;
+    --white: #f7fbff;
+    --glass-bg: rgba(239, 247, 255, 0.66);
+    --glass-border: rgba(255, 255, 255, 0.88);
+    --neo-line: rgba(87, 117, 145, 0.28);
     --shadow:
-      4px 4px 0 rgba(5, 9, 16, 0.42),
-      0 20px 44px rgba(4, 9, 18, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      0 18px 42px rgba(83, 112, 142, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(180, 204, 224, 0.28);
     --shadow-sm:
-      2.5px 2.5px 0 rgba(5, 9, 16, 0.45),
-      0 12px 26px rgba(4, 9, 18, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      0 9px 22px rgba(83, 112, 142, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
+  body { background: var(--bg); color: var(--ink); }
   .liquid-bg {
-    background: linear-gradient(145deg, #0f1724 0%, #13222b 52%, #1d1e2b 100%);
+    background: linear-gradient(145deg, #dcecff 0%, #d9f1ec 46%, #f8edcf 100%);
   }
-  .blob { opacity: 0.34; }
+  .blob { opacity: 0.58; }
   code {
-    background: rgba(15, 23, 36, 0.72);
-    border-color: rgba(226, 238, 252, 0.24);
+    color: #30445a;
+    background: rgba(248, 252, 255, 0.82);
+    border-color: rgba(123, 153, 180, 0.24);
   }
-  .btn-ink { background: #eef4fb; color: #111824; }
-  .btn-white { background: rgba(30, 42, 62, 0.78); color: #eef4fb; }
-  .pill-sticker { color: #111824; }
-  .tint-mint { background: rgba(45, 138, 122, 0.24); }
-  .tint-yellow { background: rgba(176, 148, 42, 0.24); }
-  .tint-sky { background: rgba(54, 126, 178, 0.24); }
+  .btn-ink { background: #526f91; color: #fff; border-color: rgba(255,255,255,.72); }
+  .btn-white { background: rgba(255, 255, 255, 0.82); color: #26384b; }
+  .pill-sticker { color: #34465a; border-color: rgba(110, 135, 160, 0.28); }
+  .tint-mint { background: rgba(125, 211, 190, 0.28); }
+  .tint-yellow { background: rgba(255, 220, 125, 0.32); }
+  .tint-sky { background: rgba(130, 190, 235, 0.30); }
   .carousel-dots {
-    background: rgba(20, 30, 46, 0.72);
-    border-color: rgba(210, 232, 255, 0.28);
+    background: rgba(239, 247, 255, 0.78);
+    border-color: rgba(255, 255, 255, 0.9);
   }
-  .dots-drag-pill { background: #eef4fb; }
-  .dot-pill::before { background: rgba(238, 244, 251, 0.32); }
+  .dots-drag-pill { background: #789bc0; }
+  .dot-pill::before { background: rgba(73, 105, 137, 0.28); }
   .contact-form input,
   .contact-form select,
   .contact-form textarea {
-    background: rgba(16, 24, 38, 0.78);
-    color: #eef4fb;
+    color: #26384b;
+    background: rgba(255, 255, 255, 0.84);
+    border-color: rgba(125, 154, 181, 0.32);
   }
-  .lightbox { background: rgba(5, 9, 16, 0.62); }
-  .lightbox-card { background: rgba(22, 32, 48, 0.84); color: #eef4fb; }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: #70859a; }
+  .lightbox { background: rgba(57, 77, 99, 0.42); }
+  .lightbox-card {
+    background: rgba(241, 248, 255, 0.94);
+    color: #26384b;
+    border-color: rgba(255,255,255,.92);
+  }
+  .drawer-glass a { background: rgba(255,255,255,.72); }
+  .iphone-frame {
+    background: linear-gradient(145deg, #b7c9d9, #829bb3);
+    border-color: rgba(255,255,255,.82);
+    box-shadow: 0 22px 48px rgba(78, 105, 133, .22), inset 0 1px 0 rgba(255,255,255,.9);
+  }
 }
 
+/* Soft glass surfaces: avoid the hard offset outline of the previous neo-brutalist treatment */
+.nav-glass,
+.drawer-glass,
+.glass-card,
+.float-glass,
+.cta-glass,
+.icon-glass-btn {
+  border-width: 1px;
+}
+.btn,
+.brand-badge,
+.pill-sticker,
+.mascot-btn,
+.wallet-glass,
+.tx-glass {
+  border-width: 1px;
+}
+.btn:hover { box-shadow: 0 12px 28px rgba(55, 83, 112, .16), inset 0 1px 0 rgba(255,255,255,.9); }
 /* Focus-visible accessibility & fallback non-backdrop-filter */
 a:focus-visible,
 button:focus-visible,
