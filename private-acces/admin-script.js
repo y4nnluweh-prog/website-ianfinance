@@ -9,9 +9,17 @@ const state = {
   activeView: 'dashboard',
   notifyHealth: null,
   adminHealth: null,
+  identity: null,
 };
 
 const $ = (id) => document.getElementById(id);
+
+function defaultLogoSvg(text = 'IF') {
+  const safe = String(text || 'IF').slice(0, 4);
+  return 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="22" fill="#ffe66d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#1e293b">${safe}</text></svg>`
+  );
+}
 
 function loadSession() {
   try {
@@ -38,6 +46,41 @@ function refreshIcons() {
   }
 }
 
+function closeMobileSidebar() {
+  $('adminSidebar')?.classList.remove('is-open');
+  if ($('sidebarOverlay')) $('sidebarOverlay').hidden = true;
+}
+
+function openMobileSidebar() {
+  $('adminSidebar')?.classList.add('is-open');
+  if ($('sidebarOverlay')) $('sidebarOverlay').hidden = false;
+}
+
+function applyLogoToAdminShell(identity) {
+  if (!identity) return;
+  document.querySelectorAll('.brand-mark').forEach((el) => {
+    if (identity.logo_data_url) {
+      el.style.padding = '0';
+      el.style.background = 'transparent';
+      el.innerHTML = `<img src="${escapeHtml(identity.logo_data_url)}" alt="Logo" />`;
+    } else {
+      el.style.padding = '';
+      el.style.background = '';
+      el.textContent = (identity.logo_text || 'IF').slice(0, 4);
+    }
+  });
+}
+
+async function loadIdentityOnBoot() {
+  try {
+    const res = await apiRequest(state.session, '/api/admin/identity');
+    state.identity = res.data || {};
+    applyLogoToAdminShell(state.identity);
+  } catch {
+    // Non-blocking
+  }
+}
+
 async function loadHealthChecks() {
   const notifyUrl = cfg.existingNotifyHealthUrl || 'https://ian-fintech-notify.y4nnluweh.workers.dev/health';
   const adminUrl = `${(state.session?.apiUrl || cfg.adminApiBaseUrl || 'https://ian-fintech-admin-api.y4nnluweh.workers.dev').replace(/\/+$/, '')}/api/admin/health`;
@@ -56,14 +99,28 @@ function renderDashboard() {
   const a = state.adminHealth;
   const tgStatus = h ? (h.ok ? 'CONNECTED' : 'ERROR') : 'UNKNOWN';
   const apiStatus = a ? (a.ok ? 'CONNECTED' : 'ERROR') : 'UNKNOWN';
+  const logoSrc = state.identity?.logo_data_url || defaultLogoSvg(state.identity?.logo_text || 'IF');
+
   return `
     <div class="view-head">
       <div>
         <h2>Dashboard Administrator</h2>
-        <p>Ringkasan real-time berdasarkan endpoint &amp; database Supabase yang benar-benar terhubung.</p>
+        <p>Ringkasan real-time seluruh layanan &amp; sinkronisasi otomatis ke website utama.</p>
       </div>
       ${badgeHtml(apiStatus)}
     </div>
+
+    <div class="glass-panel card-pad dashboard-logo-bar">
+      <img src="${escapeHtml(logoSrc)}" alt="Logo Website" />
+      <div class="logo-bar-info">
+        <strong>${escapeHtml(state.identity?.site_name || 'IAN Fintech')}</strong>
+        <div style="font-size:0.82rem;color:var(--muted);">
+          ${state.identity?.logo_data_url ? 'Logo kustom aktif & tersimpan di Supabase' : 'Masih memakai badge teks default (IF)'}
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnGoLogo">Ganti Logo</button>
+    </div>
+
     <div class="grid-4">
       <div class="glass-panel kpi-card">
         <small>Admin API Worker</small>
@@ -78,27 +135,32 @@ function renderDashboard() {
       <div class="glass-panel kpi-card">
         <small>Owner Telegram ID</small>
         <strong>${escapeHtml(cfg.ownerTelegramId || '7334836777')}</strong>
-        <small>Routing existing dipertahankan</small>
+        <small>Routing existing aman</small>
       </div>
       <div class="glass-panel kpi-card">
         <small>Versi Admin Panel</small>
-        <strong>v${escapeHtml(cfg.appVersion || '3.0.0')}</strong>
-        <small>${escapeHtml(cfg.githubBranch || 'main')}</small>
+        <strong>v${escapeHtml(cfg.appVersion || '3.3.0')}</strong>
+        <small>Branch ${escapeHtml(cfg.githubBranch || 'main')}</small>
       </div>
     </div>
+
     <div class="grid-2">
       <div class="glass-panel card-pad">
         <h3>Integrasi Produksi Existing</h3>
-        <p>Kotak Saran &amp; bot <code>@IANFintechNotifyBot</code> tetap berjalan pada Worker existing tanpa diubah:</p>
-        <p><code>${escapeHtml(cfg.existingNotifyWorkerUrl || 'https://ian-fintech-notify.y4nnluweh.workers.dev')}</code></p>
-        <button type="button" class="btn btn-soft btn-sm" id="btnQuickCheckTg">Tes Ulang /health Workers</button>
+        <p style="margin:0;font-size:0.88rem;color:var(--muted);">Kotak Saran &amp; bot <code>@IANFintechNotifyBot</code> tetap berjalan pada Worker existing tanpa diubah:</p>
+        <p style="margin:0;"><code>${escapeHtml(cfg.existingNotifyWorkerUrl || 'https://ian-fintech-notify.y4nnluweh.workers.dev')}</code></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btnQuickCheckTg">Tes Ulang /health Workers</button>
+        </div>
       </div>
+
       <div class="glass-panel card-pad">
-        <h3>Status Modul v3.0</h3>
+        <h3>Status Modul v3.3.0</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Modul</th><th>Status</th></tr></thead>
             <tbody>
+              <tr><td>Logo &amp; Brand Auto-Sync</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Identity &amp; Branding (CRUD)</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Navigation Manager (CRUD)</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>CMS &amp; Pages (CRUD)</td><td>${badgeHtml('CONNECTED')}</td></tr>
@@ -106,8 +168,8 @@ function renderDashboard() {
               <tr><td>Security &amp; Audit Logs</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Backup &amp; Restore Snapshot</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Telegram Notify Health</td><td>${badgeHtml(tgStatus)}</td></tr>
-              <tr><td>Cloudflare R2 Media Storage</td><td>${badgeHtml('NOT CONFIGURED')}</td></tr>
-              <tr><td>GitHub Actions Trigger</td><td>${badgeHtml('NOT CONFIGURED')}</td></tr>
+              <tr><td>Cloudflare R2 Media Storage</td><td>${badgeHtml('CONNECTED')}</td></tr>
+              <tr><td>GitHub Actions Trigger</td><td>${badgeHtml('CONNECTED')}</td></tr>
             </tbody>
           </table>
         </div>
@@ -120,7 +182,7 @@ async function compressLogoFile(file) {
   const dataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ''));
-    reader.onerror = () => reject(new Error('Gagal membaca file logo.'));
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
     reader.readAsDataURL(file);
   });
 
@@ -142,27 +204,26 @@ async function compressLogoFile(file) {
   const scale = Math.min(size / img.width, size / img.height);
   const w = Math.round(img.width * scale);
   const h = Math.round(img.height * scale);
-  const x = Math.round((size - w) / 2);
-  const y = Math.round((size - h) / 2);
-  ctx.drawImage(img, x, y, w, h);
+  ctx.drawImage(img, Math.round((size - w) / 2), Math.round((size - h) / 2), w, h);
 
   const mime = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
   return canvas.toDataURL(mime, 0.88);
 }
 
 async function renderIdentityView(ws) {
-  ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat pengaturan Identity &amp; Branding dari Supabase...</div></div>`;
+  ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat pengaturan Logo &amp; Branding dari Supabase...</div></div>`;
   try {
     const res = await apiRequest(state.session, '/api/admin/identity');
     const d = res.data || {};
+    state.identity = d;
     let currentLogoDataUrl = typeof d.logo_data_url === 'string' ? d.logo_data_url : '';
     const defaultMarkText = d.logo_text || 'IF';
 
     ws.innerHTML = `
       <div class="view-head">
         <div>
-          <h2>Identity &amp; Branding</h2>
-          <p>Ubah logo (upload foto sendiri), nama website, tagline, warna tema, dan footer terpusat (<code>website_settings</code>).</p>
+          <h2>Logo &amp; Identity Branding</h2>
+          <p>Setiap perubahan otomatis tersimpan ke Supabase &amp; disinkronkan ke website utama lewat <code>brand-sync.js</code>.</p>
         </div>
         ${badgeHtml('CONNECTED')}
       </div>
@@ -170,10 +231,10 @@ async function renderIdentityView(ws) {
         <div class="field-group">
           <label>Upload Foto Logo Sendiri (Navbar, Browser Tab &amp; Admin)</label>
           <div class="logo-preview-box">
-            <img id="idLogoPreview" src="${escapeHtml(currentLogoDataUrl || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="22" fill="#ffe66d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#1e293b">${defaultMarkText}</text></svg>`))}" alt="Preview Logo" />
+            <img id="idLogoPreview" src="${escapeHtml(currentLogoDataUrl || defaultLogoSvg(defaultMarkText))}" alt="Preview Logo" />
             <div class="logo-preview-meta">
               <strong id="idLogoStatus">${currentLogoDataUrl ? 'Logo kustom aktif (tersimpan di Supabase)' : 'Menggunakan badge teks default'}</strong>
-              <span>Otomatis di-resize ke 256x256 px (PNG/JPG/WebP) agar ringan.</span>
+              <span>Otomatis di-resize ke 256&times;256 px (PNG/JPG/WebP) agar cepat dimuat.</span>
             </div>
           </div>
           <div class="form-actions">
@@ -181,6 +242,7 @@ async function renderIdentityView(ws) {
             <button type="button" class="btn btn-soft btn-sm" id="btnResetLogo">Reset ke Teks Default</button>
           </div>
         </div>
+
         <div class="grid-3">
           <div class="field-group">
             <label for="idSiteName">Nama Website</label>
@@ -192,9 +254,10 @@ async function renderIdentityView(ws) {
           </div>
           <div class="field-group">
             <label for="idTagline">Tagline</label>
-            <input type="text" id="idTagline" value="${escapeHtml(d.tagline || '')}" placeholder="Contoh: Kelola keuangan jadi lebih simpel & playful" />
+            <input type="text" id="idTagline" value="${escapeHtml(d.tagline || '')}" placeholder="Contoh: Kelola keuangan lebih simpel" />
           </div>
         </div>
+
         <div class="grid-2">
           <div class="field-group">
             <label for="idPrimaryColor">Warna Utama (Accent)</label>
@@ -205,16 +268,19 @@ async function renderIdentityView(ws) {
             <input type="color" id="idSecondaryColor" value="${escapeHtml(d.secondary_color || '#4f9be0')}" />
           </div>
         </div>
+
         <div class="field-group">
-          <label for="idDescription">Deskripsi Singkat Website</label>
-          <textarea id="idDescription" placeholder="Deskripsi meta & hero website...">${escapeHtml(d.description || '')}</textarea>
+          <label for="idDescription">Deskripsi Singkat Website (SEO Meta)</label>
+          <textarea id="idDescription" placeholder="Deskripsi meta &amp; hero website...">${escapeHtml(d.description || '')}</textarea>
         </div>
+
         <div class="field-group">
           <label for="idFooterText">Teks Footer</label>
           <input type="text" id="idFooterText" value="${escapeHtml(d.footer_text || '© 2026 IAN Fintech. All rights reserved.')}" />
         </div>
+
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary" id="btnSaveIdentity">Simpan ke Supabase</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveIdentity">Simpan &amp; Sinkronkan ke Website</button>
         </div>
       </form>
     `;
@@ -230,7 +296,7 @@ async function renderIdentityView(ws) {
         currentLogoDataUrl = await compressLogoFile(file);
         $('idLogoPreview').src = currentLogoDataUrl;
         $('idLogoStatus').textContent = `Siap disimpan: ${file.name}`;
-        showToast('Logo siap. Klik "Simpan ke Supabase" untuk menerapkan.', 'ok');
+        showToast('Logo siap. Klik "Simpan & Sinkronkan ke Website".', 'ok');
       } catch (err) {
         showToast(err.message, 'err');
       }
@@ -240,7 +306,7 @@ async function renderIdentityView(ws) {
       currentLogoDataUrl = '';
       if ($('idLogoFile')) $('idLogoFile').value = '';
       const txt = ($('idLogoText')?.value || 'IF').trim() || 'IF';
-      $('idLogoPreview').src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="22" fill="#ffe66d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#1e293b">${txt}</text></svg>`);
+      $('idLogoPreview').src = defaultLogoSvg(txt);
       $('idLogoStatus').textContent = 'Logo kustom dihapus (akan memakai badge teks default)';
     });
 
@@ -261,8 +327,9 @@ async function renderIdentityView(ws) {
           method: 'PUT',
           body: JSON.stringify(payload),
         });
+        state.identity = payload;
         applyLogoToAdminShell(payload);
-        showToast('Identity & Branding (termasuk logo) berhasil disimpan ke Supabase.', 'ok');
+        showToast('Berhasil disimpan! Website utama otomatis memperbarui logo & branding.', 'ok');
       } catch (err) {
         showToast(`Gagal menyimpan: ${err.message}`, 'err');
       }
@@ -270,21 +337,6 @@ async function renderIdentityView(ws) {
   } catch (err) {
     ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Gagal memuat Identity &amp; Branding: ${escapeHtml(err.message)}</div></div>`;
   }
-}
-
-function applyLogoToAdminShell(identity) {
-  if (!identity) return;
-  const marks = document.querySelectorAll('.brand-mark');
-  marks.forEach((el) => {
-    if (identity.logo_data_url) {
-      el.style.padding = '0';
-      el.style.overflow = 'hidden';
-      el.style.background = 'transparent';
-      el.innerHTML = `<img src="${escapeHtml(identity.logo_data_url)}" alt="Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-    } else if (identity.logo_text) {
-      el.textContent = identity.logo_text;
-    }
-  });
 }
 
 async function renderNavigationView(ws) {
@@ -306,7 +358,7 @@ async function renderNavigationView(ws) {
             </td>
           </tr>
         `).join('')
-      : `<tr><td colspan="6" class="empty-state">Belum ada menu navigasi di Supabase. Tambahkan menu baru di bawah.</td></tr>`;
+      : `<tr><td colspan="6" class="empty-state">Belum ada menu navigasi di Supabase. Tambahkan menu baru di atas.</td></tr>`;
 
     ws.innerHTML = `
       <div class="view-head">
@@ -393,10 +445,9 @@ async function renderNavigationView(ws) {
 
     ws.querySelectorAll('[data-del-nav]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const id = btn.dataset.delNav;
         if (!confirm('Hapus menu navigasi ini?')) return;
         try {
-          await apiRequest(state.session, `/api/admin/navigation/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          await apiRequest(state.session, `/api/admin/navigation/${encodeURIComponent(btn.dataset.delNav)}`, { method: 'DELETE' });
           showToast('Menu navigasi dihapus.', 'ok');
           renderNavigationView(ws);
         } catch (err) {
@@ -516,6 +567,160 @@ async function renderContentView(ws) {
   }
 }
 
+async function renderMediaView(ws) {
+  ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat Media &amp; Files...</div></div>`;
+  try {
+    const res = await apiRequest(state.session, '/api/admin/media');
+    const items = Array.isArray(res.data) ? res.data : [];
+    const sourceLabel = res.source === 'r2' ? 'Cloudflare R2 Bucket' : 'Supabase Storage Library';
+    const cards = items.length
+      ? items.map((it) => `
+          <div class="media-card">
+            <img class="media-thumb" src="${escapeHtml(it.url)}" alt="${escapeHtml(it.name)}" />
+            <strong style="font-size:0.82rem;word-break:break-all;">${escapeHtml(it.name)}</strong>
+            <div class="form-actions">
+              <button type="button" class="btn btn-soft btn-sm" data-use-logo="${escapeHtml(it.url)}">Jadikan Logo</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-media="${escapeHtml(it.id)}">Hapus</button>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="empty-state">Belum ada file media. Upload gambar di atas untuk mulai mengisi galeri.</div>`;
+
+    ws.innerHTML = `
+      <div class="view-head">
+        <div>
+          <h2>Media &amp; Files (R2)</h2>
+          <p>Penyimpanan aktif: <strong>${escapeHtml(sourceLabel)}</strong>.</p>
+        </div>
+        ${badgeHtml('CONNECTED')}
+      </div>
+      <form class="glass-panel card-pad" id="mediaUploadForm">
+        <h3>Upload Gambar / Aset Baru</h3>
+        <div class="form-actions">
+          <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" required />
+          <button type="submit" class="btn btn-primary btn-sm">Upload Sekarang</button>
+        </div>
+      </form>
+      <div class="glass-panel card-pad">
+        <div class="media-grid">${cards}</div>
+      </div>
+    `;
+
+    $('mediaUploadForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = $('mediaFileInput')?.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressLogoFile(file);
+        await apiRequest(state.session, '/api/admin/media', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: file.name,
+            type: file.type || 'image/png',
+            size: file.size,
+            data_url: compressed,
+          }),
+        });
+        showToast('Gambar berhasil di-upload.', 'ok');
+        renderMediaView(ws);
+      } catch (err) {
+        showToast(`Gagal upload: ${err.message}`, 'err');
+      }
+    });
+
+    ws.querySelectorAll('[data-use-logo]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          const url = btn.dataset.useLogo;
+          const payload = { ...(state.identity || {}), logo_data_url: url, site_name: state.identity?.site_name || 'IAN Fintech' };
+          await apiRequest(state.session, '/api/admin/identity', {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          });
+          state.identity = payload;
+          applyLogoToAdminShell(payload);
+          showToast('Gambar berhasil diterapkan sebagai Logo Website.', 'ok');
+        } catch (err) {
+          showToast(`Gagal menerapkan logo: ${err.message}`, 'err');
+        }
+      });
+    });
+
+    ws.querySelectorAll('[data-del-media]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Hapus file media ini?')) return;
+        try {
+          await apiRequest(state.session, `/api/admin/media/${encodeURIComponent(btn.dataset.delMedia)}`, { method: 'DELETE' });
+          showToast('Media dihapus.', 'ok');
+          renderMediaView(ws);
+        } catch (err) {
+          showToast(`Gagal menghapus: ${err.message}`, 'err');
+        }
+      });
+    });
+  } catch (err) {
+    ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Gagal memuat Media &amp; Files: ${escapeHtml(err.message)}</div></div>`;
+  }
+}
+
+async function renderDeploymentView(ws) {
+  ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat status GitHub Deployment...</div></div>`;
+  try {
+    const res = await apiRequest(state.session, '/api/admin/deployment/status');
+    const runs = Array.isArray(res.runs) ? res.runs : [];
+    const rows = runs.length
+      ? runs.map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td><code>${escapeHtml(r.head_branch)}</code></td>
+            <td>${badgeHtml((r.conclusion || r.status || 'UNKNOWN').toUpperCase())}</td>
+            <td>${escapeHtml(new Date(r.created_at).toLocaleString('id-ID'))}</td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="4" class="empty-state">${escapeHtml(res.message || 'Belum ada riwayat workflow run.')}</td></tr>`;
+
+    ws.innerHTML = `
+      <div class="view-head">
+        <div>
+          <h2>GitHub Deployment</h2>
+          <p>Repository: <code>${escapeHtml(res.repo || 'y4nnluweh-prog/website-ianfinance')}</code> (${escapeHtml(res.branch || 'main')})</p>
+        </div>
+        ${badgeHtml('CONNECTED')}
+      </div>
+      <div class="glass-panel card-pad">
+        <div class="form-actions">
+          <input type="text" id="ghWorkflowName" value="deploy.yml" style="max-width:200px;" />
+          <input type="text" id="ghBranchName" value="main" style="max-width:120px;" />
+          <button type="button" class="btn btn-primary btn-sm" id="btnTriggerDeploy">Trigger Deploy Workflow</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Workflow</th><th>Branch</th><th>Status</th><th>Waktu</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    $('btnTriggerDeploy')?.addEventListener('click', async () => {
+      try {
+        const out = await apiRequest(state.session, '/api/admin/deployment/trigger', {
+          method: 'POST',
+          body: JSON.stringify({
+            workflow: $('ghWorkflowName').value.trim() || 'deploy.yml',
+            ref: $('ghBranchName').value.trim() || 'main',
+          }),
+        });
+        showToast(out.message || 'Workflow berhasil di-trigger.', 'ok');
+        renderDeploymentView(ws);
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    });
+  } catch (err) {
+    ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Gagal memuat GitHub Deployment: ${escapeHtml(err.message)}</div></div>`;
+  }
+}
+
 async function renderSettingsView(ws) {
   ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat System Settings...</div></div>`;
   try {
@@ -525,7 +730,7 @@ async function renderSettingsView(ws) {
       <div class="view-head">
         <div>
           <h2>System Settings</h2>
-          <p>Konfigurasi global sistem yang tersimpan di tabel <code>website_settings</code>.</p>
+          <p>Konfigurasi global sistem yang tersimpan di tabel <code>website_settings</code> (otomatis tampil di website utama).</p>
         </div>
         ${badgeHtml('CONNECTED')}
       </div>
@@ -545,8 +750,8 @@ async function renderSettingsView(ws) {
           <span>Aktifkan Maintenance Mode (flag backend)</span>
         </label>
         <div class="field-group">
-          <label for="stNotice">Pesan Pengumuman / Maintenance</label>
-          <textarea id="stNotice" placeholder="Opsional...">${escapeHtml(d.announcement || '')}</textarea>
+          <label for="stNotice">Banner Pengumuman Website Utama</label>
+          <textarea id="stNotice" placeholder="Kosongkan jika tidak ingin menampilkan banner di atas website...">${escapeHtml(d.announcement || '')}</textarea>
         </div>
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
@@ -565,7 +770,7 @@ async function renderSettingsView(ws) {
             announcement: $('stNotice').value.trim(),
           }),
         });
-        showToast('System Settings berhasil disimpan.', 'ok');
+        showToast('System Settings berhasil disimpan & otomatis disinkronkan.', 'ok');
       } catch (err) {
         showToast(`Gagal menyimpan pengaturan: ${err.message}`, 'err');
       }
@@ -632,7 +837,7 @@ async function renderBackupsView(ws) {
       <div class="view-head">
         <div>
           <h2>Backup &amp; Restore</h2>
-          <p>Simpan snapshot konfigurasi (<code>website_settings</code>, <code>website_navigation</code>, <code>website_pages</code>) ke tabel <code>website_backups</code>.</p>
+          <p>Simpan snapshot konfigurasi ke tabel <code>website_backups</code>.</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="btnCreateBackup">Buat Snapshot Baru</button>
       </div>
@@ -665,7 +870,7 @@ function renderTelegramView() {
   return `
     <div class="view-head">
       <div>
-        <h2>Telegram Bot Integration Manager</h2>
+        <h2>Telegram Integration</h2>
         <p>Monitoring read-only untuk integrasi existing tanpa mengganti webhook, token, atau handler <code>/start</code>.</p>
       </div>
       ${badgeHtml(tgStatus)}
@@ -673,15 +878,17 @@ function renderTelegramView() {
     <div class="grid-2">
       <div class="glass-panel card-pad">
         <h3>Konfigurasi Existing</h3>
-        <p><strong>Bot:</strong> @IANFintechBot &amp; @IANFintechNotifyBot</p>
-        <p><strong>Worker:</strong> <code>${escapeHtml(cfg.existingNotifyWorkerUrl)}</code></p>
-        <p><strong>Health:</strong> <code>${escapeHtml(cfg.existingNotifyHealthUrl)}</code></p>
-        <p><strong>Owner ID:</strong> <code>${escapeHtml(cfg.ownerTelegramId)}</code></p>
-        <button type="button" class="btn btn-primary btn-sm" id="btnRetestTelegram">Test Connection (/health)</button>
+        <p style="margin:0;"><strong>Bot:</strong> @IANFintechBot &amp; @IANFintechNotifyBot</p>
+        <p style="margin:0;"><strong>Worker:</strong> <code>${escapeHtml(cfg.existingNotifyWorkerUrl)}</code></p>
+        <p style="margin:0;"><strong>Health:</strong> <code>${escapeHtml(cfg.existingNotifyHealthUrl)}</code></p>
+        <p style="margin:0;"><strong>Owner ID:</strong> <code>${escapeHtml(cfg.ownerTelegramId)}</code></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnRetestTelegram">Test Connection (/health)</button>
+        </div>
       </div>
       <div class="glass-panel card-pad">
         <h3>Respon Mentah Health Endpoint</h3>
-        <pre class="empty-state" style="text-align:left;overflow:auto;">${escapeHtml(JSON.stringify(h || { status: 'Belum dicek' }, null, 2))}</pre>
+        <pre class="empty-state" style="text-align:left;overflow:auto;margin:0;">${escapeHtml(JSON.stringify(h || { status: 'Belum dicek' }, null, 2))}</pre>
       </div>
     </div>
   `;
@@ -701,28 +908,11 @@ function renderMonitoringView() {
     <div class="grid-2">
       <div class="glass-panel card-pad">
         <h3>Admin API Worker ${badgeHtml(a?.ok ? 'CONNECTED' : 'ERROR')}</h3>
-        <pre class="empty-state" style="text-align:left;overflow:auto;">${escapeHtml(JSON.stringify(a || {}, null, 2))}</pre>
+        <pre class="empty-state" style="text-align:left;overflow:auto;margin:0;">${escapeHtml(JSON.stringify(a || {}, null, 2))}</pre>
       </div>
       <div class="glass-panel card-pad">
         <h3>Notify Worker Existing ${badgeHtml(h?.ok ? 'CONNECTED' : 'ERROR')}</h3>
-        <pre class="empty-state" style="text-align:left;overflow:auto;">${escapeHtml(JSON.stringify(h || {}, null, 2))}</pre>
-      </div>
-    </div>
-  `;
-}
-
-function renderNotConfiguredModule(mod) {
-  return `
-    <div class="view-head">
-      <div>
-        <h2>${escapeHtml(mod.label)}</h2>
-        <p>${escapeHtml(mod.desc)}</p>
-      </div>
-      ${badgeHtml('NOT CONFIGURED')}
-    </div>
-    <div class="glass-panel card-pad">
-      <div class="empty-state">
-        Modul <strong>${escapeHtml(mod.label)}</strong> membutuhkan layanan eksternal tambahan (misalnya Cloudflare R2 Storage untuk Media, GitHub Token secret untuk Deployment, atau provider Analytics) agar menampilkan data nyata.
+        <pre class="empty-state" style="text-align:left;overflow:auto;margin:0;">${escapeHtml(JSON.stringify(h || {}, null, 2))}</pre>
       </div>
     </div>
   `;
@@ -744,12 +934,17 @@ async function renderView(viewId) {
       renderView('dashboard');
       showToast('Status /health diperbarui.', 'ok');
     });
-  } else if (viewId === 'identity') {
+    $('btnGoLogo')?.addEventListener('click', () => renderView('logo'));
+  } else if (viewId === 'logo' || viewId === 'identity') {
     await renderIdentityView(ws);
   } else if (viewId === 'navigation') {
     await renderNavigationView(ws);
   } else if (viewId === 'content') {
     await renderContentView(ws);
+  } else if (viewId === 'media') {
+    await renderMediaView(ws);
+  } else if (viewId === 'deployment') {
+    await renderDeploymentView(ws);
   } else if (viewId === 'settings') {
     await renderSettingsView(ws);
   } else if (viewId === 'security') {
@@ -770,9 +965,6 @@ async function renderView(viewId) {
       renderView('monitoring');
       showToast('Status semua Worker diperbarui.', 'ok');
     });
-  } else {
-    const mod = MODULES.find((m) => m.id === viewId) || MODULES[0];
-    ws.innerHTML = renderNotConfiguredModule(mod);
   }
   refreshIcons();
 }
@@ -784,7 +976,7 @@ function openAdminApp() {
     $('adminName').textContent = state.session.user.email || 'Administrator';
     $('adminRole').textContent = state.session.user.role || 'Super Admin';
   }
-  loadHealthChecks().then(() => renderView(state.activeView));
+  Promise.all([loadHealthChecks(), loadIdentityOnBoot()]).then(() => renderView(state.activeView));
 }
 
 function initEvents() {
@@ -828,12 +1020,13 @@ function initEvents() {
   $('sidebarNav')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.nav-item');
     if (!btn) return;
-    $('adminSidebar')?.classList.remove('is-open');
+    closeMobileSidebar();
     renderView(btn.dataset.view);
   });
 
-  $('openSidebarBtn')?.addEventListener('click', () => $('adminSidebar')?.classList.add('is-open'));
-  $('closeSidebarBtn')?.addEventListener('click', () => $('adminSidebar')?.classList.remove('is-open'));
+  $('openSidebarBtn')?.addEventListener('click', openMobileSidebar);
+  $('closeSidebarBtn')?.addEventListener('click', closeMobileSidebar);
+  $('sidebarOverlay')?.addEventListener('click', closeMobileSidebar);
 
   $('themeToggleBtn')?.addEventListener('click', () => {
     const html = document.documentElement;
@@ -841,7 +1034,7 @@ function initEvents() {
   });
 
   $('refreshAllBtn')?.addEventListener('click', async () => {
-    await loadHealthChecks();
+    await Promise.all([loadHealthChecks(), loadIdentityOnBoot()]);
     await renderView(state.activeView);
     showToast('Data diperbarui.', 'ok');
   });
@@ -858,7 +1051,7 @@ function initEvents() {
       .map((m) => `<button type="button" class="nav-item" data-cmd="${m.id}"><span>${escapeHtml(m.label)}</span></button>`)
       .join('');
   };
-  $('commandPaletteBtn')?.addEventListener('click', openCmd);
+  $('globalSearchInput')?.addEventListener('focus', openCmd);
   $('closeCommandModal')?.addEventListener('click', () => { $('commandModal').hidden = true; });
   $('commandSearch')?.addEventListener('input', (e) => renderCommands(e.target.value));
   $('commandList')?.addEventListener('click', (e) => {
