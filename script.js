@@ -573,4 +573,27 @@
       });
     });
   }
+
+  // Pengamanan link eksternal & fallback iframe demo
+  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+    const rel = (link.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    if (!rel.includes('noopener')) rel.push('noopener');
+    if (!rel.includes('noreferrer')) rel.push('noreferrer');
+    link.setAttribute('rel', rel.join(' '));
+  });
+
+  const liveDemoFrame = document.getElementById('liveDemoFrame');
+  const demoFallback = document.getElementById('demoFallback');
+  if (liveDemoFrame && demoFallback) {
+    liveDemoFrame.addEventListener('error', () => {
+      demoFallback.hidden = false;
+    });
+    window.addEventListener('offline', () => {
+      demoFallback.hidden = false;
+    });
+    window.addEventListener('online', () => {
+      demoFallback.hidden = true;
+    });
+  }
+
 })();
