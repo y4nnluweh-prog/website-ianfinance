@@ -1,5 +1,5 @@
 /**
- * IAN Fintech Admin Control Panel — Backend API Worker v3.3.0
+ * IAN Fintech Admin Control Panel — Backend API Worker v3.4.0
  * Terpisah dari worker notifikasi existing (ian-fintech-notify.y4nnluweh.workers.dev)
  *
  * Required Secrets (Cloudflare Dashboard):
@@ -58,6 +58,17 @@ async function verifyAuth(request, env) {
   });
   if (!res.ok) return null;
   return await res.json().catch(() => null);
+}
+
+async function verifyAdmin(request, env) {
+  const user = await verifyAuth(request, env);
+  if (!user || !user.id) return null;
+  // Only explicitly provisioned, active rows in admin_users may access admin APIs.
+  const profile = await supabaseRest(env,
+    `admin_users?id=eq.${encodeURIComponent(user.id)}&is_active=eq.true&select=id,email,full_name,role_id`
+  );
+  if (!profile.ok || !Array.isArray(profile.data) || !profile.data.length) return null;
+  return { ...user, adminProfile: profile.data[0] };
 }
 
 async function supabaseRest(env, path, options = {}) {
@@ -144,6 +155,8 @@ export default {
       const headers = new Headers();
       obj.writeHttpMetadata(headers);
       headers.set('etag', obj.httpEtag);
+      headers.set('Cache-Control', 'public, max-age=3600');
+      Object.entries(corsHeaders(request, env)).forEach(([key, value]) => headers.set(key, value));
       return new Response(obj.body, { headers });
     }
 
@@ -152,7 +165,7 @@ export default {
       return json(request, env, {
         ok: true,
         service: 'ian-fintech-admin-api',
-        version: '3.3.0',
+        version: '3.4.0',
         supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY),
         serviceRoleConfigured: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
         r2Configured: Boolean(env.MEDIA_BUCKET),
@@ -185,6 +198,13 @@ export default {
         return json(request, env, { ok: false, error: authData.error_description || authData.msg || 'Kredensial tidak valid.' }, 401);
       }
 
+      const adminCheck = await supabaseRest(env,
+        `admin_users?id=eq.${encodeURIComponent(authData.user?.id || '')}&is_active=eq.true&select=id,email,full_name,role_id,admin_roles(name)`
+      );
+      if (!adminCheck.ok || !Array.isArray(adminCheck.data) || !adminCheck.data.length) {
+        return json(request, env, { ok: false, error: 'Akun ini belum terdaftar sebagai administrator aktif.' }, 403);
+      }
+
       await writeAuditLog(env, 'LOGIN', `auth:${email}`, { email });
 
       return json(request, env, {
@@ -193,15 +213,55 @@ export default {
         user: {
           id: authData.user?.id,
           email: authData.user?.email,
-          role: authData.user?.role || 'authenticated',
+          role: adminCheck.data[0].admin_roles?.name || 'Administrator',
         },
       });
     }
 
     // All routes below require valid Supabase Bearer token
-    const user = await verifyAuth(request, env);
+    const user = await verifyAdmin(request, env);
     if (!user) {
       return json(request, env, { ok: false, error: 'Unauthorized. Silakan login ulang.' }, 401);
+    }
+
+    // Authenticated integration probes: status is based on actual service responses.
+    if (request.method === 'GET' && path === '/api/admin/integrations/status') {
+      const repo = env.GITHUB_REPO || 'y4nnluweh-prog/website-ianfinance';
+      const branch = env.GITHUB_BRANCH || 'main';
+      let supabaseConnected = false;
+      let r2Connected = false;
+      let githubConnected = false;
+      try {
+        const probe = await supabaseRest(env, 'website_settings?select=key&limit=1');
+        supabaseConnected = Boolean(probe.ok);
+      } catch {}
+      try {
+        if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.list === 'function') {
+          await env.MEDIA_BUCKET.list({ limit: 1 });
+          r2Connected = true;
+        }
+      } catch {}
+      try {
+        if (env.GITHUB_TOKEN) {
+          const ghProbe = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`, {
+            headers: {
+              Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+              Accept: 'application/vnd.github+json',
+              'User-Agent': 'ian-fintech-admin-api',
+            },
+          });
+          githubConnected = ghProbe.ok;
+        }
+      } catch {}
+      return json(request, env, {
+        ok: true,
+        supabaseConnected,
+        r2Configured: r2Connected,
+        githubConfigured: githubConnected,
+        githubRepo: repo,
+        githubBranch: branch,
+        checked_at: new Date().toISOString(),
+      });
     }
 
     // 3. Identity & Branding (website_settings key='identity')
@@ -395,13 +455,27 @@ export default {
         if (!body.name || !body.data_url) {
           return json(request, env, { ok: false, error: 'Nama file dan data_url wajib diisi.' }, 400);
         }
+        const allowedTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+        const mimeType = String(body.type || 'image/png').toLowerCase();
+        if (!allowedTypes.includes(mimeType)) {
+          return json(request, env, { ok: false, error: 'Format file tidak diizinkan.' }, 415);
+        }
+        if (String(body.data_url).length > 11 * 1024 * 1024) {
+          return json(request, env, { ok: false, error: 'Ukuran file terlalu besar (maksimal sekitar 8 MB).' }, 413);
+        }
         const safeName = `${Date.now()}-${String(body.name).replace(/[^a-zA-Z0-9._-]/g, '_')}`;
         if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.put === 'function') {
           const parts = String(body.data_url).split(',');
           const b64 = parts[1] || '';
+          if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64)) {
+            return json(request, env, { ok: false, error: 'Data gambar tidak valid.' }, 400);
+          }
           const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+          if (bin.byteLength > 8 * 1024 * 1024) {
+            return json(request, env, { ok: false, error: 'Ukuran file maksimal 8 MB.' }, 413);
+          }
           await env.MEDIA_BUCKET.put(safeName, bin, {
-            httpMetadata: { contentType: body.type || 'image/png' },
+            httpMetadata: { contentType: mimeType },
           });
           await writeAuditLog(env, 'UPLOAD_MEDIA', `r2:${safeName}`, { name: safeName, size: bin.byteLength });
           return json(request, env, {
