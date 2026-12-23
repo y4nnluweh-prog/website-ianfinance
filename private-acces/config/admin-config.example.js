@@ -1,11 +1,11 @@
 /**
- * IAN Fintech Admin Control Panel — Configuration (v3.3.0)
+ * IAN Fintech Admin Control Panel — Configuration (v3.5.0)
  * Salin file ini menjadi `admin-config.js` di folder `/private-acces/config/`
  * JANGAN PERNAH menyimpan secret token, password, atau service key di file ini.
  */
 window.IAN_ADMIN_CONFIG = Object.freeze({
   appName: 'IAN Fintech Admin Control Panel',
-  appVersion: '3.4.0',
+  appVersion: '3.5.0',
   mainSiteUrl: 'https://y4nnluweh-prog.github.io/website-ianfinance/',
   adminPageUrl: 'https://y4nnluweh-prog.github.io/website-ianfinance/private-acces/admin-only.html',
 
