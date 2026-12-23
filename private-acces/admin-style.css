@@ -230,3 +230,13 @@ td.actions-cell { white-space: nowrap; display: flex; gap: 6px; }
   .sidebar.is-open { transform: translateX(0); }
   .grid-2 { grid-template-columns: 1fr; }
 }
+
+.logo-preview-box {
+  display: flex; align-items: center; gap: 14px; padding: 12px;
+  border-radius: 14px; border: 1px dashed var(--line); background: var(--surface-strong);
+}
+.logo-preview-box img {
+  width: 56px; height: 56px; object-fit: cover; border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.logo-preview-meta { display: grid; gap: 2px; font-size: 0.82rem; color: var(--muted); }
