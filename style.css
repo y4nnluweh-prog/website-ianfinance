@@ -12,6 +12,7 @@
   --neo-line: rgba(30, 36, 48, 0.78);
   --radius: 28px;
   --blur: blur(22px) saturate(185%);
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow:
     5px 5px 0 rgba(30, 36, 48, 0.16),
     0 18px 40px rgba(30, 44, 72, 0.12),
@@ -37,6 +38,25 @@ body {
 
 h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   font-family: "Fredoka", system-ui, sans-serif;
+}
+
+/* Scroll progress bar ala video */
+.scroll-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 40;
+  pointer-events: none;
+  background: rgba(30, 36, 48, 0.06);
+}
+.scroll-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--blue), var(--mint), var(--yellow));
 }
 
 /* Latar belakang cair agar Liquid Glass terlihat nyata */
@@ -114,6 +134,10 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   padding: 10px 16px;
   border-radius: 999px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-ios), background 0.3s ease;
+}
+.nav-glass.is-compact {
+  background: rgba(255, 255, 255, 0.62);
 }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -138,6 +162,7 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   display: grid;
   gap: 8px;
   box-shadow: var(--shadow-sm);
+  animation: drawerIn 0.26s var(--ease-ios) both;
 }
 .drawer-glass[hidden] { display: none; }
 .drawer-glass a {
@@ -149,6 +174,10 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   background: rgba(255, 255, 255, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.7);
 }
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 /* Buttons & Kawaii Stickers */
 .btn {
@@ -159,10 +188,10 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.22s var(--ease-ios), box-shadow 0.22s var(--ease-ios);
 }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(30, 36, 48, 0.26); }
-.btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(30, 36, 48, 0.25); }
+.btn:active { transform: translate(1px, 1px) scale(0.985); box-shadow: 1px 1px 0 rgba(30, 36, 48, 0.25); }
 .btn-sm { padding: 8px 15px; font-size: 0.86rem; }
 .btn-ink { background: var(--ink); color: var(--white); }
 .btn-glass-tint {
@@ -187,6 +216,19 @@ h1, h2, h3, .brand, .step-badge, .strip-card strong, .price-free {
   display: grid; grid-template-columns: 1.1fr 0.9fr;
   gap: 36px; align-items: center; padding: 62px 0 38px;
 }
+.hero-copy > * {
+  animation: heroEnter 0.7s var(--ease-ios) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+.hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 h1 { font-size: clamp(2.35rem, 5vw, 3.6rem); line-height: 1.08; margin: 16px 0; }
 h1 span {
   display: inline-block;
@@ -211,7 +253,7 @@ h1 span {
   border-radius: 999px; padding: 5px 13px; font-size: 0.82rem; font-weight: 600;
 }
 
-/* Phone Mockup */
+/* Phone Mockup + Floating Badges */
 .hero-stage { position: relative; display: grid; place-items: center; padding: 24px 0; }
 .phone-glass {
   width: min(334px, 100%);
@@ -223,6 +265,9 @@ h1 span {
     6px 6px 0 rgba(30, 36, 48, 0.14),
     0 24px 48px rgba(24, 38, 68, 0.16),
     inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  transform: translate3d(0, var(--phone-y, 0px), 0);
+  transition: transform 0.25s var(--ease-ios);
+  animation: heroEnter 0.82s var(--ease-ios) 0.12s both;
 }
 .phone-head { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.85rem; }
 .phone-head small { margin-left: auto; opacity: 0.65; }
@@ -250,12 +295,40 @@ h1 span {
   border-radius: 999px;
   padding: 8px 14px;
   font-weight: 700; font-size: 0.82rem;
-  background: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.76);
   border: 1.5px solid #ffffff;
   box-shadow: var(--shadow-sm);
+  will-change: transform;
 }
-.note-top { top: 0; right: 0; transform: rotate(2.5deg); }
-.note-bottom { bottom: 0; left: 0; transform: rotate(-2.5deg); }
+.note-top {
+  top: 0; right: 0;
+  animation: floatTop 5.4s ease-in-out infinite;
+}
+.note-bottom {
+  bottom: 0; left: 0;
+  animation: floatBottom 6s ease-in-out infinite;
+}
+@keyframes floatTop {
+  0%, 100% { transform: translate3d(0, var(--badge-y, 0px), 0) rotate(2.5deg); }
+  50% { transform: translate3d(0, calc(var(--badge-y, 0px) - 7px), 0) rotate(1.2deg); }
+}
+@keyframes floatBottom {
+  0%, 100% { transform: translate3d(0, calc(var(--badge-y, 0px) * -0.7), 0) rotate(-2.5deg); }
+  50% { transform: translate3d(0, calc(var(--badge-y, 0px) * -0.7 + 7px), 0) rotate(-1.2deg); }
+}
+
+/* Scroll reveal + stagger */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s var(--ease-ios) var(--reveal-delay, 0ms),
+    transform 0.65s var(--ease-ios) var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* Grids, Bento & Cards */
 .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 14px; }
@@ -269,7 +342,18 @@ h1 span {
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .bento-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
 .bento-wide { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; }
-.pad-card { border-radius: var(--radius); padding: 22px; }
+.pad-card {
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.28s var(--ease-ios), box-shadow 0.28s var(--ease-ios);
+}
+.pad-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    7px 7px 0 rgba(30, 36, 48, 0.18),
+    0 22px 44px rgba(30, 44, 72, 0.15),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
 
 .step-badge {
   display: inline-grid; place-items: center; min-width: 44px; height: 40px; padding: 0 10px;
@@ -301,11 +385,20 @@ h1 span {
 .bubble.user { background: rgba(255, 255, 255, 0.8); justify-self: end; }
 .bubble.bot { background: rgba(184, 242, 230, 0.78); justify-self: start; }
 
-/* FAQ, CTA & Contact Form */
+/* FAQ Accordion Motion */
 .faq-wrap { display: grid; gap: 12px; }
 details.glass-card { border-radius: 20px; padding: 14px 18px; }
-summary { font-weight: 700; cursor: pointer; }
+summary { font-weight: 700; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details.glass-card[open] > p {
+  animation: faqReveal 0.28s var(--ease-ios) both;
+}
+@keyframes faqReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
+/* CTA & Contact Form */
 .cta-glass {
   border-radius: 34px;
   padding: 40px 24px;
@@ -369,8 +462,15 @@ summary { font-weight: 700; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blob { animation: none; }
-  .btn, .nav-glass::after, .drawer-glass::after, .glass-card::after, .phone-glass::after, .cta-glass::after {
+  .blob, .note-top, .note-bottom, .hero-copy > *, .phone-glass, .drawer-glass, details.glass-card[open] > p {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn, .pad-card, .nav-glass::after, .drawer-glass::after, .glass-card::after, .phone-glass::after, .cta-glass::after {
     transition: none;
   }
 }
