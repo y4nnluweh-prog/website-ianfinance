@@ -975,3 +975,76 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
     transition: none;
   }
 }
+
+
+/* Dark Mode — permukaan berlapis (bukan hitam pekat), kontras terjaga */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111824;
+    --ink: #eef4fb;
+    --white: #0f1622;
+    --glass-bg: rgba(24, 34, 50, 0.56);
+    --glass-border: rgba(210, 232, 255, 0.24);
+    --neo-line: rgba(226, 238, 252, 0.45);
+    --shadow:
+      4px 4px 0 rgba(5, 9, 16, 0.42),
+      0 20px 44px rgba(4, 9, 18, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --shadow-sm:
+      2.5px 2.5px 0 rgba(5, 9, 16, 0.45),
+      0 12px 26px rgba(4, 9, 18, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .liquid-bg {
+    background: linear-gradient(145deg, #0f1724 0%, #13222b 52%, #1d1e2b 100%);
+  }
+  .blob { opacity: 0.34; }
+  code {
+    background: rgba(15, 23, 36, 0.72);
+    border-color: rgba(226, 238, 252, 0.24);
+  }
+  .btn-ink { background: #eef4fb; color: #111824; }
+  .btn-white { background: rgba(30, 42, 62, 0.78); color: #eef4fb; }
+  .pill-sticker { color: #111824; }
+  .tint-mint { background: rgba(45, 138, 122, 0.24); }
+  .tint-yellow { background: rgba(176, 148, 42, 0.24); }
+  .tint-sky { background: rgba(54, 126, 178, 0.24); }
+  .carousel-dots {
+    background: rgba(20, 30, 46, 0.72);
+    border-color: rgba(210, 232, 255, 0.28);
+  }
+  .dots-drag-pill { background: #eef4fb; }
+  .dot-pill::before { background: rgba(238, 244, 251, 0.32); }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    background: rgba(16, 24, 38, 0.78);
+    color: #eef4fb;
+  }
+  .lightbox { background: rgba(5, 9, 16, 0.62); }
+  .lightbox-card { background: rgba(22, 32, 48, 0.84); color: #eef4fb; }
+}
+
+/* Focus-visible accessibility & fallback non-backdrop-filter */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+article[tabindex="0"]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-glass,
+  .drawer-glass,
+  .glass-card,
+  .float-glass,
+  .cta-glass,
+  .icon-glass-btn,
+  .carousel-dots {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
