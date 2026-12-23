@@ -533,13 +533,26 @@
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
+
+        // Jika Worker mengirim JSON, hormati status kegagalan eksplisit.
+        // Format respons Worker belum diasumsikan wajib memiliki satu skema tertentu.
+        const responseType = res.headers.get('content-type') || '';
+        if (responseType.includes('application/json')) {
+          const result = await res.json();
+          if (result && (result.ok === false || result.success === false || result.error)) {
+            throw new Error('worker-reported-failure');
+          }
+        }
+
         formStatus.className = 'form-status is-ok';
-        formStatus.textContent = 'Pesan berhasil dikirim ke @IANFintechNotifyBot. Terima kasih sudah memberi masukan.';
+        formStatus.textContent = 'Permintaan diterima oleh server kotak saran. Status ini belum menjadi bukti pengiriman Telegram; terima kasih atas masukannya.';
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status is-err';
         if (err && err.message === 'offline') {
           formStatus.textContent = 'Koneksi internet terputus. Cek jaringanmu lalu coba kirim lagi.';
+        } else if (err && err.message === 'worker-reported-failure') {
+          formStatus.textContent = 'Server menerima permintaan, tetapi melaporkan pengiriman gagal. Silakan coba lagi nanti.';
         } else if (err && err.name === 'AbortError') {
           formStatus.textContent = 'Permintaan terlalu lama. Coba kirim ulang sebentar lagi.';
         } else {
@@ -585,15 +598,52 @@
   const liveDemoFrame = document.getElementById('liveDemoFrame');
   const demoFallback = document.getElementById('demoFallback');
   if (liveDemoFrame && demoFallback) {
+    // Browser tidak mengizinkan halaman induk memastikan konten iframe lintas-domain
+    // benar-benar sehat. Event load hanya menandakan navigasi iframe selesai.
+    const frameSrc = liveDemoFrame.getAttribute('src');
+    let frameTimer = 0;
+    let frameAttempt = 0;
+
+    const showDemoFallback = () => {
+      demoFallback.hidden = false;
+      demoFallback.setAttribute('data-state', 'fallback');
+    };
+
+    const startFrameWatch = () => {
+      window.clearTimeout(frameTimer);
+      if (!navigator.onLine) {
+        showDemoFallback();
+        return;
+      }
+      demoFallback.hidden = false;
+      demoFallback.setAttribute('data-state', 'loading');
+      frameTimer = window.setTimeout(showDemoFallback, 14000);
+    };
+
+    liveDemoFrame.addEventListener('load', () => {
+      window.clearTimeout(frameTimer);
+      // Sembunyikan kartu cadangan setelah event load; ini bukan verifikasi
+      // bahwa aplikasi tujuan berhasil login atau seluruh fiturnya siap.
+      if (navigator.onLine) demoFallback.hidden = true;
+    });
+
     liveDemoFrame.addEventListener('error', () => {
-      demoFallback.hidden = false;
+      window.clearTimeout(frameTimer);
+      showDemoFallback();
     });
-    window.addEventListener('offline', () => {
-      demoFallback.hidden = false;
-    });
+
+    window.addEventListener('offline', showDemoFallback);
     window.addEventListener('online', () => {
-      demoFallback.hidden = true;
+      if (!frameSrc) return;
+      frameAttempt += 1;
+      startFrameWatch();
+      // Ubah URL hanya dengan cache-buster agar iframe mencoba memuat ulang.
+      const separator = frameSrc.includes('?') ? '&' : '?';
+      liveDemoFrame.src = `${frameSrc}${separator}retry=${frameAttempt}`;
     });
+
+    if (!navigator.onLine) showDemoFallback();
+    else startFrameWatch();
   }
 
 })();
