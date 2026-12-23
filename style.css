@@ -909,7 +909,7 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
 
 .footer {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-  padding: 24px 0 96px; font-weight: 600; font-size: 0.9rem;
+  padding: 24px 0 56px; font-weight: 600; font-size: 0.9rem;
 }
 .footer-col { display: grid; gap: 2px; }
 .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -941,4 +941,46 @@ details.glass-card[open] > p { animation: faqReveal 0.28s var(--ease-ios) both; 
   .btn, .pad-card, .gallery-card, .cat-chip, .mascot-btn, .mascot-face, .dynamic-island, .ios-tab-indicator, .nav-glass::after, .drawer-glass::after, .glass-card::after, .cta-glass::after {
     transition: none;
   }
+}
+
+/* SVG cuplikan layar galeri */
+.shot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+/* Motion draggable pada Mobile Drawer & Carousel Pagination Dots */
+.drawer-glass.is-dragging {
+  cursor: grabbing;
+  backdrop-filter: blur(32px) saturate(230%);
+  -webkit-backdrop-filter: blur(32px) saturate(230%);
+  box-shadow: 0 22px 46px rgba(24, 38, 68, 0.2), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+}
+
+.carousel-dots {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  touch-action: none;
+  user-select: none;
+}
+.carousel-dots .dot-pill {
+  position: relative;
+  z-index: 2;
+  transition: width 0.26s var(--ease-ios), background 0.26s ease, transform 0.22s var(--ease-ios);
+}
+.carousel-dots.is-dragging .dot-pill.is-active {
+  transform: scale(1.22);
+  background: #0d1016;
 }
