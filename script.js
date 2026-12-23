@@ -24,18 +24,28 @@
     });
   }
 
-  // Galeri Layar Carousel 1 Kolom + Efek Motion saat Geser
+  // Galeri Layar Carousel 1 Kolom + Draggable Pagination Dots
   const carousel = document.getElementById('galleryCarousel');
   const slides = carousel ? Array.from(carousel.querySelectorAll('.gallery-card')) : [];
-  const dots = Array.from(document.querySelectorAll('#galleryDots .dot-pill'));
+  const dotsWrap = document.getElementById('galleryDots');
+  const dotsDragPill = document.getElementById('dotsDragPill');
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.dot-pill')) : [];
   const prevBtn = document.getElementById('galleryPrev');
   const nextBtn = document.getElementById('galleryNext');
   let activeSlide = 0;
+
+  const updateDotsPill = (idx, customPx = null) => {
+    if (!dotsDragPill) return;
+    const step = 38; // 28px width + 10px gap
+    const px = customPx !== null ? customPx : idx * step;
+    dotsDragPill.style.transform = `translate3d(${px.toFixed(1)}px, -50%, 0)`;
+  };
 
   const setActiveSlide = (idx) => {
     activeSlide = Math.max(0, Math.min(slides.length - 1, idx));
     slides.forEach((slide, i) => slide.classList.toggle('is-active', i === activeSlide));
     dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeSlide));
+    updateDotsPill(activeSlide);
   };
 
   const scrollToSlide = (idx) => {
@@ -49,6 +59,56 @@
   dots.forEach((dot) => {
     dot.addEventListener('click', () => scrollToSlide(Number(dot.dataset.slide || 0)));
   });
+
+  // Interaksi drag pada Carousel Pagination Indicator
+  if (dotsWrap && dotsDragPill && dots.length > 0) {
+    let isDraggingDots = false;
+    let movedDots = false;
+    let startX = 0;
+    const step = 38;
+    const maxPx = (dots.length - 1) * step;
+    let currentPx = 0;
+
+    dotsWrap.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDraggingDots = true;
+      movedDots = false;
+      startX = e.clientX;
+      dotsWrap.classList.add('is-dragging');
+      dotsWrap.setPointerCapture(e.pointerId);
+
+      const rect = dotsWrap.getBoundingClientRect();
+      currentPx = Math.max(0, Math.min(maxPx, e.clientX - rect.left - 26));
+      updateDotsPill(activeSlide, currentPx);
+    });
+
+    dotsWrap.addEventListener('pointermove', (e) => {
+      if (!isDraggingDots) return;
+      if (Math.abs(e.clientX - startX) > 4) movedDots = true;
+      const rect = dotsWrap.getBoundingClientRect();
+      currentPx = Math.max(0, Math.min(maxPx, e.clientX - rect.left - 26));
+      updateDotsPill(activeSlide, currentPx);
+
+      const hovered = Math.max(0, Math.min(dots.length - 1, Math.round(currentPx / step)));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === hovered));
+    });
+
+    const endDotsDrag = (e) => {
+      if (!isDraggingDots) return;
+      isDraggingDots = false;
+      dotsWrap.classList.remove('is-dragging');
+      try {
+        dotsWrap.releasePointerCapture(e.pointerId);
+      } catch {}
+
+      const targetIdx = Math.max(0, Math.min(dots.length - 1, Math.round(currentPx / step)));
+      scrollToSlide(targetIdx);
+      if (movedDots) movedDots = false;
+    };
+
+    dotsWrap.addEventListener('pointerup', endDotsDrag);
+    dotsWrap.addEventListener('pointercancel', endDotsDrag);
+  }
 
   if (carousel && slides.length > 0) {
     let scrollTimer;
@@ -71,74 +131,7 @@
     }, { passive: true });
   }
 
-
-  // Motion draggable ala video referensi: khusus Mobile Drawer & Carousel Pagination Dots
-  const attachLiquidDrag = (container, onIndexChange) => {
-    if (!container) return;
-    let dragging = false;
-    let moved = false;
-    let startX = 0;
-    let startY = 0;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    container.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      dragging = true;
-      moved = false;
-      startX = e.clientX - offsetX;
-      startY = e.clientY - offsetY;
-      container.classList.add('is-dragging');
-      container.setPointerCapture(e.pointerId);
-      container.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0) scale(1.04)`;
-      if (typeof onIndexChange === 'function') onIndexChange(e.clientX);
-    });
-
-    container.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.hypot(dx - offsetX, dy - offsetY) > 4) moved = true;
-      offsetX = dx;
-      offsetY = dy;
-      const tilt = Math.max(-6, Math.min(6, dx * 0.03));
-      container.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0) scale(1.05) rotate(${tilt.toFixed(1)}deg)`;
-      if (typeof onIndexChange === 'function') onIndexChange(e.clientX);
-    });
-
-    const releaseDrag = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      container.classList.remove('is-dragging');
-      try {
-        container.releasePointerCapture(e.pointerId);
-      } catch {}
-      offsetX = 0;
-      offsetY = 0;
-      container.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
-    };
-
-    container.addEventListener('pointerup', releaseDrag);
-    container.addEventListener('pointercancel', releaseDrag);
-    container.addEventListener('click', (e) => {
-      if (moved) {
-        e.preventDefault();
-        moved = false;
-      }
-    }, true);
-  };
-
-  const dotsWrap = document.getElementById('galleryDots');
-  attachLiquidDrag(mobileDrawer, null);
-  attachLiquidDrag(dotsWrap, (clientX) => {
-    if (!dotsWrap || !dots.length) return;
-    const rect = dotsWrap.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(0.999, (clientX - rect.left) / Math.max(1, rect.width)));
-    const idx = Math.floor(ratio * dots.length);
-    setActiveSlide(idx);
-  });
-
-  // Lightbox pratinjau galeri (clone mockup otomatis ke dalam modal Liquid Glass)
+  // Lightbox pratinjau galeri
   const lightbox = document.getElementById('lightboxModal');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxBadge = document.getElementById('lightboxBadge');
@@ -234,10 +227,10 @@
   const mascotLabel = document.getElementById('mascotLabel');
   const mascotBtn = document.getElementById('mascotBtn');
   const moods = {
-    happy: { cls: '', label: 'Siap nyatet struk hari ini' },
-    wink: { cls: 'is-wink', label: 'Cek demo IAN Fintech dulu' },
-    focus: { cls: 'is-focus', label: 'Lagi nyatet detail catatan' },
-    cheer: { cls: 'is-cheer', label: 'Mantap, antrean rapi!' },
+    happy: { cls: '', label: 'Siap mencatat pengeluaran hari ini' },
+    wink: { cls: 'is-wink', label: 'Coba lihat demo IAN Fintech dulu' },
+    focus: { cls: 'is-focus', label: 'Sedang menyiapkan catatanmu' },
+    cheer: { cls: 'is-cheer', label: 'Sip, semua sudah rapi' },
   };
   const applyMood = (moodKey) => {
     if (!mascotFace) return;
@@ -280,10 +273,10 @@
           document.execCommand('copy');
           temp.remove();
         }
-        copyStatus.textContent = 'Link demo fullscreen udah disalin.';
+        copyStatus.textContent = 'Link demo sudah disalin.';
         applyMood('cheer');
       } catch {
-        copyStatus.textContent = 'Gagal nyalin otomatis, buka link demo langsung ya.';
+        copyStatus.textContent = 'Belum bisa menyalin otomatis. Kamu bisa buka link demonya langsung.';
       }
     });
   }
@@ -300,7 +293,7 @@
       const sample = chip.dataset.sample || 'Catatan 10rb';
       const amount = chip.dataset.amount || 'Rp 10.000';
       if (catSampleUser) catSampleUser.textContent = sample;
-      if (catSampleBot) catSampleBot.textContent = `Oke, masuk! ${cat} • ${amount} ✅`;
+      if (catSampleBot) catSampleBot.textContent = `Sip, tercatat di ${cat} • ${amount} ✅`;
     });
   });
 
@@ -370,19 +363,68 @@
   }, { passive: true });
   updateScrollMotion();
 
-  // Menu drawer toggle
+  // Mobile Navigation Drawer toggle + Draggable geser atas/bawah
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const setDrawerState = (open) => {
     if (!menuToggle || !mobileDrawer) return;
     menuToggle.setAttribute('aria-expanded', String(open));
     mobileDrawer.hidden = !open;
+    mobileDrawer.style.transform = '';
+    mobileDrawer.style.opacity = '';
   };
+
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
       const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
       setDrawerState(!isOpen);
     });
+
+    // Draggable pada Mobile Navigation Drawer
+    let dragStartY = 0;
+    let deltaY = 0;
+    let isDraggingDrawer = false;
+
+    const dragTarget = mobileDrawer.querySelector('.drawer-drag-handle') || mobileDrawer;
+    dragTarget.addEventListener('pointerdown', (e) => {
+      if (mobileDrawer.hidden) return;
+      isDraggingDrawer = true;
+      dragStartY = e.clientY;
+      deltaY = 0;
+      mobileDrawer.classList.add('is-dragging');
+      dragTarget.setPointerCapture(e.pointerId);
+    });
+
+    dragTarget.addEventListener('pointermove', (e) => {
+      if (!isDraggingDrawer) return;
+      const raw = e.clientY - dragStartY;
+      // Geser ke atas untuk menutup, ke bawah pakai efek elastis ringan
+      deltaY = raw < 0 ? raw : raw * 0.22;
+      const opacity = Math.max(0.35, 1 + deltaY / 180);
+      mobileDrawer.style.transform = `translate3d(0, ${deltaY.toFixed(1)}px, 0)`;
+      mobileDrawer.style.opacity = opacity.toFixed(2);
+    });
+
+    const endDrawerDrag = (e) => {
+      if (!isDraggingDrawer) return;
+      isDraggingDrawer = false;
+      mobileDrawer.classList.remove('is-dragging');
+      try {
+        dragTarget.releasePointerCapture(e.pointerId);
+      } catch {}
+
+      if (deltaY < -65) {
+        setDrawerState(false);
+      } else {
+        mobileDrawer.style.transform = 'translate3d(0, 0, 0)';
+        mobileDrawer.style.opacity = '1';
+      }
+      deltaY = 0;
+    };
+
+    dragTarget.addEventListener('pointerup', endDrawerDrag);
+    dragTarget.addEventListener('pointercancel', endDrawerDrag);
+
     document.addEventListener('click', (event) => {
       const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
       if (!isOpen) return;
@@ -412,84 +454,104 @@
     });
   });
 
-  // Kotak Saran Otomatis: kirim laporan langsung via Bot Telegram (@IANFintechNotifyBot)
-  const NOTIFY_BOT_TOKEN = '9032997641:AAHO5vJh9ylkMeViNnKwqQf2bu9pBpB7fSI';
-  const NOTIFY_CHAT_ID = '7334836777';
+  // Kotak Saran -> Cloudflare Worker Proxy -> @IANFintechNotifyBot (TANPA menyimpan token di frontend)
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const sendFeedbackBtn = document.getElementById('sendFeedbackBtn');
 
   if (contactForm && formStatus) {
+    let isSubmitting = false;
+
     contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
+
       const formData = new FormData(contactForm);
       const name = String(formData.get('name') || '').trim();
-      const topic = String(formData.get('topic') || 'Tanya Umum').trim();
+      const topic = String(formData.get('topic') || '').trim();
       const message = String(formData.get('message') || '').trim();
 
-      if (!name || !message) {
+      if (!topic) {
         formStatus.className = 'form-status is-err';
-        formStatus.textContent = 'Isi nama dan pesan dulu ya.';
+        formStatus.textContent = 'Pilih kategori pesan dulu sebelum mengirim.';
+        return;
+      }
+      if (!message) {
+        formStatus.className = 'form-status is-err';
+        formStatus.textContent = 'Tulis pesanmu dulu sebelum menekan kirim.';
         return;
       }
 
-      const textReport = [
-        '📬 Laporan Kotak Saran — IAN Fintech',
-        `Kategori: ${topic}`,
-        `Nama: ${name}`,
-        `Waktu: ${new Date().toLocaleString('id-ID')}`,
-        '',
-        message,
-      ].join('\n');
+      const sentAt = new Date().toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      const formattedText =
+        `LAPORAN KOTAK SARAN IAN FINTECH\n\n` +
+        `Kategori: ${topic}\n` +
+        (name ? `Nama: ${name}\n` : '') +
+        `\nPesan:\n${message}\n\n` +
+        `Sumber:\nWebsite IAN Fintech\n\n` +
+        `Waktu:\n${sentAt} WIB`;
 
       const payload = {
-        name,
+        name: name || null,
         topic,
         message,
-        bot: '@IANFintechNotifyBot',
-        source: 'website-ianfintech',
-        sentAt: new Date().toISOString(),
+        formattedText,
+        source: 'Website IAN Fintech',
+        sentAt: `${sentAt} WIB`,
       };
 
+      const endpoint = contactForm.dataset.endpoint || '';
+      isSubmitting = true;
       if (sendFeedbackBtn) {
         sendFeedbackBtn.disabled = true;
         sendFeedbackBtn.textContent = 'Mengirim...';
       }
       formStatus.className = 'form-status';
-      formStatus.textContent = 'Lagi mengirim laporan ke @IANFintechNotifyBot...';
+      formStatus.textContent = 'Sedang mengirim pesan ke @IANFintechNotifyBot...';
 
-      let delivered = false;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
-        const res = await fetch(`https://api.telegram.org/bot${NOTIFY_BOT_TOKEN}/sendMessage`, {
+        if (!navigator.onLine) {
+          throw new Error('offline');
+        }
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: NOTIFY_CHAT_ID,
-            text: textReport,
-          }),
+          body: JSON.stringify(payload),
+          signal: controller.signal,
         });
-        if (res.ok) delivered = true;
-      } catch {
-        delivered = false;
-      }
-
-      if (!delivered) {
-        try {
-          const saved = JSON.parse(localStorage.getItem('ian_notify_feedback_queue') || '[]');
-          saved.push(payload);
-          localStorage.setItem('ian_notify_feedback_queue', JSON.stringify(saved));
-        } catch {}
-      }
-
-      formStatus.className = 'form-status is-ok';
-      formStatus.textContent = delivered
-        ? `Laporan (${topic}) dari ${name} sudah terkirim otomatis ke @IANFintechNotifyBot.`
-        : `Laporan (${topic}) dari ${name} sudah tersimpan di antrean lokal untuk dikirim ulang.`;
-      contactForm.reset();
-
-      if (sendFeedbackBtn) {
-        sendFeedbackBtn.disabled = false;
-        sendFeedbackBtn.textContent = 'Kirim Saran';
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        formStatus.className = 'form-status is-ok';
+        formStatus.textContent = 'Pesan berhasil dikirim ke @IANFintechNotifyBot. Terima kasih sudah memberi masukan.';
+        contactForm.reset();
+      } catch (err) {
+        formStatus.className = 'form-status is-err';
+        if (err && err.message === 'offline') {
+          formStatus.textContent = 'Koneksi internet terputus. Cek jaringanmu lalu coba kirim lagi.';
+        } else if (err && err.name === 'AbortError') {
+          formStatus.textContent = 'Permintaan terlalu lama. Coba kirim ulang sebentar lagi.';
+        } else {
+          formStatus.textContent = 'Pesan belum berhasil dikirim karena server kotak saran belum merespons. Coba lagi nanti.';
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        isSubmitting = false;
+        if (sendFeedbackBtn) {
+          sendFeedbackBtn.disabled = false;
+          sendFeedbackBtn.textContent = 'Kirim Saran';
+        }
       }
     });
   }
