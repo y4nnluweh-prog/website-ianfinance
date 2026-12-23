@@ -95,12 +95,23 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // 0. Public Read Endpoints (untuk sinkronisasi website utama GitHub Pages)
+    if (request.method === 'GET' && path === '/api/public/identity') {
+      const res = await supabaseRest(env, 'website_settings?key=eq.identity&select=value');
+      const row = Array.isArray(res.data) && res.data[0] ? res.data[0].value : {};
+      return json(request, env, { ok: true, data: row });
+    }
+    if (request.method === 'GET' && path === '/api/public/navigation') {
+      const res = await supabaseRest(env, 'website_navigation?is_active=eq.true&select=*&order=sort_order.asc,created_at.asc');
+      return json(request, env, { ok: true, data: Array.isArray(res.data) ? res.data : [] });
+    }
+
     // 1. Public Health Check
     if (request.method === 'GET' && path === '/api/admin/health') {
       return json(request, env, {
         ok: true,
         service: 'ian-fintech-admin-api',
-        version: '3.0.0',
+        version: '3.1.0',
         supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY),
         serviceRoleConfigured: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
         timestamp: new Date().toISOString(),
