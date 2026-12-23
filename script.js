@@ -51,6 +51,96 @@
     }
   }
 
+  // Scroll-reveal bertahap (stagger) pada section & kartu
+  const revealGroups = document.querySelectorAll(
+    '.strip-grid, .grid-3, .bento-layout, .faq-wrap, .cta-glass, .contact-form, .section-head'
+  );
+  const revealTargets = [];
+
+  revealGroups.forEach((group) => {
+    const items = group.matches('.section-head, .cta-glass, .contact-form')
+      ? [group]
+      : Array.from(group.children);
+
+    items.forEach((item, index) => {
+      item.setAttribute('data-reveal', '');
+      item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
+      revealTargets.push(item);
+    });
+  });
+
+  if (revealTargets.length > 0) {
+    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -28px 0px' }
+      );
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  // Progress bar scroll + compact navbar + parallax halus pada hero stage
+  const navGlass = document.querySelector('.nav-glass');
+  const heroStage = document.querySelector('.hero-stage');
+  const phoneGlass = document.querySelector('.phone-glass');
+  const noteTop = document.querySelector('.note-top');
+  const noteBottom = document.querySelector('.note-bottom');
+
+  const scrollTrack = document.createElement('div');
+  scrollTrack.className = 'scroll-track';
+  scrollTrack.setAttribute('aria-hidden', 'true');
+  const scrollBar = document.createElement('div');
+  scrollBar.className = 'scroll-bar';
+  scrollTrack.appendChild(scrollBar);
+  document.body.prepend(scrollTrack);
+
+  let ticking = false;
+  const updateScrollMotion = () => {
+    ticking = false;
+    const scrollTop = window.scrollY || window.pageYOffset || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+    scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+    if (navGlass) {
+      navGlass.classList.toggle('is-compact', scrollTop > 24);
+    }
+
+    if (!prefersReducedMotion && heroStage) {
+      const rect = heroStage.getBoundingClientRect();
+      const progress = Math.min(
+        1,
+        Math.max(-1, (window.innerHeight * 0.5 - rect.top) / window.innerHeight)
+      );
+      const phoneOffset = (progress * -10).toFixed(1);
+      const badgeOffset = (progress * -14).toFixed(1);
+
+      if (phoneGlass) phoneGlass.style.setProperty('--phone-y', `${phoneOffset}px`);
+      if (noteTop) noteTop.style.setProperty('--badge-y', `${badgeOffset}px`);
+      if (noteBottom) noteBottom.style.setProperty('--badge-y', `${badgeOffset}px`);
+    }
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateScrollMotion);
+    },
+    { passive: true }
+  );
+  updateScrollMotion();
+
   // Menu drawer toggle
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
