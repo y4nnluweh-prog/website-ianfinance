@@ -1,5 +1,5 @@
 /**
- * IAN Fintech Admin Control Panel — Backend API Worker v3.4.0
+ * IAN Fintech Admin Control Panel — Backend API Worker v3.5.0
  * Terpisah dari worker notifikasi existing (ian-fintech-notify.y4nnluweh.workers.dev)
  *
  * Required Secrets (Cloudflare Dashboard):
@@ -112,7 +112,7 @@ export default {
     }
 
     const url = new URL(request.url);
-    const path = url.pathname;
+    const path = url.pathname.replace(/\/+$/, '') || '/';
 
     // 0. Public Bootstrap & Sync Endpoints (dipanggil website utama tanpa login)
     if (request.method === 'GET' && path === '/api/public/bootstrap') {
@@ -165,7 +165,9 @@ export default {
       return json(request, env, {
         ok: true,
         service: 'ian-fintech-admin-api',
-        version: '3.4.0',
+        version: '3.5.0',
+        mediaUploadEndpoint: '/api/admin/media',
+        mediaUploadMethods: ['GET', 'POST'],
         supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY),
         serviceRoleConfigured: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
         r2Configured: Boolean(env.MEDIA_BUCKET),
@@ -432,7 +434,7 @@ export default {
     }
 
     // 9. Media Storage (Cloudflare R2 jika MEDIA_BUCKET terpasang, fallback Supabase website_settings key='media_library')
-    if (path === '/api/admin/media') {
+    if (path === '/api/admin/media' || path === '/api/admin/media/upload') {
       if (request.method === 'GET') {
         if (env.MEDIA_BUCKET && typeof env.MEDIA_BUCKET.list === 'function') {
           const listed = await env.MEDIA_BUCKET.list({ limit: 100 });
@@ -511,6 +513,7 @@ export default {
         await writeAuditLog(env, 'UPLOAD_MEDIA', `supabase:${safeName}`, { name: body.name });
         return json(request, env, { ok: true, source: 'supabase', data: newItem });
       }
+      return json(request, env, { ok: false, error: 'Method tidak didukung untuk endpoint media.' }, 405);
     }
 
     if (path.startsWith('/api/admin/media/') && request.method === 'DELETE') {
