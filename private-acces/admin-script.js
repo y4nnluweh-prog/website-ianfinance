@@ -116,29 +116,86 @@ function renderDashboard() {
   `;
 }
 
+async function compressLogoFile(file) {
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('Gagal membaca file logo.'));
+    reader.readAsDataURL(file);
+  });
+
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+    el.src = dataUrl;
+  });
+
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return dataUrl;
+
+  ctx.clearRect(0, 0, size, size);
+  const scale = Math.min(size / img.width, size / img.height);
+  const w = Math.round(img.width * scale);
+  const h = Math.round(img.height * scale);
+  const x = Math.round((size - w) / 2);
+  const y = Math.round((size - h) / 2);
+  ctx.drawImage(img, x, y, w, h);
+
+  const mime = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+  return canvas.toDataURL(mime, 0.88);
+}
+
 async function renderIdentityView(ws) {
   ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Memuat pengaturan Identity &amp; Branding dari Supabase...</div></div>`;
   try {
     const res = await apiRequest(state.session, '/api/admin/identity');
     const d = res.data || {};
+    let currentLogoDataUrl = typeof d.logo_data_url === 'string' ? d.logo_data_url : '';
+    const defaultMarkText = d.logo_text || 'IF';
+
     ws.innerHTML = `
       <div class="view-head">
         <div>
           <h2>Identity &amp; Branding</h2>
-          <p>Ubah nama website, tagline, warna tema, dan footer terpusat (disimpan ke <code>website_settings</code>).</p>
+          <p>Ubah logo (upload foto sendiri), nama website, tagline, warna tema, dan footer terpusat (<code>website_settings</code>).</p>
         </div>
         ${badgeHtml('CONNECTED')}
       </div>
       <form class="glass-panel card-pad" id="identityForm">
-        <div class="grid-2">
+        <div class="field-group">
+          <label>Upload Foto Logo Sendiri (Navbar, Browser Tab &amp; Admin)</label>
+          <div class="logo-preview-box">
+            <img id="idLogoPreview" src="${escapeHtml(currentLogoDataUrl || 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="22" fill="#ffe66d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#1e293b">${defaultMarkText}</text></svg>`))}" alt="Preview Logo" />
+            <div class="logo-preview-meta">
+              <strong id="idLogoStatus">${currentLogoDataUrl ? 'Logo kustom aktif (tersimpan di Supabase)' : 'Menggunakan badge teks default'}</strong>
+              <span>Otomatis di-resize ke 256x256 px (PNG/JPG/WebP) agar ringan.</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <input type="file" id="idLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+            <button type="button" class="btn btn-soft btn-sm" id="btnResetLogo">Reset ke Teks Default</button>
+          </div>
+        </div>
+        <div class="grid-3">
           <div class="field-group">
             <label for="idSiteName">Nama Website</label>
             <input type="text" id="idSiteName" value="${escapeHtml(d.site_name || 'IAN Fintech')}" required />
           </div>
           <div class="field-group">
+            <label for="idLogoText">Teks Badge (jika tanpa foto)</label>
+            <input type="text" id="idLogoText" maxlength="4" value="${escapeHtml(defaultMarkText)}" />
+          </div>
+          <div class="field-group">
             <label for="idTagline">Tagline</label>
             <input type="text" id="idTagline" value="${escapeHtml(d.tagline || '')}" placeholder="Contoh: Kelola keuangan jadi lebih simpel & playful" />
           </div>
+        </div>
+        <div class="grid-2">
           <div class="field-group">
             <label for="idPrimaryColor">Warna Utama (Accent)</label>
             <input type="color" id="idPrimaryColor" value="${escapeHtml(d.primary_color || '#5ecfb1')}" />
@@ -161,10 +218,38 @@ async function renderIdentityView(ws) {
         </div>
       </form>
     `;
+
+    $('idLogoFile')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Ukuran file maksimal 4 MB.', 'err');
+        return;
+      }
+      try {
+        currentLogoDataUrl = await compressLogoFile(file);
+        $('idLogoPreview').src = currentLogoDataUrl;
+        $('idLogoStatus').textContent = `Siap disimpan: ${file.name}`;
+        showToast('Logo siap. Klik "Simpan ke Supabase" untuk menerapkan.', 'ok');
+      } catch (err) {
+        showToast(err.message, 'err');
+      }
+    });
+
+    $('btnResetLogo')?.addEventListener('click', () => {
+      currentLogoDataUrl = '';
+      if ($('idLogoFile')) $('idLogoFile').value = '';
+      const txt = ($('idLogoText')?.value || 'IF').trim() || 'IF';
+      $('idLogoPreview').src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="22" fill="#ffe66d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#1e293b">${txt}</text></svg>`);
+      $('idLogoStatus').textContent = 'Logo kustom dihapus (akan memakai badge teks default)';
+    });
+
     $('identityForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = {
         site_name: $('idSiteName').value.trim(),
+        logo_text: ($('idLogoText').value.trim() || 'IF').slice(0, 4),
+        logo_data_url: currentLogoDataUrl,
         tagline: $('idTagline').value.trim(),
         primary_color: $('idPrimaryColor').value,
         secondary_color: $('idSecondaryColor').value,
@@ -176,7 +261,8 @@ async function renderIdentityView(ws) {
           method: 'PUT',
           body: JSON.stringify(payload),
         });
-        showToast('Identity & Branding berhasil disimpan ke Supabase.', 'ok');
+        applyLogoToAdminShell(payload);
+        showToast('Identity & Branding (termasuk logo) berhasil disimpan ke Supabase.', 'ok');
       } catch (err) {
         showToast(`Gagal menyimpan: ${err.message}`, 'err');
       }
@@ -184,6 +270,21 @@ async function renderIdentityView(ws) {
   } catch (err) {
     ws.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Gagal memuat Identity &amp; Branding: ${escapeHtml(err.message)}</div></div>`;
   }
+}
+
+function applyLogoToAdminShell(identity) {
+  if (!identity) return;
+  const marks = document.querySelectorAll('.brand-mark');
+  marks.forEach((el) => {
+    if (identity.logo_data_url) {
+      el.style.padding = '0';
+      el.style.overflow = 'hidden';
+      el.style.background = 'transparent';
+      el.innerHTML = `<img src="${escapeHtml(identity.logo_data_url)}" alt="Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+    } else if (identity.logo_text) {
+      el.textContent = identity.logo_text;
+    }
+  });
 }
 
 async function renderNavigationView(ws) {
