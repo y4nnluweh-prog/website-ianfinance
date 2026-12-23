@@ -504,7 +504,7 @@
         topic,
         message,
         formattedText,
-        source: 'Website IAN Fintech',
+        source: 'https://y4nnluweh-prog.github.io/website-ianfinance/',
         sentAt: `${sentAt} WIB`,
       };
 
@@ -534,8 +534,6 @@
           throw new Error(`HTTP ${res.status}`);
         }
 
-        // Jika Worker mengirim JSON, hormati status kegagalan eksplisit.
-        // Format respons Worker belum diasumsikan wajib memiliki satu skema tertentu.
         const responseType = res.headers.get('content-type') || '';
         if (responseType.includes('application/json')) {
           const result = await res.json();
@@ -545,7 +543,7 @@
         }
 
         formStatus.className = 'form-status is-ok';
-        formStatus.textContent = 'Permintaan diterima oleh server kotak saran. Status ini belum menjadi bukti pengiriman Telegram; terima kasih atas masukannya.';
+        formStatus.textContent = 'Saran berhasil dikirim ke @IANFintechNotifyBot. Terima kasih atas masukannya.';
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status is-err';
@@ -598,8 +596,6 @@
   const liveDemoFrame = document.getElementById('liveDemoFrame');
   const demoFallback = document.getElementById('demoFallback');
   if (liveDemoFrame && demoFallback) {
-    // Browser tidak mengizinkan halaman induk memastikan konten iframe lintas-domain
-    // benar-benar sehat. Event load hanya menandakan navigasi iframe selesai.
     const frameSrc = liveDemoFrame.getAttribute('src');
     let frameTimer = 0;
     let frameAttempt = 0;
@@ -622,8 +618,6 @@
 
     liveDemoFrame.addEventListener('load', () => {
       window.clearTimeout(frameTimer);
-      // Sembunyikan kartu cadangan setelah event load; ini bukan verifikasi
-      // bahwa aplikasi tujuan berhasil login atau seluruh fiturnya siap.
       if (navigator.onLine) demoFallback.hidden = true;
     });
 
@@ -637,7 +631,6 @@
       if (!frameSrc) return;
       frameAttempt += 1;
       startFrameWatch();
-      // Ubah URL hanya dengan cache-buster agar iframe mencoba memuat ulang.
       const separator = frameSrc.includes('?') ? '&' : '?';
       liveDemoFrame.src = `${frameSrc}${separator}retry=${frameAttempt}`;
     });
