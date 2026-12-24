@@ -5,7 +5,7 @@
  */
 window.IAN_ADMIN_CONFIG = Object.freeze({
   appName: 'IAN Fintech Admin Control Panel',
-  appVersion: '3.5-Enterprise',
+  appVersion: '3.3.0',
   mainSiteUrl: 'https://y4nnluweh-prog.github.io/website-ianfinance/',
   adminPageUrl: 'https://y4nnluweh-prog.github.io/website-ianfinance/private-acces/admin-only.html',
 
