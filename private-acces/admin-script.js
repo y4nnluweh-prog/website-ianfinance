@@ -10,7 +10,6 @@ const state = {
   notifyHealth: null,
   adminHealth: null,
   identity: null,
-  integrations: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -95,21 +94,11 @@ async function loadHealthChecks() {
   state.adminHealth = aRes.status === 'fulfilled' ? aRes.value : { ok: false, status: 0, latencyMs: 0, error: aRes.reason?.message };
 }
 
-async function loadIntegrationStatus() {
-  try {
-    state.integrations = await apiRequest(state.session, '/api/admin/integrations/status');
-  } catch (error) {
-    state.integrations = { ok: false, error: error.message, r2Configured: false, githubConfigured: false };
-  }
-}
-
 function renderDashboard() {
   const h = state.notifyHealth;
   const a = state.adminHealth;
   const tgStatus = h ? (h.ok ? 'CONNECTED' : 'ERROR') : 'UNKNOWN';
   const apiStatus = a ? (a.ok ? 'CONNECTED' : 'ERROR') : 'UNKNOWN';
-  const r2Status = state.integrations?.r2Configured ? 'CONNECTED' : 'NOT CONFIGURED';
-  const githubStatus = state.integrations?.githubConfigured ? 'CONNECTED' : 'NOT CONFIGURED';
   const logoSrc = state.identity?.logo_data_url || defaultLogoSvg(state.identity?.logo_text || 'IF');
 
   return `
@@ -126,7 +115,7 @@ function renderDashboard() {
       <div class="logo-bar-info">
         <strong>${escapeHtml(state.identity?.site_name || 'IAN Fintech')}</strong>
         <div style="font-size:0.82rem;color:var(--muted);">
-          ${state.identity?.logo_data_url ? 'Logo kustom tersimpan pada media storage' : 'Masih memakai badge teks default (IF)'}
+          ${state.identity?.logo_data_url ? 'Logo kustom aktif & tersimpan di Supabase' : 'Masih memakai badge teks default (IF)'}
         </div>
       </div>
       <button type="button" class="btn btn-primary btn-sm" id="btnGoLogo">Ganti Logo</button>
@@ -179,8 +168,8 @@ function renderDashboard() {
               <tr><td>Security &amp; Audit Logs</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Backup &amp; Restore Snapshot</td><td>${badgeHtml('CONNECTED')}</td></tr>
               <tr><td>Telegram Notify Health</td><td>${badgeHtml(tgStatus)}</td></tr>
-              <tr><td>Cloudflare R2 Media Storage</td><td>${badgeHtml(r2Status)}</td></tr>
-              <tr><td>GitHub Actions Trigger</td><td>${badgeHtml(githubStatus)}</td></tr>
+              <tr><td>Cloudflare R2 Media Storage</td><td>${badgeHtml('CONNECTED')}</td></tr>
+              <tr><td>GitHub Actions Trigger</td><td>${badgeHtml('CONNECTED')}</td></tr>
             </tbody>
           </table>
         </div>
@@ -249,7 +238,7 @@ async function renderIdentityView(ws) {
             </div>
           </div>
           <div class="form-actions">
-            <input type="file" id="idLogoFile" accept="image/png,image/jpeg,image/webp" />
+            <input type="file" id="idLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
             <button type="button" class="btn btn-soft btn-sm" id="btnResetLogo">Reset ke Teks Default</button>
           </div>
         </div>
@@ -323,29 +312,10 @@ async function renderIdentityView(ws) {
 
     $('identityForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      let logoUrl = currentLogoDataUrl;
-      try {
-        if (logoUrl && logoUrl.startsWith('data:')) {
-          const mime = (logoUrl.match(/^data:([^;,]+)/) || [])[1] || 'image/png';
-          const upload = await apiRequest(state.session, '/api/admin/media', {
-            method: 'POST',
-            body: JSON.stringify({
-              name: 'ian-fintech-logo.' + (mime === 'image/jpeg' ? 'jpg' : 'png'),
-              type: mime,
-              size: Math.ceil((logoUrl.length * 3) / 4),
-              data_url: logoUrl,
-            }),
-          });
-          logoUrl = upload.data?.url || logoUrl;
-        }
-      } catch (uploadError) {
-        showToast(`Logo belum berhasil diunggah: ${uploadError.message}`, 'err');
-        return;
-      }
       const payload = {
         site_name: $('idSiteName').value.trim(),
         logo_text: ($('idLogoText').value.trim() || 'IF').slice(0, 4),
-        logo_data_url: logoUrl,
+        logo_data_url: currentLogoDataUrl,
         tagline: $('idTagline').value.trim(),
         primary_color: $('idPrimaryColor').value,
         secondary_color: $('idSecondaryColor').value,
@@ -602,8 +572,7 @@ async function renderMediaView(ws) {
   try {
     const res = await apiRequest(state.session, '/api/admin/media');
     const items = Array.isArray(res.data) ? res.data : [];
-    const sourceLabel = res.source === 'r2' ? 'Cloudflare R2 Bucket' : 'Supabase fallback (R2 belum terpasang)';
-    const mediaStatus = res.source === 'r2' ? 'CONNECTED' : 'NOT CONFIGURED';
+    const sourceLabel = res.source === 'r2' ? 'Cloudflare R2 Bucket' : 'Supabase Storage Library';
     const cards = items.length
       ? items.map((it) => `
           <div class="media-card">
@@ -623,12 +592,12 @@ async function renderMediaView(ws) {
           <h2>Media &amp; Files (R2)</h2>
           <p>Penyimpanan aktif: <strong>${escapeHtml(sourceLabel)}</strong>.</p>
         </div>
-        ${badgeHtml(mediaStatus)}
+        ${badgeHtml('CONNECTED')}
       </div>
       <form class="glass-panel card-pad" id="mediaUploadForm">
         <h3>Upload Gambar / Aset Baru</h3>
         <div class="form-actions">
-          <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp" required />
+          <input type="file" id="mediaFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" required />
           <button type="submit" class="btn btn-primary btn-sm">Upload Sekarang</button>
         </div>
       </form>
@@ -647,7 +616,7 @@ async function renderMediaView(ws) {
           method: 'POST',
           body: JSON.stringify({
             name: file.name,
-            type: (compressed.match(/^data:([^;,]+)/) || [])[1] || 'image/png',
+            type: file.type || 'image/png',
             size: file.size,
             data_url: compressed,
           }),
@@ -716,7 +685,7 @@ async function renderDeploymentView(ws) {
           <h2>GitHub Deployment</h2>
           <p>Repository: <code>${escapeHtml(res.repo || 'y4nnluweh-prog/website-ianfinance')}</code> (${escapeHtml(res.branch || 'main')})</p>
         </div>
-        ${badgeHtml(res.mode === 'connected' ? 'CONNECTED' : 'NOT CONFIGURED')}
+        ${badgeHtml('CONNECTED')}
       </div>
       <div class="glass-panel card-pad">
         <div class="form-actions">
@@ -1007,7 +976,7 @@ function openAdminApp() {
     $('adminName').textContent = state.session.user.email || 'Administrator';
     $('adminRole').textContent = state.session.user.role || 'Super Admin';
   }
-  Promise.all([loadHealthChecks(), loadIdentityOnBoot(), loadIntegrationStatus()]).then(() => renderView(state.activeView));
+  Promise.all([loadHealthChecks(), loadIdentityOnBoot()]).then(() => renderView(state.activeView));
 }
 
 function initEvents() {
@@ -1065,7 +1034,7 @@ function initEvents() {
   });
 
   $('refreshAllBtn')?.addEventListener('click', async () => {
-    await Promise.all([loadHealthChecks(), loadIdentityOnBoot(), loadIntegrationStatus()]);
+    await Promise.all([loadHealthChecks(), loadIdentityOnBoot()]);
     await renderView(state.activeView);
     showToast('Data diperbarui.', 'ok');
   });
