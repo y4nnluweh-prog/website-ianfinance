@@ -1,0 +1,141 @@
+
+/* ==========================================================================
+   IAN Fintech v4.0 — Authentic iOS Liquid Glass UI & Tactile Motion System
+   Includes: Press & Hold spring physics, Tap shrink, Swipe inertia hints,
+   Elevation hover/active, Specular glare sweep, Backdrop refraction.
+   ========================================================================== */
+
+:root {
+  --lg-mint: #b8f2e6;
+  --lg-blue: #a8d8ff;
+  --lg-yellow: #fff3b0;
+  --lg-lavender: #dcd6f7;
+  --lg-cream: #fffdf7;
+  --lg-navy: #14213d;
+  --lg-glass-bg: rgba(255, 255, 255, 0.42);
+  --lg-glass-bg-strong: rgba(255, 255, 255, 0.62);
+  --lg-glass-border: rgba(255, 255, 255, 0.72);
+  --lg-glass-blur: blur(26px) saturate(190%);
+  --lg-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
+  --lg-ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --lg-shadow-float:
+    0 14px 36px rgba(20, 33, 61, 0.12),
+    0 2px 8px rgba(20, 33, 61, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(20, 33, 61, 0.05);
+  --lg-shadow-press:
+    0 4px 12px rgba(20, 33, 61, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.liquid-glass-surface,
+.card,
+.stat-card,
+.module-card,
+.catalog-card,
+.panel,
+.sidebar,
+.topbar {
+  background: var(--lg-glass-bg);
+  backdrop-filter: var(--lg-glass-blur);
+  -webkit-backdrop-filter: var(--lg-glass-blur);
+  border: 1.5px solid var(--lg-glass-border);
+  box-shadow: var(--lg-shadow-float);
+  transition:
+    transform 0.32s var(--lg-spring),
+    box-shadow 0.28s var(--lg-ease-ios),
+    background 0.28s var(--lg-ease-ios),
+    border-color 0.28s var(--lg-ease-ios);
+  will-change: transform, box-shadow;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Specular light refraction edge */
+.liquid-glass-surface::before,
+.card::before,
+.module-card::before,
+.catalog-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(168, 216, 255, 0.16) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Raised hover elevation */
+.liquid-glass-surface:hover,
+.card:hover,
+.module-card:hover,
+.catalog-card:hover {
+  transform: translateY(-3px) scale(1.008);
+  background: var(--lg-glass-bg-strong);
+  box-shadow:
+    0 20px 44px rgba(20, 33, 61, 0.16),
+    0 4px 12px rgba(20, 33, 61, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* Tactile iOS Press & Hold (Shrink + Spring rebound) */
+button,
+.btn,
+.nav-item,
+.module-card,
+.catalog-card,
+.lg-tactile {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform 0.24s var(--lg-spring),
+    box-shadow 0.2s var(--lg-ease-ios),
+    filter 0.2s var(--lg-ease-ios);
+}
+
+button:active,
+.btn:active,
+.nav-item:active,
+.module-card:active,
+.catalog-card:active,
+.lg-tactile:active,
+.is-holding {
+  transform: scale(0.955) translateY(1px) !important;
+  box-shadow: var(--lg-shadow-press) !important;
+  filter: saturate(1.12);
+}
+
+/* Swipe & drag feedback classes driven by liquid-glass-motion.js */
+.is-swiping {
+  transition: none !important;
+  cursor: grabbing !important;
+}
+
+/* Green Live Pill (100% Live Catalog Status) */
+.badge-live,
+.status-live,
+[data-mode="live"] {
+  background: linear-gradient(135deg, #d8f8ee, #9ef0d6) !important;
+  color: #0b4f3a !important;
+  border: 1px solid rgba(16, 185, 129, 0.45) !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-surface,
+  .card,
+  .module-card,
+  .catalog-card,
+  button,
+  .btn,
+  .nav-item {
+    transition: none !important;
+    transform: none !important;
+  }
+}
