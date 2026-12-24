@@ -1093,7 +1093,7 @@ function initEvents() {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
-      saveSession({ apiUrl, token: data.accessToken, user: data.user }, remember);
+      saveSession({ apiUrl, token: data.access_token || data.accessToken || '', user: data.user }, remember);
       openAdminApp();
       showToast('Login administrator berhasil.', 'ok');
     } catch (err) {
