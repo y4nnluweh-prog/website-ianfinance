@@ -1,4 +1,5 @@
 import { MODULES, escapeHtml, showToast, badgeHtml } from './modules/core.js';
+import { CATALOG_GROUPS, EXTRA_MODULES } from './modules/catalog-120.js';
 import { apiRequest, checkEndpointHealth } from './modules/api.js';
 
 const cfg = window.IAN_ADMIN_CONFIG || {};
@@ -918,6 +919,95 @@ function renderMonitoringView() {
   `;
 }
 
+
+function renderCatalogView(ws) {
+  const groupOptions = ['ALL', ...CATALOG_GROUPS]
+    .map((g) => `<option value="${escapeHtml(g)}">${g === 'ALL' ? 'Semua Kategori (124 Fitur)' : escapeHtml(g)}</option>`)
+    .join('');
+
+  ws.innerHTML = `
+    <div class="view-head">
+      <div>
+        <h2>Katalog Enterprise — 124 Fitur &amp; Menu</h2>
+        <p>Seluruh fitur inti &amp; lanjutan terindeks aman tanpa mengganggu Worker Telegram atau file website asli.</p>
+      </div>
+      ${badgeHtml('ACTIVE')}
+    </div>
+    <div class="glass-panel card-pad">
+      <div class="grid-3">
+        <div class="field-group">
+          <label for="catSearch">Cari Fitur / Kode (#001–#124)</label>
+          <input type="search" id="catSearch" placeholder="Contoh: logo, r2, webhook, backup..." />
+        </div>
+        <div class="field-group">
+          <label for="catGroup">Filter Kategori</label>
+          <select id="catGroup">${groupOptions}</select>
+        </div>
+        <div class="field-group">
+          <label for="catMode">Filter Status Integrasi</label>
+          <select id="catMode">
+            <option value="ALL">Semua Status</option>
+            <option value="live">LIVE (Aktif CRUD/API)</option>
+            <option value="read-only">READ-ONLY (Referensi/Monitor)</option>
+            <option value="planned-backend">BACKEND REQUIRED (Skema Lanjutan)</option>
+          </select>
+        </div>
+      </div>
+      <div style="font-size:0.84rem;color:var(--muted);" id="catCount">Menampilkan 124 dari 124 fitur</div>
+    </div>
+    <div class="grid-3" id="catGrid"></div>
+  `;
+
+  const renderGrid = () => {
+    const q = ($('catSearch')?.value || '').trim().toLowerCase();
+    const grp = $('catGroup')?.value || 'ALL';
+    const mode = $('catMode')?.value || 'ALL';
+    const filtered = EXTRA_MODULES.filter((m) => {
+      if (grp !== 'ALL' && m.group !== grp) return false;
+      if (mode !== 'ALL' && m.mode !== mode) return false;
+      if (!q) return true;
+      return (
+        m.label.toLowerCase().includes(q) ||
+        m.desc.toLowerCase().includes(q) ||
+        m.group.toLowerCase().includes(q) ||
+        m.code.toLowerCase().includes(q)
+      );
+    });
+    if ($('catCount')) $('catCount').textContent = `Menampilkan ${filtered.length} dari ${EXTRA_MODULES.length} fitur`;
+    const grid = $('catGrid');
+    if (!grid) return;
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="glass-panel card-pad"><div class="empty-state">Tidak ada fitur yang cocok dengan filter.</div></div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map((m) => {
+      const bStatus = m.mode === 'live' ? 'CONNECTED' : m.mode === 'read-only' ? 'ACTIVE' : 'BACKEND REQUIRED';
+      return `
+        <div class="glass-panel card-pad" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <code style="font-weight:700;">${escapeHtml(m.code)}</code>
+            ${badgeHtml(bStatus)}
+          </div>
+          <h3 style="font-size:0.98rem;">${escapeHtml(m.label)}</h3>
+          <p style="margin:0;font-size:0.82rem;color:var(--muted);">${escapeHtml(m.desc)}</p>
+          <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">${escapeHtml(m.group)}</div>
+          <div class="form-actions" style="margin-top:4px;">
+            <button type="button" class="btn btn-soft btn-sm" data-open-view="${escapeHtml(m.view)}">Buka Modul Induk</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    grid.querySelectorAll('[data-open-view]').forEach((btn) => {
+      btn.addEventListener('click', () => renderView(btn.dataset.openView));
+    });
+  };
+
+  $('catSearch')?.addEventListener('input', renderGrid);
+  $('catGroup')?.addEventListener('change', renderGrid);
+  $('catMode')?.addEventListener('change', renderGrid);
+  renderGrid();
+}
+
 async function renderView(viewId) {
   state.activeView = viewId;
   document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -935,6 +1025,8 @@ async function renderView(viewId) {
       showToast('Status /health diperbarui.', 'ok');
     });
     $('btnGoLogo')?.addEventListener('click', () => renderView('logo'));
+  } else if (viewId === 'catalog') {
+    renderCatalogView(ws);
   } else if (viewId === 'logo' || viewId === 'identity') {
     await renderIdentityView(ws);
   } else if (viewId === 'navigation') {
@@ -1046,9 +1138,22 @@ function initEvents() {
     $('commandSearch').focus();
   };
   const renderCommands = (q) => {
-    const list = MODULES.filter((m) => m.label.toLowerCase().includes(q.toLowerCase()));
-    $('commandList').innerHTML = list
-      .map((m) => `<button type="button" class="nav-item" data-cmd="${m.id}"><span>${escapeHtml(m.label)}</span></button>`)
+    const ql = q.toLowerCase();
+    const core = MODULES.filter((m) => m.label.toLowerCase().includes(ql)).map((m) => ({
+      view: m.id,
+      label: m.label,
+      meta: 'Modul Inti',
+    }));
+    const extra = EXTRA_MODULES.filter(
+      (m) => m.label.toLowerCase().includes(ql) || m.group.toLowerCase().includes(ql) || m.code.toLowerCase().includes(ql)
+    ).slice(0, 30).map((m) => ({
+      view: m.view,
+      label: `${m.code} ${m.label}`,
+      meta: m.group,
+    }));
+    const combined = [...core, ...extra];
+    $('commandList').innerHTML = combined
+      .map((m) => `<button type="button" class="nav-item" data-cmd="${escapeHtml(m.view)}" style="justify-content:space-between;"><span>${escapeHtml(m.label)}</span><small style="color:var(--muted);">${escapeHtml(m.meta)}</small></button>`)
       .join('');
   };
   $('globalSearchInput')?.addEventListener('focus', openCmd);
