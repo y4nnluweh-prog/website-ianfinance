@@ -616,7 +616,7 @@
       </div>
     </section>
 
-    <!-- Kotak Saran Otomatis -> Cloudflare Worker -> @IANFintechNotifyBot -->
+    <!-- Kotak Saran Otomatis -> Cloudflare Worker -> Supabase + @IANFintechNotifyBot -->
     <section id="kontak" class="container section">
       <div class="section-head">
         <span class="pill-sticker tint-mint">Kontak &amp; Saran</span>
@@ -624,7 +624,7 @@
         <p class="sublead">Tulis masukan atau kendala di bawah. Saat dikirim, pesan diteruskan ke @IANFintechNotifyBot lewat server tanpa pindah halaman.</p>
       </div>
       <div class="contact-layout">
-        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-fintech-notify.y4nnluweh.workers.dev/feedback" novalidate>
+        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/public/feedback" novalidate>
           <div class="form-row-2">
             <label>
               <span>Nama (opsional)</span>
@@ -694,7 +694,7 @@
     </div>
   </footer>
 
-  <script src="public-sync/brand-sync.js" defer></script>
+  <script src="public-sync/brand-sync.js?v=2" defer></script>
   <script src="script.js"></script>
   <script src="./private-acces/modules/liquid-glass-motion.js"></script>
 </body>
