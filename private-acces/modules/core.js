@@ -184,12 +184,14 @@ export function formatBytes(n) {
 
 export function timeAgo(iso) {
   if (!iso) return "-";
-  const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+  const ts = new Date(iso).getTime();
+  if (Number.isNaN(ts)) return "-";
+  const diff = Math.floor((Date.now() - ts) / 1000);
   if (diff < 60) return "baru aja";
   if (diff < 3600) return `${Math.floor(diff / 60)} menit lalu`;
   if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
   if (diff < 604800) return `${Math.floor(diff / 86400)} hari lalu`;
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+  return new Date(ts).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 export function flattenDiff(liveObj, draftObj, prefix = "") {
@@ -197,7 +199,12 @@ export function flattenDiff(liveObj, draftObj, prefix = "") {
   const keys = new Set([...Object.keys(liveObj || {}), ...Object.keys(draftObj || {})]);
   for (const k of keys) {
     const path = prefix ? `${prefix}.${k}` : k;
-    if (path === "meta.updatedAt" || path === "meta.updatedBy") continue;
+    if (
+      path === "meta.updatedAt" ||
+      path === "meta.updatedBy" ||
+      path === "meta.version" ||
+      path === "meta.status"
+    ) continue;
     const a = liveObj ? liveObj[k] : undefined;
     const b = draftObj ? draftObj[k] : undefined;
     if (JSON.stringify(a) === JSON.stringify(b)) continue;
