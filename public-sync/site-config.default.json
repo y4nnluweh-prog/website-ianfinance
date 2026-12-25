@@ -1,9 +1,9 @@
 {
   "schemaVersion": "5.0.0",
   "meta": {
-    "version": 17,
+    "version": 18,
     "status": "published",
-    "updatedAt": "2026-12-25T15:49:17.958Z",
+    "updatedAt": "2026-12-25T15:49:39.387Z",
     "updatedBy": "ianabcd05"
   },
   "branding": {
@@ -225,7 +225,7 @@
     "robots": "index, follow"
   },
   "behavior": {
-    "maintenanceMode": true,
+    "maintenanceMode": false,
     "maintenanceMessage": "Sebentar ya, website lagi kami rapihin dikit. Balik bentar lagi!",
     "announcementEnabled": false,
     "announcementText": "Update baru! Scan struk AI sekarang makin cepat dan rapi.",
