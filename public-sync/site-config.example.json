@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "5.0.0",
+  "meta": {
+    "version": 1,
+    "status": "published",
+    "updatedAt": "2026-12-25T09:00:00Z",
+    "updatedBy": "ian"
+  },
+  "branding": {
+    "name": "IAN Fintech",
+    "shortName": "IAN",
+    "tagline": "Catat duit harian jadi gampang, rapi, dan anti ribet.",
+    "logoUrl": "",
+    "faviconUrl": "",
+    "ogImageUrl": "",
+    "developerName": "Ian",
+    "developerHandle": "@ianabcd",
+    "botHandle": "@IANFintechBot",
+    "notifyBotHandle": "@IANFintechNotifyBot",
+    "websiteUrl": "https://y4nnluweh-prog.github.io/website-ianfinance/",
+    "apkDemoUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "apkDownloadUrl": "https://github.com/y4nnluweh-prog/IAN-Finance-apk",
+    "repoUrl": "https://github.com/y4nnluweh-prog/website-ianfinance"
+  },
+  "theme": {
+    "preset": "liquid-glass-mint",
+    "mint": "#34D399",
+    "babyBlue": "#7DD3FC",
+    "butterYellow": "#FDE68A",
+    "creamWhite": "#FFFDF7",
+    "softLavender": "#C4B5FD",
+    "darkNavy": "#14213D",
+    "glassBlurPx": 22,
+    "glassOpacity": 0.72,
+    "borderRadiusPx": 22,
+    "outlineWidthPx": 2,
+    "motionStyle": "ios-spring",
+    "fontScale": 1
+  },
+  "navigation": [
+    {
+      "label": "Fitur",
+      "href": "#fitur",
+      "visible": true,
+      "badge": ""
+    },
+    {
+      "label": "Live Demo",
+      "href": "#demo",
+      "visible": true,
+      "badge": "Baru"
+    },
+    {
+      "label": "Galeri",
+      "href": "#galeri",
+      "visible": true,
+      "badge": ""
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq",
+      "visible": true,
+      "badge": ""
+    },
+    {
+      "label": "Kotak Saran",
+      "href": "#saran",
+      "visible": true,
+      "badge": ""
+    }
+  ],
+  "hero": {
+    "badge": "Web App • Android APK • Bot Telegram",
+    "headline": "Uang keluar masuk rapi otomatis, tinggal foto struk beres.",
+    "subheadline": "IAN Fintech bantuin kamu nyatet pemasukan & pengeluaran pakai scan struk Gemini AI, terkunci aman dengan PIN + sidik jari, tetap jalan offline, dan nyambung langsung ke Telegram.",
+    "primaryCtaLabel": "Coba Live Demo",
+    "primaryCtaUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "secondaryCtaLabel": "Chat @IANFintechBot",
+    "secondaryCtaUrl": "https://t.me/IANFintechBot"
+  },
+  "stats": [
+    {
+      "label": "Kategori Keuangan",
+      "value": "12",
+      "suffix": "+",
+      "icon": "layers"
+    },
+    {
+      "label": "Mode Kunci Ganda",
+      "value": "2",
+      "suffix": "x",
+      "icon": "shield"
+    },
+    {
+      "label": "Jalan Tanpa Sinyal",
+      "value": "100",
+      "suffix": "%",
+      "icon": "wifi-off"
+    },
+    {
+      "label": "Format Backup Aman",
+      "value": "JSON",
+      "suffix": "",
+      "icon": "download"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "title": "Hero Banner",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "stats",
+      "title": "Statistik Ringkas",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "fitur",
+      "title": "Fitur Utama",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "demo",
+      "title": "Live Demo iPhone",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "galeri",
+      "title": "Galeri Layar",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "testimoni",
+      "title": "Kata Pengguna",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "saran",
+      "title": "Kotak Saran",
+      "visible": true,
+      "order": 8
+    }
+  ],
+  "features": [
+    {
+      "title": "Scan Struk AI Otomatis",
+      "desc": "Foto nota belanja, Gemini AI langsung baca nominal, tanggal, dan kategorinya.",
+      "tag": "AI",
+      "visible": true
+    },
+    {
+      "title": "12 Kategori Siap Pakai",
+      "desc": "Dari makan, jajan, transport, sampai tabungan — langsung tertata rapi.",
+      "tag": "Rapi",
+      "visible": true
+    },
+    {
+      "title": "PIN 6 Digit + Sidik Jari",
+      "desc": "Catatan keuangan tetap privat meski HP dipinjam teman.",
+      "tag": "Aman",
+      "visible": true
+    },
+    {
+      "title": "Offline Mode & Backup JSON",
+      "desc": "Tetap lancar catat di mana saja, export & restore data kapan pun.",
+      "tag": "Cepat",
+      "visible": true
+    },
+    {
+      "title": "Notifikasi Real-Time",
+      "desc": "Pantau pengingat harian dan laporan transaksi tanpa ketinggalan.",
+      "tag": "Live",
+      "visible": true
+    },
+    {
+      "title": "Nyambung @IANFintechBot",
+      "desc": "Catat pemasukan atau pengeluaran langsung lewat chat Telegram.",
+      "tag": "Bot",
+      "visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Raka",
+      "role": "Pelajar",
+      "quote": "Enak banget tinggal foto struk minimarket, langsung ke-record rapi tanpa ngetik manual."
+    },
+    {
+      "name": "Nadia",
+      "role": "Mahasiswa",
+      "quote": "Tampilannya lucu tapi tetap gampang dibaca. Fitur backup JSON bikin tenang kalau ganti HP."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Apakah IAN Fintech bisa dipakai tanpa internet?",
+      "a": "Bisa banget! Catatan lokal tetap jalan offline, lalu kamu bisa sync atau backup JSON kapan aja."
+    },
+    {
+      "q": "Aman nggak kalau HP saya dipinjam orang?",
+      "a": "Aman, ada kunci ganda PIN 6 digit dan autentikasi sidik jari biometrik."
+    },
+    {
+      "q": "Bedanya @IANFintechBot dan @IANFintechNotifyBot apa?",
+      "a": "@IANFintechBot itu bot utama buat nyatet transaksi harian. @IANFintechNotifyBot khusus kirim notifikasi Kotak Saran dan info panel admin."
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 IAN Fintech • Dibuat oleh @ianabcd",
+    "note": "Data tersimpan aman & bisa di-backup kapan aja."
+  },
+  "seo": {
+    "title": "IAN Fintech — Aplikasi Keuangan Pribadi Pintar & Simpel",
+    "description": "Catat keuangan harian lebih santai dengan scan struk Gemini AI, 12 kategori rapi, PIN & sidik jari, offline mode, backup JSON, dan bot Telegram.",
+    "keywords": "IAN Fintech, IAN Finance, aplikasi keuangan pribadi, scan struk AI, bot telegram keuangan",
+    "robots": "index, follow"
+  },
+  "behavior": {
+    "maintenanceMode": false,
+    "maintenanceMessage": "Sebentar ya, website lagi kami rapihin dikit. Balik bentar lagi!",
+    "announcementEnabled": false,
+    "announcementText": "Update baru! Scan struk AI sekarang makin cepat dan rapi.",
+    "announcementUrl": "#fitur",
+    "enableLiveDemoFrame": true,
+    "enableFeedbackForm": true,
+    "enableScrollAnimations": true,
+    "autoPublishToGithub": true,
+    "notifyTelegramOnPublish": true,
+    "notifyTelegramOnTicket": true
+  },
+  "bots": {
+    "notifyBotHandle": "@IANFintechNotifyBot",
+    "mainBotHandle": "@IANFintechBot",
+    "notifyEvents": {
+      "feedbackTicket": true,
+      "publishLive": true,
+      "rollback": true,
+      "loginAlert": true,
+      "deployStatus": true
+    }
+  }
+}
