@@ -1,5 +1,5 @@
 /**
- * IAN Fintech — Public Brand & Content Sync v5.0.0
+ * IAN Fintech — Public Brand & Content Sync v5.0.1
  * Load from the main site's index.html before </body>.
  * Public data only: endpoint must never return secrets or private records.
  */
@@ -10,6 +10,7 @@
   var SITE_CONFIG_ENDPOINT = API_BASE.replace(/\/+$/, '') + '/api/public/site-config';
   var CACHE_KEY = 'ian_fintech_public_sync_v50';
   var LEGACY_CACHE_KEY = 'ian_fintech_public_sync_v34';
+  var HERO_PILL_TEXT = 'Setiap Rupiah, Selalu Terpantau'; // Kosongkan '' jika nanti ingin ikut hero.pillText dari Admin Panel
   var SYNC_HERO_COPY = false;   // Ubah ke true jika teks Hero ingin ikut diubah dari Form Editor
   var SYNC_NAV_LINKS = false;   // Ubah ke true jika menu Navbar ingin ikut diubah dari Form Editor
   var LAST_SYNC = 0;
@@ -210,8 +211,12 @@
   }
 
   function applyHero(hero) {
+    if (HERO_PILL_TEXT) {
+      setText('.hero-copy .pill-sticker', HERO_PILL_TEXT);
+    } else if (hero && typeof hero === 'object') {
+      setText('.hero-copy .pill-sticker', hero.pillText);
+    }
     if (!SYNC_HERO_COPY || !hero || typeof hero !== 'object') return;
-    setText('.hero-copy .pill-sticker', hero.pillText);
     setText('.hero-copy h1', hero.title);
     setText('.hero-copy .lead', hero.subtitle);
   }
@@ -382,10 +387,17 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncNow, { once: true });
-  } else {
+  function initSync() {
+    if (HERO_PILL_TEXT) {
+      setText('.hero-copy .pill-sticker', HERO_PILL_TEXT);
+    }
     syncNow();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSync, { once: true });
+  } else {
+    initSync();
   }
 
   document.addEventListener('visibilitychange', function () {
