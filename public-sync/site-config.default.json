@@ -1,0 +1,251 @@
+{
+  "faq": [
+    {
+      "a": "Bisa banget! Catatan lokal tetap jalan offline, lalu kamu bisa sync atau backup JSON kapan aja.",
+      "q": "Apakah IAN Fintech bisa dipakai tanpa internet?"
+    },
+    {
+      "a": "Aman, ada kunci ganda PIN 6 digit dan autentikasi sidik jari biometrik.",
+      "q": "Aman nggak kalau HP saya dipinjam orang?"
+    },
+    {
+      "a": "@IANFintechBot itu bot utama buat nyatet transaksi harian. @IANFintechNotifyBot khusus kirim notifikasi Kotak Saran dan info panel admin.",
+      "q": "Bedanya @IANFintechBot dan @IANFintechNotifyBot apa?"
+    }
+  ],
+  "seo": {
+    "title": "IAN Fintech — Aplikasi Keuangan Pribadi Pintar & Simpel",
+    "robots": "index, follow",
+    "keywords": "IAN Fintech, IAN Finance, aplikasi keuangan pribadi, scan struk AI, bot telegram keuangan",
+    "description": "Catat keuangan harian lebih santai dengan scan struk Gemini AI, 12 kategori rapi, PIN & sidik jari, offline mode, backup JSON, dan bot Telegram."
+  },
+  "bots": {
+    "notifyEvents": {
+      "rollback": true,
+      "loginAlert": true,
+      "publishLive": true,
+      "deployStatus": true,
+      "feedbackTicket": true
+    },
+    "mainBotHandle": "@IANFintechBot",
+    "notifyBotHandle": "@IANFintechNotifyBot"
+  },
+  "hero": {
+    "badge": "Web App • Android APK • Bot Telegram",
+    "headline": "Uang keluar masuk rapi otomatis, tinggal foto struk beres.",
+    "subheadline": "IAN Fintech bantuin kamu nyatet pemasukan & pengeluaran pakai scan struk Gemini AI, terkunci aman dengan PIN + sidik jari, tetap jalan offline, dan nyambung langsung ke Telegram.",
+    "primaryCtaUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "primaryCtaLabel": "Coba Live Demo",
+    "secondaryCtaUrl": "https://t.me/IANFintechBot",
+    "secondaryCtaLabel": "Chat @IANFintechBot"
+  },
+  "meta": {
+    "status": "published",
+    "version": 9,
+    "updatedAt": "2026-12-25T11:48:59.386Z",
+    "updatedBy": "ianabcd05"
+  },
+  "stats": [
+    {
+      "label": "Kategori Keuangan",
+      "value": "12",
+      "suffix": "+"
+    },
+    {
+      "label": "Mode Kunci Ganda",
+      "value": "2",
+      "suffix": "x"
+    },
+    {
+      "label": "Jalan Tanpa Sinyal",
+      "value": "100",
+      "suffix": "%"
+    },
+    {
+      "label": "Format Backup Aman",
+      "value": "JSON",
+      "suffix": ""
+    }
+  ],
+  "theme": {
+    "mint": "#34D399",
+    "preset": "liquid-glass-mint",
+    "babyBlue": "#7DD3FC",
+    "darkNavy": "#14213D",
+    "fontScale": 1,
+    "creamWhite": "#FFFDF7",
+    "glassBlurPx": 22,
+    "motionStyle": "ios-spring",
+    "butterYellow": "#FDE68A",
+    "glassOpacity": 0.72,
+    "softLavender": "#C4B5FD",
+    "borderRadiusPx": 22,
+    "outlineWidthPx": 2
+  },
+  "footer": {
+    "note": "Data tersimpan aman & bisa di-backup kapan aja.",
+    "copyright": "© 2026 IAN Fintech • Dibuat oleh @ianabcd"
+  },
+  "behavior": {
+    "announcementUrl": "#fitur",
+    "maintenanceMode": false,
+    "announcementText": "Update baru! Scan struk AI sekarang makin cepat dan rapi.",
+    "enableFeedbackForm": true,
+    "maintenanceMessage": "Sebentar ya, website lagi kami rapihin dikit. Balik bentar lagi!",
+    "announcementEnabled": false,
+    "autoPublishToGithub": true,
+    "enableLiveDemoFrame": true,
+    "enableScrollAnimations": true,
+    "notifyTelegramOnTicket": true,
+    "notifyTelegramOnPublish": true
+  },
+  "branding": {
+    "name": "IAN Fintech",
+    "logoUrl": "https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/media/branding/1798194264579-1798045393209.jpg",
+    "repoUrl": "https://github.com/y4nnluweh-prog/website-ianfinance",
+    "tagline": "Catat duit harian jadi gampang, rapi, dan anti ribet.",
+    "botHandle": "@IANFintechBot",
+    "shortName": "IAN",
+    "apkDemoUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "faviconUrl": "",
+    "ogImageUrl": "",
+    "websiteUrl": "https://y4nnluweh-prog.github.io/website-ianfinance/",
+    "developerName": "Ian",
+    "apkDownloadUrl": "https://github.com/y4nnluweh-prog/IAN-Finance-apk",
+    "developerHandle": "@ianabcd",
+    "notifyBotHandle": "@IANFintechNotifyBot"
+  },
+  "features": [
+    {
+      "tag": "AI",
+      "desc": "Foto nota belanja, Gemini AI langsung baca nominal, tanggal, dan kategorinya.",
+      "title": "Scan Struk AI Otomatis",
+      "visible": true
+    },
+    {
+      "tag": "Rapi",
+      "desc": "Dari makan, jajan, transport, sampai tabungan — langsung tertata rapi.",
+      "title": "12 Kategori Siap Pakai",
+      "visible": true
+    },
+    {
+      "tag": "Aman",
+      "desc": "Catatan keuangan tetap privat meski HP dipinjam teman.",
+      "title": "PIN 6 Digit + Sidik Jari",
+      "visible": true
+    },
+    {
+      "tag": "Cepat",
+      "desc": "Tetap lancar catat di mana saja, export & restore data kapan pun.",
+      "title": "Offline Mode & Backup JSON",
+      "visible": true
+    },
+    {
+      "tag": "Live",
+      "desc": "Pantau pengingat harian dan laporan transaksi tanpa ketinggalan.",
+      "title": "Notifikasi Real-Time",
+      "visible": true
+    },
+    {
+      "tag": "Bot",
+      "desc": "Catat pemasukan atau pengeluaran langsung lewat chat Telegram.",
+      "title": "Nyambung @IANFintechBot",
+      "visible": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "order": 1,
+      "title": "Hero Banner",
+      "visible": true
+    },
+    {
+      "id": "stats",
+      "order": 2,
+      "title": "Statistik Ringkas",
+      "visible": true
+    },
+    {
+      "id": "fitur",
+      "order": 3,
+      "title": "Fitur Utama",
+      "visible": true
+    },
+    {
+      "id": "demo",
+      "order": 4,
+      "title": "Live Demo iPhone",
+      "visible": true
+    },
+    {
+      "id": "galeri",
+      "order": 5,
+      "title": "Galeri Layar",
+      "visible": true
+    },
+    {
+      "id": "testimoni",
+      "order": 6,
+      "title": "Kata Pengguna",
+      "visible": true
+    },
+    {
+      "id": "faq",
+      "order": 7,
+      "title": "FAQ",
+      "visible": true
+    },
+    {
+      "id": "saran",
+      "order": 8,
+      "title": "Kotak Saran",
+      "visible": true
+    }
+  ],
+  "navigation": [
+    {
+      "href": "#fitur",
+      "badge": "",
+      "label": "Fitur",
+      "visible": true
+    },
+    {
+      "href": "#demo",
+      "badge": "Baru",
+      "label": "Live Demo",
+      "visible": true
+    },
+    {
+      "href": "#galeri",
+      "badge": "",
+      "label": "Galeri",
+      "visible": true
+    },
+    {
+      "href": "#faq",
+      "badge": "",
+      "label": "FAQ",
+      "visible": true
+    },
+    {
+      "href": "#saran",
+      "badge": "",
+      "label": "Kotak Saran",
+      "visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Raka",
+      "role": "Pelajar",
+      "quote": "Enak banget tinggal foto struk minimarket, langsung ke-record rapi tanpa ngetik manual."
+    },
+    {
+      "name": "Nadia",
+      "role": "Mahasiswa",
+      "quote": "Tampilannya lucu tapi tetap gampang dibaca. Fitur backup JSON bikin tenang kalau ganti HP."
+    }
+  ],
+  "schemaVersion": "5.0.0"
+}
