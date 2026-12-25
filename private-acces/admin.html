@@ -7,6 +7,183 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>IAN Fintech — Master Control Panel v5.0</title>
   <link rel="stylesheet" href="./admin-style.css" />
+  <style>
+    .home-hero-glass {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 2px solid #162033;
+      box-shadow: 0 4px 0 #162033, 0 14px 30px rgba(22, 32, 51, 0.08);
+    }
+
+    .home-hero-copy {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .home-greeting {
+      margin: 0 0 6px;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-weight: 800;
+      color: #162033;
+      letter-spacing: -0.02em;
+    }
+
+    .home-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .home-hero-widgets {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .ios-clock-widget {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      padding: 12px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(226, 244, 255, 0.85));
+      border: 1.5px solid #162033;
+      box-shadow: 0 3px 0 #162033, inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .ios-clock-digits {
+      display: inline-flex;
+      align-items: baseline;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: #162033;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .clk-part {
+      font-size: 1.55rem;
+    }
+
+    .clk-colon {
+      margin: 0 2px;
+      font-size: 1.4rem;
+      opacity: 0.9;
+      animation: clkColonPulse 1s ease-in-out infinite;
+    }
+
+    .clk-sec-wrap {
+      display: inline-flex;
+      overflow: hidden;
+      min-width: 1.65em;
+      justify-content: center;
+    }
+
+    .clk-sec {
+      font-size: 1.2rem;
+      color: #0f766e;
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .clk-sec.is-tick {
+      animation: clkSecTick 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes clkColonPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+
+    @keyframes clkSecTick {
+      0% {
+        opacity: 0;
+        transform: translateY(-42%) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .ios-cal-widget {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #162033;
+      box-shadow: 0 3px 0 #162033, 0 8px 18px rgba(22, 32, 51, 0.1);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      user-select: none;
+    }
+
+    .ios-cal-head {
+      background: #ff3b30;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 0 3px;
+      line-height: 1;
+    }
+
+    .ios-cal-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 4px 4px;
+    }
+
+    .ios-cal-day {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #162033;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ios-cal-meta {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    @media (max-width: 520px) {
+      .home-hero-widgets {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .ios-clock-widget {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clk-colon,
+      .clk-sec.is-tick {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="ambient-orb orb-1"></div>
@@ -96,6 +273,40 @@
         </div>
       </header>
 
+      <!-- Hero Beranda Realtime (Greeting + Deskripsi + Jam Detik Animasi + Kalender iOS) -->
+      <section class="home-hero-glass" id="home-hero-widget" aria-label="Beranda Admin Panel" style="margin:12px 16px 0;">
+        <div class="home-hero-copy">
+          <h2 class="home-greeting" id="homeGreeting">Selamat Malam, Ian!</h2>
+          <p class="home-desc">
+            Ini pusat kendali utama <strong>IAN Fintech</strong>. Di sini kamu bisa atur isi website,
+            ganti logo dan tampilan lewat Visual Editor, kelola media R2, pantau Kotak Saran,
+            sampai sinkronisasi dan publish ke GitHub langsung dari satu tempat.
+          </p>
+        </div>
+
+        <div class="home-hero-widgets">
+          <div class="ios-clock-widget" aria-label="Jam saat ini">
+            <div class="ios-clock-digits" id="homeClock" aria-live="off">
+              <span class="clk-part" id="clkH">00</span>
+              <span class="clk-colon" aria-hidden="true">:</span>
+              <span class="clk-part" id="clkM">00</span>
+              <span class="clk-colon" aria-hidden="true">:</span>
+              <span class="clk-sec-wrap">
+                <span class="clk-part clk-sec" id="clkS">00</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="ios-cal-widget" aria-label="Kalender hari ini">
+            <div class="ios-cal-head" id="calWeekday">JUM</div>
+            <div class="ios-cal-body">
+              <div class="ios-cal-day" id="calDay">25</div>
+              <div class="ios-cal-meta" id="calMonthYear">Des 2026</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <main id="main-view" class="main-area"></main>
     </div>
 
@@ -139,6 +350,105 @@
     </div>
   </div>
 
+  <script>
+    (() => {
+      const ALLOWED_ID_TZ = new Set([
+        'Asia/Jakarta',
+        'Asia/Pontianak',
+        'Asia/Makassar',
+        'Asia/Ujung_Pandang',
+        'Asia/Jayapura'
+      ]);
+
+      function resolveIndonesianTimeZone() {
+        try {
+          const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (localTz && ALLOWED_ID_TZ.has(localTz)) return localTz;
+        } catch {}
+        return 'Asia/Jakarta';
+      }
+
+      function getGreetingByHour(hour) {
+        if (hour >= 4 && hour < 11) return 'Selamat Pagi';
+        if (hour >= 11 && hour < 15) return 'Selamat Siang';
+        if (hour >= 15 && hour < 18) return 'Selamat Sore';
+        return 'Selamat Malam';
+      }
+
+      const timeZone = resolveIndonesianTimeZone();
+      const greetingEl = document.getElementById('homeGreeting');
+      const clkH = document.getElementById('clkH');
+      const clkM = document.getElementById('clkM');
+      const clkS = document.getElementById('clkS');
+      const calWeekday = document.getElementById('calWeekday');
+      const calDay = document.getElementById('calDay');
+      const calMonthYear = document.getElementById('calMonthYear');
+      const heroWidget = document.getElementById('home-hero-widget');
+      const topbarTitle = document.getElementById('topbar-title');
+
+      let lastSec = '';
+
+      const timeFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const dateFmt = new Intl.DateTimeFormat('id-ID', {
+        timeZone,
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      function updateHomeHeroClock() {
+        const now = new Date();
+        const tParts = timeFmt.formatToParts(now);
+        const getT = (type) => tParts.find((p) => p.type === type)?.value || '00';
+
+        const hh = getT('hour');
+        const mm = getT('minute');
+        const ss = getT('second');
+        const hourNum = Number(hh);
+
+        if (greetingEl) greetingEl.textContent = `${getGreetingByHour(hourNum)}, Ian!`;
+        if (clkH) clkH.textContent = hh;
+        if (clkM) clkM.textContent = mm;
+        if (clkS && ss !== lastSec) {
+          lastSec = ss;
+          clkS.textContent = ss;
+          clkS.classList.remove('is-tick');
+          void clkS.offsetWidth;
+          clkS.classList.add('is-tick');
+        }
+
+        const dParts = dateFmt.formatToParts(now);
+        const getD = (type) => dParts.find((p) => p.type === type)?.value || '';
+        if (calWeekday) calWeekday.textContent = getD('weekday').replace(/\./g, '').toUpperCase();
+        if (calDay) calDay.textContent = getD('day');
+        if (calMonthYear) calMonthYear.textContent = `${getD('month').replace(/\./g, '')} ${getD('year')}`;
+      }
+
+      // Tampilkan hero widget hanya saat di tab Beranda
+      function syncHeroVisibility() {
+        if (!heroWidget || !topbarTitle) return;
+        const t = (topbarTitle.textContent || '').toLowerCase();
+        heroWidget.style.display = t.includes('beranda') || t === '' ? '' : 'none';
+      }
+
+      updateHomeHeroClock();
+      setInterval(updateHomeHeroClock, 1000);
+      syncHeroVisibility();
+
+      if (topbarTitle) {
+        const obs = new MutationObserver(syncHeroVisibility);
+        obs.observe(topbarTitle, { childList: true, characterData: true, subtree: true });
+      }
+    })();
+  </script>
   <script type="module" src="./admin-app.js"></script>
 </body>
 </html>
