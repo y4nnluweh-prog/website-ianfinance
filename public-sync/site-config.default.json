@@ -1,9 +1,9 @@
 {
   "schemaVersion": "5.0.0",
   "meta": {
-    "version": 19,
+    "version": 20,
     "status": "published",
-    "updatedAt": "2026-12-25T15:50:06.038Z",
+    "updatedAt": "2026-12-25T15:51:23.365Z",
     "updatedBy": "ianabcd05"
   },
   "branding": {
@@ -30,7 +30,7 @@
     "creamWhite": "#FFFDF7",
     "softLavender": "#C4B5FD",
     "darkNavy": "#14213D",
-    "glassBlurPx": 50,
+    "glassBlurPx": 100,
     "glassOpacity": 0.72,
     "borderRadiusPx": 22,
     "outlineWidthPx": 2,
