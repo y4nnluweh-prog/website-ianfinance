@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IAN FINTECH MASTER CONTROL PANEL v5.0.0 — Main Application Engine
+ * IAN FINTECH MASTER CONTROL PANEL v5.0.3 — Main Application Engine
  * ============================================================================
  */
 import {
@@ -96,6 +96,43 @@ function loadLocalJson(key) {
   }
 }
 
+function normalizeBindings(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map((b) => ({
+      key: String(b?.key || ""),
+      configured: Boolean(b?.configured),
+    })).filter((b) => b.key);
+  }
+  if (raw && typeof raw === "object") {
+    return Object.entries(raw).map(([key, val]) => ({
+      key,
+      configured: Boolean(val),
+    }));
+  }
+  return [];
+}
+
+function normalizeOverview(ov) {
+  if (!ov || typeof ov !== "object") return null;
+  const sum = ov.summary || ov.counts || {};
+  const rawBindings = ov.integrations?.bindings ?? ov.bindings ?? [];
+  return {
+    ...ov,
+    activeVersion: ov.activeVersion ?? sum.publishedVersion ?? state.liveVersion ?? 1,
+    counts: {
+      ticketsNew: sum.ticketsNew ?? sum.feedbackNew ?? 0,
+      ticketsTotal: sum.ticketsTotal ?? sum.feedbackTotal ?? 0,
+      mediaCount: sum.mediaCount ?? 0,
+      versionsCount: sum.versionsCount ?? 0,
+    },
+    integrations: {
+      ...(ov.integrations || {}),
+      bindings: normalizeBindings(rawBindings),
+    },
+    recentAudit: Array.isArray(ov.recentAudit) ? ov.recentAudit : [],
+  };
+}
+
 function updateSyncPill() {
   const pill = document.getElementById("global-sync-pill");
   const txt = document.getElementById("global-sync-text");
@@ -149,11 +186,17 @@ async function publishLive(summary = "") {
       syncGithub: state.draftConfig.behavior?.autoPublishToGithub !== false,
       notifyTelegram: state.draftConfig.behavior?.notifyTelegramOnPublish !== false,
     });
-    state.liveVersion = res.version;
+    state.liveVersion = res.version ?? state.liveVersion + 1;
     state.publishedConfig = clone(state.draftConfig);
     clearDirty();
-    const ghNote = res.githubCommitSha ? ` GitHub commit ${res.githubCommitSha.slice(0, 7)}.` : res.githubError ? ` (GitHub skip: ${res.githubError})` : "";
-    toast(`🚀 Publish v${res.version} sukses!${ghNote}`, "ok", 5000);
+    const ghNote = res.githubCommitSha
+      ? ` GitHub commit ${res.githubCommitSha.slice(0, 7)}.`
+      : res.githubSynced
+        ? " GitHub ikut tersinkron."
+        : res.githubError
+          ? ` (GitHub skip: ${res.githubError})`
+          : "";
+    toast(`🚀 Publish v${state.liveVersion} sukses!${ghNote}`, "ok", 5000);
     await refreshTabData(state.currentTab);
   } catch (err) {
     toast(`Gagal publish: ${err.message}`, "err", 5200);
@@ -165,7 +208,10 @@ const ctx = { markDirty, clearDirty, saveDraft, publishLive, navigate };
 function renderNavChrome() {
   const sideNav = document.getElementById("sidebar-nav");
   const moreGrid = document.getElementById("more-grid");
-  const unreadTickets = (state.tickets || []).filter((t) => t.status === "baru").length || state.overview?.counts?.ticketsNew || 0;
+  const unreadTickets =
+    (state.tickets || []).filter((t) => t.status === "baru").length ||
+    state.overview?.counts?.ticketsNew ||
+    0;
 
   let curGroup = "";
   sideNav.innerHTML = NAV_ITEMS.map((item) => {
@@ -199,7 +245,7 @@ function renderNavChrome() {
 function renderDashboard(container) {
   const ov = state.overview || {};
   const counts = ov.counts || {};
-  const ints = ov.integrations?.bindings || [];
+  const ints = normalizeBindings(ov.integrations?.bindings ?? ov.bindings ?? []);
   const configuredCount = ints.filter((b) => b.configured).length;
   const diffs = flattenDiff(state.publishedConfig || {}, state.draftConfig || {}).length;
   const audit = ov.recentAudit || [];
@@ -208,7 +254,7 @@ function renderDashboard(container) {
     <div class="glass-neo card" style="background:linear-gradient(135deg,rgba(209,250,229,0.85),rgba(224,242,254,0.85),rgba(254,249,195,0.75));">
       <div class="between">
         <div>
-          <span class="pill pill-butter">Halo, ${esc(state.user?.displayName || state.user?.username || "Owner")} 👋</span>
+          <span class="pill pill-butter">Halo, ${esc(state.user?.displayName || state.user?.name || state.user?.username || "Owner")} 👋</span>
           <h2 style="margin:10px 0 4px;font-size:21px;font-weight:900;letter-spacing:-0.02em;">Semua kontrol website ada di satu tempat.</h2>
           <p class="muted" style="margin:0;">Target live: <strong>y4nnluweh-prog.github.io/website-ianfinance/</strong></p>
         </div>
@@ -243,7 +289,7 @@ function renderDashboard(container) {
           ${audit.length === 0 ? `<div class="muted">Belum ada log aktivitas dari server (cek koneksi Supabase di menu Integrasi).</div>` :
             audit.slice(0, 5).map((a) => `
               <div class="between" style="padding:7px 0;border-bottom:1px solid rgba(20,33,61,.08);font-size:12.5px;">
-                <span><strong>${esc(a.actor_username)}</strong> — ${esc(a.summary)}</span>
+                <span><strong>${esc(a.actor_username || a.actor_name || "Admin")}</strong> — ${esc(a.summary || a.action || "Aktivitas")}</span>
                 <span class="muted">${timeAgo(a.created_at)}</span>
               </div>`).join("")}
         </div>
@@ -279,8 +325,8 @@ function renderSettings(container) {
       <div class="glass card">
         <h3 class="card-title">Sesi Login Saat Ini</h3>
         <div class="item-row mt-12">
-          <div><strong>${esc(state.user?.displayName || state.user?.username)}</strong></div>
-          <div class="muted">Role: <code>${esc(state.user?.role)}</code> • Mode: <code>${esc(state.user?.authMode || "session")}</code></div>
+          <div><strong>${esc(state.user?.displayName || state.user?.name || state.user?.username)}</strong></div>
+          <div class="muted">Role: <code>${esc(state.user?.role)}</code> • Mode: <code>${esc(state.user?.authMode || state.user?.via || "session")}</code></div>
         </div>
         <button class="btn btn-danger mt-8" id="set-logout">Keluar dari Perangkat Ini</button>
       </div>
@@ -302,7 +348,7 @@ function renderSettings(container) {
     </div>
   `;
 
-  container.querySelector("#set-logout").addEventListener("click", doLogout);
+  container.querySelector("#set-logout").addEventListener("click", () => doLogout(false));
   container.querySelector("#set-save-url").addEventListener("click", () => {
     setApiBase(container.querySelector("#set-api-url").value);
     toast("Endpoint Worker disimpan!", "ok");
@@ -314,7 +360,7 @@ function renderSettings(container) {
     toast("Draft lokal direset.", "ok");
   });
   container.querySelector("#set-read-all").addEventListener("click", async () => {
-    await API.readAllNotifs().catch(() => {});
+    await API.readAllNotifs?.().catch(() => {});
     toast("Notifikasi ditandai sudah dibaca.", "ok");
   });
 }
@@ -322,18 +368,26 @@ function renderSettings(container) {
 async function refreshTabData(tab) {
   try {
     if (tab === "dashboard") {
-      state.overview = await API.overview();
+      const ov = await API.overview();
+      state.overview = normalizeOverview(ov);
       if (state.overview?.activeVersion) state.liveVersion = state.overview.activeVersion;
     } else if (tab === "sync") {
-      const [cfgRes, verRes] = await Promise.all([API.getConfig().catch(() => null), API.versions().catch(() => ({ versions: [] }))]);
-      if (cfgRes?.published) { state.publishedConfig = cfgRes.published; state.liveVersion = cfgRes.version || state.liveVersion; }
-      state.versions = verRes.versions || [];
+      const [cfgRes, verRes] = await Promise.all([
+        API.getConfig().catch(() => null),
+        API.versions().catch(() => ({ versions: [] })),
+      ]);
+      const published = cfgRes?.published ?? cfgRes?.state?.published_json;
+      if (published) {
+        state.publishedConfig = published;
+        state.liveVersion = cfgRes?.version ?? cfgRes?.state?.published_version ?? state.liveVersion;
+      }
+      state.versions = verRes?.versions || [];
     } else if (tab === "media") {
       const res = await API.mediaList(state.mediaFolder);
-      state.mediaItems = res.media || [];
+      state.mediaItems = res?.media ?? res?.items ?? [];
     } else if (tab === "inbox") {
       const res = await API.tickets();
-      state.tickets = res.tickets || [];
+      state.tickets = res?.tickets ?? res?.items ?? [];
     } else if (tab === "integrations") {
       state.integrations = await API.integrations();
     } else if (tab === "team") {
@@ -342,17 +396,19 @@ async function refreshTabData(tab) {
         hasRole(state.user, "super_admin") ? API.sessions().catch(() => ({ sessions: [] })) : { sessions: [] },
         hasRole(state.user, "admin") ? API.auditLogs().catch(() => ({ logs: [] })) : { logs: [] },
       ]);
-      state.accounts = a.accounts || [];
-      state.sessions = s.sessions || [];
-      state.auditLogs = l.logs || [];
+      state.accounts = a?.accounts ?? a?.users ?? [];
+      state.sessions = s?.sessions ?? [];
+      state.auditLogs = l?.logs ?? [];
     } else if (tab === "settings") {
-      const n = await API.notifications().catch(() => ({ notifications: [] }));
-      state.notifications = n.notifications || [];
+      const n = await API.notifications?.().catch(() => ({ notifications: [] }));
+      state.notifications = n?.notifications ?? [];
     }
   } catch (err) {
-    if (err.code === "UNAUTHORIZED") {
+    if (err?.code === "UNAUTHORIZED" || err?.status === 401) {
       doLogout(true);
       toast("Sesi habis, silakan login ulang.", "warn");
+    } else if (err?.message) {
+      toast(err.message, "err", 4200);
     }
   }
 }
@@ -361,7 +417,7 @@ function renderCurrentView() {
   const container = document.getElementById("main-view");
   const item = NAV_ITEMS.find((n) => n.id === state.currentTab) || NAV_ITEMS[0];
   document.getElementById("topbar-title").textContent = item.label;
-  document.getElementById("topbar-sub").textContent = `${state.user?.username || "owner"} (${state.user?.role || "owner"}) • website-ianfinance`;
+  document.getElementById("topbar-sub").textContent = `${state.user?.username || state.user?.name || "owner"} (${state.user?.role || "owner"}) • website-ianfinance`;
   renderNavChrome();
   updateSyncPill();
 
@@ -394,15 +450,18 @@ async function hydrateFromServer(showToast = false) {
       API.overview(),
       API.getConfig().catch(() => null),
     ]);
-    state.overview = ov;
-    if (ov?.activeVersion) state.liveVersion = ov.activeVersion;
-    if (cfgRes?.published && Object.keys(cfgRes.published).length) {
-      state.publishedConfig = cfgRes.published;
-      localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(cfgRes.published));
+    state.overview = normalizeOverview(ov);
+    if (state.overview?.activeVersion) state.liveVersion = state.overview.activeVersion;
+
+    const published = cfgRes?.published ?? cfgRes?.state?.published_json;
+    const draft = cfgRes?.draft ?? cfgRes?.state?.draft_json;
+    if (published && Object.keys(published).length) {
+      state.publishedConfig = published;
+      localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(published));
     }
-    if (!state.dirty && cfgRes?.draft && Object.keys(cfgRes.draft).length) {
-      state.draftConfig = cfgRes.draft;
-      localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(cfgRes.draft));
+    if (!state.dirty && draft && Object.keys(draft).length) {
+      state.draftConfig = draft;
+      localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(draft));
     }
     if (showToast) toast("Data server berhasil disegarkan!", "ok");
   } catch (err) {
@@ -413,7 +472,7 @@ async function hydrateFromServer(showToast = false) {
 function showAppShell() {
   document.getElementById("auth-screen").classList.add("hidden");
   document.getElementById("app-shell").classList.remove("hidden");
-  const uName = state.user?.displayName || state.user?.username || "Owner";
+  const uName = state.user?.displayName || state.user?.name || state.user?.username || "Owner";
   const uRole = state.user?.role || "owner";
   document.getElementById("sidebar-user-name").textContent = uName;
   document.getElementById("sidebar-user-role").textContent = uRole;
@@ -444,7 +503,7 @@ async function checkAuthHealth() {
 }
 
 async function doLogout(silent = false) {
-  if (!silent) await API.logout().catch(() => {});
+  if (!silent) await API.logout?.().catch(() => {});
   clearSession();
   state.user = null;
   showAuthScreen();
@@ -497,7 +556,7 @@ async function init() {
       const res = await API.login(username, password);
       setSession(res.token, res.user);
       state.user = res.user;
-      toast(`Selamat datang, ${res.user.displayName || res.user.username}!`, "ok");
+      toast(`Selamat datang, ${res.user.displayName || res.user.name || res.user.username}!`, "ok");
       showAppShell();
       await hydrateFromServer(false);
       renderCurrentView();
@@ -521,7 +580,7 @@ async function init() {
       renderCurrentView();
       return;
     } catch (err) {
-      if (err.code === "UNAUTHORIZED") clearSession();
+      if (err?.code === "UNAUTHORIZED" || err?.status === 401) clearSession();
       else {
         showAppShell();
         toast("Mode offline/Worker sementara belum terjangkau. Draft lokal tetap aman.", "warn", 4500);
