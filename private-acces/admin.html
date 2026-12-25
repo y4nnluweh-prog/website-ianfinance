@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#34D399" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>IAN Fintech — Master Control Panel v5.0</title>
+  <link rel="stylesheet" href="./admin-style.css" />
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Auth / Login Screen -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="glass-neo auth-card">
+      <div class="brand-lockup">
+        <div class="brand-badge" id="auth-mascot"></div>
+        <div>
+          <h1 class="brand-title">IAN Fintech Panel</h1>
+          <p class="brand-sub">Master Control Center v5.0</p>
+        </div>
+      </div>
+
+      <p class="muted mt-12" style="line-height:1.45;">
+        Masuk pakai akun admin Supabase kamu, atau pakai <code>admin_secret</code> Cloudflare untuk login Owner pertama kali.
+      </p>
+
+      <form id="login-form" class="mt-12" autocomplete="on">
+        <div class="field">
+          <label for="login-username">Username / Email</label>
+          <input class="input" id="login-username" name="username" type="text" value="owner" placeholder="owner atau email admin" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password / admin_secret</label>
+          <input class="input" id="login-password" name="password" type="password" placeholder="Masukkan password atau secret..." required />
+        </div>
+        <details class="mt-8" style="font-size:12px;">
+          <summary style="cursor:pointer;font-weight:700;color:#3b4b6b;">Atur Endpoint Cloudflare Worker</summary>
+          <div class="field mt-8">
+            <label for="login-api-base">Worker API URL</label>
+            <input class="input" id="login-api-base" type="url" placeholder="https://ian-fintech-admin-api.y4nnluweh.workers.dev" />
+          </div>
+        </details>
+        <div id="login-error" class="pill pill-danger hidden mt-12" style="width:100%;justify-content:flex-start;border-radius:14px;padding:10px 12px;white-space:normal;"></div>
+        <button class="btn btn-mint mt-16" style="width:100%;min-height:48px;font-size:15px;" type="submit" id="btn-login-submit">
+          Masuk ke Panel
+        </button>
+      </form>
+      <div class="between mt-16">
+        <span class="pill pill-blue" id="auth-health-pill">Mengecek Worker...</span>
+        <a href="../index.html" class="muted" style="font-weight:700;text-decoration:none;">← Ke Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-lockup" style="padding:0 6px;">
+        <div class="brand-badge" id="sidebar-mascot"></div>
+        <div>
+          <p class="brand-title">IAN Fintech</p>
+          <p class="brand-sub">Control Panel v5.0</p>
+        </div>
+      </div>
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Navigasi Utama"></nav>
+      <div class="glass card" style="padding:12px;margin-top:12px;">
+        <div class="between">
+          <div>
+            <div style="font-weight:800;font-size:13px;" id="sidebar-user-name">Owner</div>
+            <div class="muted" id="sidebar-user-role">owner</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="btn-logout-desktop" title="Keluar">Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-badge mobile-only" id="topbar-mascot" style="width:36px;height:36px;border-radius:12px;"></div>
+          <div class="topbar-title-wrap">
+            <h1 class="topbar-title" id="topbar-title">Beranda Kontrol</h1>
+            <p class="topbar-sub" id="topbar-sub">website-ianfinance • v5.0</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill sync-ok" id="global-sync-pill"><span class="pill-dot"></span><span id="global-sync-text">Siap</span></span>
+          <button class="btn btn-sm btn-mint desktop-only" id="btn-topbar-save">Simpan</button>
+          <button class="btn btn-sm btn-butter" id="btn-topbar-publish">Publish</button>
+        </div>
+      </header>
+
+      <main id="main-view" class="main-area"></main>
+    </div>
+
+    <!-- Floating Liquid Glass Bottom Dock (Android Mobile-First) -->
+    <nav class="mobile-dock" aria-label="Menu Bawah Mobile">
+      <button class="dock-btn active" data-nav="dashboard">
+        <span class="dock-ico" data-ico="home"></span><span>Beranda</span>
+      </button>
+      <button class="dock-btn" data-nav="visual">
+        <span class="dock-ico" data-ico="eye"></span><span>Visual</span>
+      </button>
+      <button class="dock-btn" data-nav="editor">
+        <span class="dock-ico" data-ico="sliders"></span><span>Editor</span>
+      </button>
+      <button class="dock-btn" data-nav="inbox">
+        <span class="dock-ico" data-ico="inbox"></span><span>Saran</span>
+        <span class="dock-dot hidden" id="dock-inbox-dot"></span>
+      </button>
+      <button class="dock-btn" id="btn-open-more">
+        <span class="dock-ico" data-ico="grid"></span><span>Lainnya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile More Drawer Sheet -->
+  <div id="more-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Menu Lengkap">
+    <div class="glass-neo sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="between" style="margin-bottom:12px;">
+        <strong style="font-size:15px;">Semua Menu Panel</strong>
+        <button class="btn btn-sm btn-ghost" id="btn-close-more">Tutup</button>
+      </div>
+      <div id="more-grid" class="more-grid"></div>
+      <div class="between mt-16" style="padding-top:12px;border-top:1px solid rgba(20,33,61,.12);">
+        <div>
+          <strong id="mobile-user-name" style="font-size:13px;">Owner</strong>
+          <div class="muted" id="mobile-user-role">owner</div>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btn-logout-mobile">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./admin-app.js"></script>
+</body>
+</html>
