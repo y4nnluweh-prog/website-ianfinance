@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * IAN FINTECH MASTER CONTROL PANEL v5.0.3 — Main Application Engine
+ * IAN FINTECH MASTER CONTROL PANEL v5.0.4 — Main Application Engine
  * ============================================================================
  */
 import {
@@ -31,6 +31,7 @@ import { renderGithubOps, renderIntegrations, renderTeamAndAudit } from "./modul
 const ICONS = {
   home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>`,
   eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-6.94"/><path d="M9.9 4.24A10.8 10.8 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
   sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>`,
   image: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>`,
   sync: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`,
@@ -57,6 +58,131 @@ const NAV_ITEMS = [
   { id: "settings", label: "Pengaturan", short: "Setting", icon: "cog", group: "Sistem" },
 ];
 
+function lsGet(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); } catch {}
+}
+function lsRemove(key) {
+  try { localStorage.removeItem(key); } catch {}
+}
+function loadLocalJson(key) {
+  try {
+    const raw = lsGet(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === "object" && !Array.isArray(v);
+}
+
+function deepMergeDefaults(base, incoming) {
+  if (!isPlainObject(incoming)) return clone(base);
+  const out = clone(base);
+  for (const [k, v] of Object.entries(incoming)) {
+    if (v === undefined) continue;
+    if (isPlainObject(v) && isPlainObject(out[k])) {
+      out[k] = deepMergeDefaults(out[k], v);
+    } else {
+      out[k] = clone(v);
+    }
+  }
+  return out;
+}
+
+function normalizeApiUrl(raw) {
+  const val = String(raw || "").trim().replace(/\/+$/, "");
+  if (!val) return "";
+  try {
+    const u = new URL(val);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    return u.origin + u.pathname.replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
+let activeModalResolver = null;
+
+function closeModal(result = null) {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (backdrop) backdrop.classList.add("hidden");
+  if (activeModalResolver) {
+    const resolve = activeModalResolver;
+    activeModalResolver = null;
+    resolve(result);
+  }
+}
+
+function openModal({
+  title = "Konfirmasi",
+  message = "",
+  mode = "confirm",
+  defaultValue = "",
+  placeholder = "",
+  okText = "OK",
+  cancelText = "Batal",
+  okClass = "btn-mint",
+} = {}) {
+  const backdrop = document.getElementById("modal-backdrop");
+  if (!backdrop) {
+    if (mode === "prompt") return Promise.resolve(prompt(message, defaultValue));
+    return Promise.resolve(confirm(message) ? true : null);
+  }
+  if (activeModalResolver) closeModal(null);
+
+  const titleEl = document.getElementById("modal-title");
+  const msgEl = document.getElementById("modal-message");
+  const inputWrap = document.getElementById("modal-input-wrap");
+  const inputEl = document.getElementById("modal-input");
+  const okBtn = document.getElementById("modal-ok");
+  const cancelBtn = document.getElementById("modal-cancel");
+
+  titleEl.textContent = title;
+  msgEl.textContent = message;
+  okBtn.textContent = okText;
+  cancelBtn.textContent = cancelText;
+  okBtn.className = `btn btn-sm ${okClass}`;
+
+  if (mode === "prompt") {
+    inputWrap.classList.remove("hidden");
+    inputEl.value = defaultValue;
+    inputEl.placeholder = placeholder;
+  } else {
+    inputWrap.classList.add("hidden");
+    inputEl.value = "";
+  }
+
+  backdrop.classList.remove("hidden");
+  setTimeout(() => {
+    if (mode === "prompt") {
+      inputEl.focus();
+      inputEl.select();
+    } else {
+      okBtn.focus();
+    }
+  }, 20);
+
+  return new Promise((resolve) => {
+    activeModalResolver = resolve;
+    okBtn.onclick = () => {
+      if (mode === "prompt") closeModal(inputEl.value.trim());
+      else closeModal(true);
+    };
+    cancelBtn.onclick = () => closeModal(null);
+    inputEl.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        closeModal(inputEl.value.trim());
+      }
+    };
+  });
+}
+
 const HOME_RING_CIRCUMFERENCE = 2 * Math.PI * 18;
 let homeClockTimer = null;
 let lastHomeSecNum = -1;
@@ -68,11 +194,9 @@ function resolveIndonesianTimeZone() {
     if (localTz === "Asia/Makassar" || localTz === "Asia/Ujung_Pandang") return "Asia/Makassar";
     if (localTz === "Asia/Jakarta" || localTz === "Asia/Pontianak") return "Asia/Jakarta";
   } catch {}
-
   const offsetMin = -new Date().getTimezoneOffset();
   if (offsetMin === 540) return "Asia/Jayapura";
   if (offsetMin === 480) return "Asia/Makassar";
-  if (offsetMin === 420) return "Asia/Jakarta";
   return "Asia/Jakarta";
 }
 
@@ -108,54 +232,27 @@ function getRingOffset(secNum) {
 
 const HOME_TZ = resolveIndonesianTimeZone();
 const HOME_TIME_FMT = new Intl.DateTimeFormat("id-ID", {
-  timeZone: HOME_TZ,
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hourCycle: "h23",
+  timeZone: HOME_TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 });
-const HOME_WEEKDAY_FMT = new Intl.DateTimeFormat("id-ID", {
-  timeZone: HOME_TZ,
-  weekday: "long",
-});
-const HOME_DAY_FMT = new Intl.DateTimeFormat("id-ID", {
-  timeZone: HOME_TZ,
-  day: "numeric",
-});
-const HOME_MONTH_YEAR_FMT = new Intl.DateTimeFormat("id-ID", {
-  timeZone: HOME_TZ,
-  month: "long",
-  year: "numeric",
-});
+const HOME_WEEKDAY_FMT = new Intl.DateTimeFormat("id-ID", { timeZone: HOME_TZ, weekday: "long" });
+const HOME_DAY_FMT = new Intl.DateTimeFormat("id-ID", { timeZone: HOME_TZ, day: "numeric" });
+const HOME_MONTH_YEAR_FMT = new Intl.DateTimeFormat("id-ID", { timeZone: HOME_TZ, month: "long", year: "numeric" });
 
 function getHomeTimeSnapshot() {
   const now = new Date();
   const tParts = HOME_TIME_FMT.formatToParts(now);
   const getT = (type) => tParts.find((p) => p.type === type)?.value || "00";
-
   let hh = getT("hour").replace(/\D/g, "").padStart(2, "0").slice(-2);
   if (hh === "24") hh = "00";
   const mm = getT("minute").replace(/\D/g, "").padStart(2, "0").slice(-2);
   const ss = getT("second").replace(/\D/g, "").padStart(2, "0").slice(-2);
-  const hourNum = Number(hh);
-  const secNum = Number(ss);
-  const meta = getGreetingMeta(hourNum);
-
-  const weekday = HOME_WEEKDAY_FMT.format(now).toUpperCase();
-  const day = HOME_DAY_FMT.format(now);
-  const monthYear = HOME_MONTH_YEAR_FMT.format(now);
-
+  const meta = getGreetingMeta(Number(hh));
   return {
-    hh,
-    mm,
-    ss,
-    secNum,
-    greeting: meta.greeting,
-    phase: meta.phase,
-    orb: meta.orb,
-    weekday,
-    day,
-    monthYear,
+    hh, mm, ss, secNum: Number(ss),
+    greeting: meta.greeting, phase: meta.phase, orb: meta.orb,
+    weekday: HOME_WEEKDAY_FMT.format(now).toUpperCase(),
+    day: HOME_DAY_FMT.format(now),
+    monthYear: HOME_MONTH_YEAR_FMT.format(now),
   };
 }
 
@@ -175,40 +272,29 @@ function removeStaticHomeHero() {
 function updateHomeHeroClockDOM(container) {
   const root = container || document.getElementById("main-view") || document;
   const greetingEl = root.querySelector("#homeGreeting");
-  const phaseOrbEl = root.querySelector("#homePhaseOrb");
-  const phaseLabelEl = root.querySelector("#clkPhaseLabel");
-  const secRingEl = root.querySelector("#clkSecRing");
-  const h1 = root.querySelector("#clkH1");
-  const h2 = root.querySelector("#clkH2");
-  const m1 = root.querySelector("#clkM1");
-  const m2 = root.querySelector("#clkM2");
-  const s1 = root.querySelector("#clkS1");
-  const s2 = root.querySelector("#clkS2");
-  const calWeekday = root.querySelector("#calWeekday");
-  const calDay = root.querySelector("#calDay");
-  const calMonthYear = root.querySelector("#calMonthYear");
-
   if (!greetingEl || !document.body.contains(greetingEl)) {
     stopHomeClockLoop();
     return;
   }
-
   const snap = getHomeTimeSnapshot();
   const username = getGreetingUsername();
   const nextGreeting = `${snap.greeting}, ${username}!`;
   const nextPhase = `${snap.phase} • Live`;
 
   if (greetingEl.textContent !== nextGreeting) greetingEl.textContent = nextGreeting;
+  const phaseOrbEl = root.querySelector("#homePhaseOrb");
+  const phaseLabelEl = root.querySelector("#clkPhaseLabel");
   if (phaseOrbEl && phaseOrbEl.textContent !== snap.orb) phaseOrbEl.textContent = snap.orb;
   if (phaseLabelEl && phaseLabelEl.textContent !== nextPhase) phaseLabelEl.textContent = nextPhase;
 
-  animateClockDigit(h1, snap.hh[0]);
-  animateClockDigit(h2, snap.hh[1]);
-  animateClockDigit(m1, snap.mm[0]);
-  animateClockDigit(m2, snap.mm[1]);
-  animateClockDigit(s1, snap.ss[0]);
-  animateClockDigit(s2, snap.ss[1]);
+  animateClockDigit(root.querySelector("#clkH1"), snap.hh[0]);
+  animateClockDigit(root.querySelector("#clkH2"), snap.hh[1]);
+  animateClockDigit(root.querySelector("#clkM1"), snap.mm[0]);
+  animateClockDigit(root.querySelector("#clkM2"), snap.mm[1]);
+  animateClockDigit(root.querySelector("#clkS1"), snap.ss[0]);
+  animateClockDigit(root.querySelector("#clkS2"), snap.ss[1]);
 
+  const secRingEl = root.querySelector("#clkSecRing");
   if (secRingEl) {
     if (snap.secNum === 0 && lastHomeSecNum === 59) {
       secRingEl.style.transition = "none";
@@ -220,6 +306,9 @@ function updateHomeHeroClockDOM(container) {
   }
   lastHomeSecNum = snap.secNum;
 
+  const calWeekday = root.querySelector("#calWeekday");
+  const calDay = root.querySelector("#calDay");
+  const calMonthYear = root.querySelector("#calMonthYear");
   if (calWeekday && calWeekday.textContent !== snap.weekday) calWeekday.textContent = snap.weekday;
   if (calDay && calDay.textContent !== snap.day) calDay.textContent = snap.day;
   if (calMonthYear && calMonthYear.textContent !== snap.monthYear) calMonthYear.textContent = snap.monthYear;
@@ -248,9 +337,7 @@ function scheduleHomeClockTick() {
 function startHomeClockLoop() {
   stopHomeClockLoop();
   updateHomeHeroClockDOM();
-  if (!document.hidden && state.currentTab === "dashboard") {
-    scheduleHomeClockTick();
-  }
+  if (!document.hidden && state.currentTab === "dashboard") scheduleHomeClockTick();
 }
 
 const state = {
@@ -259,10 +346,15 @@ const state = {
   editorSubTab: "branding",
   previewViewport: "mobile",
   selectedEditPath: "hero.headline",
-  draftConfig: loadLocalJson(STORAGE_KEYS.DRAFT) || clone(DEFAULT_SITE_CONFIG),
-  publishedConfig: loadLocalJson(STORAGE_KEYS.PUBLISHED) || clone(DEFAULT_SITE_CONFIG),
+  draftConfig: deepMergeDefaults(DEFAULT_SITE_CONFIG, loadLocalJson(STORAGE_KEYS.DRAFT)),
+  publishedConfig: deepMergeDefaults(DEFAULT_SITE_CONFIG, loadLocalJson(STORAGE_KEYS.PUBLISHED)),
   liveVersion: 1,
-  dirty: localStorage.getItem(STORAGE_KEYS.DIRTY) === "1",
+  dirty: lsGet(STORAGE_KEYS.DIRTY) === "1",
+  draftSynced: false,
+  isOnline: navigator.onLine !== false,
+  isSaving: false,
+  isPublishing: false,
+  ticketsLoaded: false,
   overview: null,
   integrations: null,
   versions: [],
@@ -283,35 +375,18 @@ const state = {
   notifications: [],
 };
 
-function loadLocalJson(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
 function normalizeBindings(raw) {
   if (Array.isArray(raw)) {
-    return raw
-      .map((b) => ({
-        key: String(b?.key || ""),
-        configured: Boolean(b?.configured),
-      }))
-      .filter((b) => b.key);
+    return raw.map((b) => ({ key: String(b?.key || ""), configured: Boolean(b?.configured) })).filter((b) => b.key);
   }
-  if (raw && typeof raw === "object") {
-    return Object.entries(raw).map(([key, val]) => ({
-      key,
-      configured: Boolean(val),
-    }));
+  if (isPlainObject(raw)) {
+    return Object.entries(raw).map(([key, val]) => ({ key, configured: Boolean(val) }));
   }
   return [];
 }
 
 function normalizeOverview(ov) {
-  if (!ov || typeof ov !== "object") return null;
+  if (!isPlainObject(ov)) return null;
   const sum = ov.summary || ov.counts || {};
   const rawBindings = ov.integrations?.bindings ?? ov.bindings ?? [];
   return {
@@ -323,12 +398,22 @@ function normalizeOverview(ov) {
       mediaCount: sum.mediaCount ?? 0,
       versionsCount: sum.versionsCount ?? 0,
     },
-    integrations: {
-      ...(ov.integrations || {}),
-      bindings: normalizeBindings(rawBindings),
-    },
+    integrations: { ...(ov.integrations || {}), bindings: normalizeBindings(rawBindings) },
     recentAudit: Array.isArray(ov.recentAudit) ? ov.recentAudit : [],
   };
+}
+
+function setActionButtonsBusy() {
+  const saveBtn = document.getElementById("btn-topbar-save");
+  const pubBtn = document.getElementById("btn-topbar-publish");
+  if (saveBtn) {
+    saveBtn.disabled = state.isSaving || state.isPublishing;
+    saveBtn.textContent = state.isSaving ? "Menyimpan..." : "Simpan";
+  }
+  if (pubBtn) {
+    pubBtn.disabled = state.isPublishing || state.isSaving;
+    pubBtn.textContent = state.isPublishing ? "Publishing..." : "Publish";
+  }
 }
 
 function updateSyncPill() {
@@ -336,9 +421,22 @@ function updateSyncPill() {
   const txt = document.getElementById("global-sync-text");
   if (!pill || !txt) return;
   pill.classList.remove("sync-ok", "sync-warn", "sync-err");
-  if (state.dirty) {
+
+  if (!state.isOnline) {
+    pill.classList.add("sync-err");
+    txt.textContent = "Offline";
+  } else if (state.isPublishing) {
+    pill.classList.add("sync-warn");
+    txt.textContent = "Publishing...";
+  } else if (state.isSaving) {
+    pill.classList.add("sync-warn");
+    txt.textContent = "Menyimpan...";
+  } else if (state.dirty && !state.draftSynced) {
     pill.classList.add("sync-warn");
     txt.textContent = "Draft Lokal";
+  } else if (state.dirty && state.draftSynced) {
+    pill.classList.add("sync-warn");
+    txt.textContent = "Draft Supabase";
   } else {
     pill.classList.add("sync-ok");
     txt.textContent = `Live v${state.liveVersion || 1}`;
@@ -347,47 +445,74 @@ function updateSyncPill() {
 
 function markDirty() {
   state.dirty = true;
-  localStorage.setItem(STORAGE_KEYS.DIRTY, "1");
-  localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
+  state.draftSynced = false;
+  lsSet(STORAGE_KEYS.DIRTY, "1");
+  lsSet(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
   updateSyncPill();
 }
 
 function clearDirty() {
   state.dirty = false;
-  localStorage.removeItem(STORAGE_KEYS.DIRTY);
-  localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
-  localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(state.publishedConfig));
+  state.draftSynced = true;
+  lsRemove(STORAGE_KEYS.DIRTY);
+  lsSet(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
+  lsSet(STORAGE_KEYS.PUBLISHED, JSON.stringify(state.publishedConfig));
   updateSyncPill();
 }
 
 async function saveDraft() {
-  localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
+  if (state.isSaving || state.isPublishing) return;
+  lsSet(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
+  state.isSaving = true;
+  setActionButtonsBusy();
+  updateSyncPill();
   try {
     await API.saveDraft(state.draftConfig, "Update dari Control Panel");
+    state.draftSynced = true;
+    state.dirty = flattenDiff(state.publishedConfig || {}, state.draftConfig || {}).length > 0;
+    if (state.dirty) lsSet(STORAGE_KEYS.DIRTY, "1");
+    else lsRemove(STORAGE_KEYS.DIRTY);
     toast("Sip! Draft berhasil kesimpan ke Supabase.", "ok");
-    updateSyncPill();
   } catch (err) {
+    state.draftSynced = false;
     toast(`Tersimpan di draft lokal HP/browser dulu (${err.message}).`, "warn", 4600);
+  } finally {
+    state.isSaving = false;
+    setActionButtonsBusy();
+    updateSyncPill();
   }
 }
 
 async function publishLive(summary = "") {
+  if (state.isPublishing || state.isSaving) return;
   if (!hasRole(state.user, "admin")) {
     return toast("Akses ditolak: Publish butuh role minimal Admin.", "err");
   }
-  const msg =
-    summary ||
-    prompt("Catatan perubahan buat riwayat versi & notif Telegram:", "Update tampilan & konten IAN Fintech");
+  const msg = summary
+    ? summary
+    : await openModal({
+        title: "Publish ke Website Live",
+        message: "Catatan perubahan untuk riwayat versi & notif Telegram:",
+        mode: "prompt",
+        defaultValue: "Update tampilan & konten IAN Fintech",
+        placeholder: "Contoh: Ganti logo & teks hero",
+        okText: "Publish Sekarang",
+        okClass: "btn-butter",
+      });
   if (msg === null) return;
+
+  state.isPublishing = true;
+  setActionButtonsBusy();
+  updateSyncPill();
   try {
     toast("Lagi publish ke Live & sinkron GitHub...", "warn", 2500);
     const res = await API.publish(state.draftConfig, {
-      changeSummary: msg,
+      changeSummary: msg || "Update tampilan & konten IAN Fintech",
       syncGithub: state.draftConfig.behavior?.autoPublishToGithub !== false,
       notifyTelegram: state.draftConfig.behavior?.notifyTelegramOnPublish !== false,
     });
     state.liveVersion = res.version ?? state.liveVersion + 1;
-    state.publishedConfig = clone(state.draftConfig);
+    state.publishedConfig = clone(res.published || state.draftConfig);
     clearDirty();
     const ghNote = res.githubCommitSha
       ? ` GitHub commit ${res.githubCommitSha.slice(0, 7)}.`
@@ -398,29 +523,42 @@ async function publishLive(summary = "") {
           : "";
     toast(`🚀 Publish v${state.liveVersion} sukses!${ghNote}`, "ok", 5000);
     await refreshTabData(state.currentTab);
+    renderCurrentView();
   } catch (err) {
-    toast(`Gagal publish: ${err.message}`, "err", 5200);
+    if (err?.code === "UNAUTHORIZED" || err?.status === 401) {
+      await doLogout(true);
+      toast("Sesi habis, silakan login ulang.", "warn");
+    } else {
+      toast(`Gagal publish: ${err.message}`, "err", 5200);
+    }
+  } finally {
+    state.isPublishing = false;
+    setActionButtonsBusy();
+    updateSyncPill();
   }
 }
 
 const ctx = { markDirty, clearDirty, saveDraft, publishLive, navigate };
 
+function getUnreadTicketCount() {
+  if (state.ticketsLoaded) {
+    return (state.tickets || []).filter((t) => t.status === "baru").length;
+  }
+  return state.overview?.counts?.ticketsNew ?? 0;
+}
+
 function renderNavChrome() {
   const sideNav = document.getElementById("sidebar-nav");
   const moreGrid = document.getElementById("more-grid");
-  const unreadTickets =
-    (state.tickets || []).filter((t) => t.status === "baru").length ||
-    state.overview?.counts?.ticketsNew ||
-    0;
+  const unreadTickets = getUnreadTicketCount();
 
   let curGroup = "";
   sideNav.innerHTML = NAV_ITEMS.map((item) => {
     const grp = item.group !== curGroup ? `<div class="nav-group-label">${esc(item.group)}</div>` : "";
     curGroup = item.group;
-    const badge =
-      item.id === "inbox" && unreadTickets > 0
-        ? `<span class="nav-pill danger">${unreadTickets}</span>`
-        : "";
+    const badge = item.id === "inbox" && unreadTickets > 0
+      ? `<span class="nav-pill danger">${unreadTickets}</span>`
+      : "";
     return `${grp}<button class="nav-btn ${state.currentTab === item.id ? "active" : ""}" data-nav="${item.id}">${ICONS[item.icon]}<span>${esc(item.label)}</span>${badge}</button>`;
   }).join("");
 
@@ -439,7 +577,7 @@ function renderNavChrome() {
 
   document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.onclick = () => {
-      document.getElementById("more-sheet").classList.add("hidden");
+      document.getElementById("more-sheet")?.classList.add("hidden");
       navigate(btn.getAttribute("data-nav"));
     };
   });
@@ -457,13 +595,11 @@ function renderDashboard(container) {
   const initialRingOffset = getRingOffset(snap.secNum).toFixed(2);
   lastHomeSecNum = snap.secNum;
 
-  // Hapus duplikat widget statis dari admin.html agar tidak bentrok ID & timer
   removeStaticHomeHero();
 
   container.innerHTML = `
-    <section class="home-hero-glass" aria-label="Beranda Admin Panel" style="margin:0 0 16px;">
+    <section class="home-hero-glass" aria-label="Beranda Admin Panel">
       <div class="home-hero-sheen" aria-hidden="true"></div>
-
       <div class="home-hero-copy">
         <div class="home-greeting-row">
           <span class="home-phase-orb" id="homePhaseOrb" aria-hidden="true">${esc(snap.orb)}</span>
@@ -510,17 +646,14 @@ function renderDashboard(container) {
           <div class="ios-cal-body">
             <div class="ios-cal-day" id="calDay">${esc(snap.day)}</div>
             <div class="ios-cal-meta" id="calMonthYear">${esc(snap.monthYear)}</div>
-            <span class="ios-cal-today">
-              <i class="ios-today-dot" aria-hidden="true"></i>
-              Hari ini
-            </span>
+            <span class="ios-cal-today"><i class="ios-today-dot" aria-hidden="true"></i>Hari ini</span>
           </div>
         </aside>
       </div>
     </section>
 
     <div class="grid-4 mt-12">
-      <div class="glass kpi-card"><div class="kpi-label">Tiket Saran Baru</div><div class="kpi-value">${counts.ticketsNew ?? 0}</div><div class="kpi-foot">Total ${counts.ticketsTotal ?? 0} pesan</div></div>
+      <div class="glass kpi-card"><div class="kpi-label">Tiket Saran Baru</div><div class="kpi-value">${getUnreadTicketCount()}</div><div class="kpi-foot">Total ${counts.ticketsTotal ?? 0} pesan</div></div>
       <div class="glass kpi-card"><div class="kpi-label">Versi Live</div><div class="kpi-value">v${state.liveVersion || 0}</div><div class="kpi-foot">${diffs ? `${diffs} perubahan draft` : "Sudah sinkron"}</div></div>
       <div class="glass kpi-card"><div class="kpi-label">Media di R2</div><div class="kpi-value">${counts.mediaCount ?? 0}</div><div class="kpi-foot">Bucket media_bucket</div></div>
       <div class="glass kpi-card"><div class="kpi-label">Binding Siap</div><div class="kpi-value">${ints.length ? `${configuredCount}/${ints.length}` : "-"}</div><div class="kpi-foot">Cloudflare Secrets</div></div>
@@ -562,9 +695,20 @@ function renderDashboard(container) {
   startHomeClockLoop();
 
   container.querySelector("#dash-go-visual")?.addEventListener("click", () => navigate("visual"));
-  container.querySelector("#dash-refresh")?.addEventListener("click", async () => {
-    await hydrateFromServer(true);
-    renderCurrentView();
+  container.querySelector("#dash-refresh")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = "Mengecek...";
+    try {
+      await hydrateFromServer(true);
+      renderCurrentView();
+    } finally {
+      if (btn.isConnected) {
+        btn.disabled = false;
+        btn.textContent = "Cek Server";
+      }
+    }
   });
   container.querySelectorAll("[data-qnav]").forEach((b) =>
     b.addEventListener("click", () => navigate(b.getAttribute("data-qnav")))
@@ -604,20 +748,41 @@ function renderSettings(container) {
     </div>
   `;
 
-  container.querySelector("#set-logout").addEventListener("click", () => doLogout(false));
-  container.querySelector("#set-save-url").addEventListener("click", () => {
-    setApiBase(container.querySelector("#set-api-url").value);
+  container.querySelector("#set-logout")?.addEventListener("click", () => doLogout(false));
+  container.querySelector("#set-save-url")?.addEventListener("click", () => {
+    const raw = container.querySelector("#set-api-url").value;
+    const valid = normalizeApiUrl(raw);
+    if (!valid) return toast("Format URL Worker tidak valid (harus https:// atau http://).", "err");
+    setApiBase(valid);
     toast("Endpoint Worker disimpan!", "ok");
   });
-  container.querySelector("#set-reset-draft").addEventListener("click", () => {
-    if (!confirm("Kembalikan draft lokal ke template default/live?")) return;
-    state.draftConfig = clone(state.publishedConfig || DEFAULT_SITE_CONFIG);
+  container.querySelector("#set-reset-draft")?.addEventListener("click", async () => {
+    const ok = await openModal({
+      title: "Reset Draft Lokal",
+      message: "Kembalikan draft lokal ke versi live/default? Perubahan lokal yang belum dipublish akan hilang.",
+      mode: "confirm",
+      okText: "Reset Draft",
+      okClass: "btn-danger",
+    });
+    if (!ok) return;
+    state.draftConfig = deepMergeDefaults(DEFAULT_SITE_CONFIG, state.publishedConfig);
     clearDirty();
     toast("Draft lokal direset.", "ok");
+    renderCurrentView();
   });
-  container.querySelector("#set-read-all").addEventListener("click", async () => {
-    await API.readAllNotifs?.().catch(() => {});
-    toast("Notifikasi ditandai sudah dibaca.", "ok");
+  container.querySelector("#set-read-all")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    try {
+      await API.readAllNotifs?.();
+      state.notifications = [];
+      toast("Notifikasi ditandai sudah dibaca.", "ok");
+      renderCurrentView();
+    } catch (err) {
+      toast(`Gagal update notifikasi: ${err.message}`, "err");
+    } finally {
+      if (btn.isConnected) btn.disabled = false;
+    }
   });
 }
 
@@ -633,8 +798,8 @@ async function refreshTabData(tab) {
         API.versions().catch(() => ({ versions: [] })),
       ]);
       const published = cfgRes?.published ?? cfgRes?.state?.published_json;
-      if (published) {
-        state.publishedConfig = published;
+      if (isPlainObject(published) && Object.keys(published).length) {
+        state.publishedConfig = deepMergeDefaults(DEFAULT_SITE_CONFIG, published);
         state.liveVersion = cfgRes?.version ?? cfgRes?.state?.published_version ?? state.liveVersion;
       }
       state.versions = verRes?.versions || [];
@@ -644,6 +809,10 @@ async function refreshTabData(tab) {
     } else if (tab === "inbox") {
       const res = await API.tickets();
       state.tickets = res?.tickets ?? res?.items ?? [];
+      state.ticketsLoaded = true;
+      if (state.overview?.counts) {
+        state.overview.counts.ticketsNew = state.tickets.filter((t) => t.status === "baru").length;
+      }
     } else if (tab === "integrations") {
       state.integrations = await API.integrations();
     } else if (tab === "team") {
@@ -661,7 +830,7 @@ async function refreshTabData(tab) {
     }
   } catch (err) {
     if (err?.code === "UNAUTHORIZED" || err?.status === 401) {
-      doLogout(true);
+      await doLogout(true);
       toast("Sesi habis, silakan login ulang.", "warn");
     } else if (err?.message) {
       toast(err.message, "err", 4200);
@@ -676,6 +845,7 @@ function renderCurrentView() {
   document.getElementById("topbar-sub").textContent = `${state.user?.username || state.user?.name || "owner"} (${state.user?.role || "owner"}) • website-ianfinance`;
   renderNavChrome();
   updateSyncPill();
+  setActionButtonsBusy();
 
   if (state.currentTab !== "dashboard") stopHomeClockLoop();
 
@@ -713,17 +883,23 @@ async function hydrateFromServer(showToast = false) {
 
     const published = cfgRes?.published ?? cfgRes?.state?.published_json;
     const draft = cfgRes?.draft ?? cfgRes?.state?.draft_json;
-    if (published && Object.keys(published).length) {
-      state.publishedConfig = published;
-      localStorage.setItem(STORAGE_KEYS.PUBLISHED, JSON.stringify(published));
+    if (isPlainObject(published) && Object.keys(published).length) {
+      state.publishedConfig = deepMergeDefaults(DEFAULT_SITE_CONFIG, published);
+      lsSet(STORAGE_KEYS.PUBLISHED, JSON.stringify(state.publishedConfig));
     }
-    if (!state.dirty && draft && Object.keys(draft).length) {
-      state.draftConfig = draft;
-      localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(draft));
+    if (!state.dirty && isPlainObject(draft) && Object.keys(draft).length) {
+      state.draftConfig = deepMergeDefaults(DEFAULT_SITE_CONFIG, draft);
+      state.draftSynced = true;
+      lsSet(STORAGE_KEYS.DRAFT, JSON.stringify(state.draftConfig));
     }
     if (showToast) toast("Data server berhasil disegarkan!", "ok");
   } catch (err) {
-    if (showToast) toast(err.message, "err");
+    if (err?.code === "UNAUTHORIZED" || err?.status === 401) {
+      await doLogout(true);
+      toast("Sesi habis, silakan login ulang.", "warn");
+    } else if (showToast) {
+      toast(err.message, "err");
+    }
   }
 }
 
@@ -745,11 +921,23 @@ function showAuthScreen() {
   document.getElementById("app-shell").classList.add("hidden");
   document.getElementById("auth-screen").classList.remove("hidden");
   document.getElementById("login-api-base").value = getApiBase();
+  const pwInput = document.getElementById("login-password");
+  if (pwInput) {
+    pwInput.value = "";
+    pwInput.type = "password";
+  }
+  const toggleBtn = document.getElementById("btn-toggle-pw");
+  if (toggleBtn) {
+    toggleBtn.innerHTML = ICONS.eye;
+    toggleBtn.setAttribute("aria-pressed", "false");
+    toggleBtn.setAttribute("aria-label", "Tampilkan password");
+  }
   checkAuthHealth();
 }
 
 async function checkAuthHealth() {
   const pill = document.getElementById("auth-health-pill");
+  if (!pill) return;
   pill.className = "pill pill-blue";
   pill.textContent = "Mengecek Worker...";
   try {
@@ -766,14 +954,17 @@ async function doLogout(silent = false) {
   if (!silent) await API.logout?.().catch(() => {});
   clearSession();
   state.user = null;
+  state.overview = null;
+  state.tickets = [];
+  state.ticketsLoaded = false;
+  state.notifications = [];
   showAuthScreen();
+  if (!silent) toast("Berhasil keluar dari panel.", "ok");
 }
 
 async function init() {
-  // Bersihkan hero widget statis bawaan admin.html agar tidak duplikat ID/timer
   removeStaticHomeHero();
 
-  // Inject mascot SVGs & dock icons
   ["auth-mascot", "sidebar-mascot", "topbar-mascot"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.innerHTML = MASCOT_SVG;
@@ -783,16 +974,50 @@ async function init() {
     if (ICONS[k]) el.innerHTML = ICONS[k];
   });
 
-  // Pause timer saat tab di background & sinkron ulang saat dibuka kembali
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopHomeClockLoop();
-    } else if (state.currentTab === "dashboard" && state.user) {
-      startHomeClockLoop();
+  const pwToggle = document.getElementById("btn-toggle-pw");
+  const pwInput = document.getElementById("login-password");
+  if (pwToggle && pwInput) {
+    pwToggle.innerHTML = ICONS.eye;
+    pwToggle.addEventListener("click", () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      pwToggle.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+      pwToggle.setAttribute("aria-pressed", String(show));
+      pwToggle.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+    });
+  }
+
+  document.getElementById("modal-backdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "modal-backdrop") closeModal(null);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (activeModalResolver) return closeModal(null);
+    document.getElementById("more-sheet")?.classList.add("hidden");
+  });
+
+  window.addEventListener("online", () => {
+    state.isOnline = true;
+    updateSyncPill();
+    toast("Koneksi internet balik online.", "ok", 2200);
+  });
+  window.addEventListener("offline", () => {
+    state.isOnline = false;
+    updateSyncPill();
+    toast("Koneksi offline — draft lokal tetap aman.", "warn", 3200);
+  });
+  window.addEventListener("beforeunload", (e) => {
+    if (state.dirty && !state.draftSynced && state.user) {
+      e.preventDefault();
+      e.returnValue = "";
     }
   });
 
-  // Topbar & Drawer hooks
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopHomeClockLoop();
+    else if (state.currentTab === "dashboard" && state.user) startHomeClockLoop();
+  });
+
   document.getElementById("btn-topbar-save").addEventListener("click", () => saveDraft());
   document.getElementById("btn-topbar-publish").addEventListener("click", () => publishLive());
   document.getElementById("btn-logout-desktop").addEventListener("click", () => doLogout(false));
@@ -811,14 +1036,22 @@ async function init() {
     if (e.target.id === "more-sheet") e.target.classList.add("hidden");
   });
 
-  // Login submit
   document.getElementById("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const errEl = document.getElementById("login-error");
     const btn = document.getElementById("btn-login-submit");
     errEl.classList.add("hidden");
+
     const apiInput = document.getElementById("login-api-base").value.trim();
-    if (apiInput) setApiBase(apiInput);
+    if (apiInput) {
+      const validUrl = normalizeApiUrl(apiInput);
+      if (!validUrl) {
+        errEl.textContent = "URL Cloudflare Worker tidak valid (gunakan https://...).";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      setApiBase(validUrl);
+    }
 
     const username = document.getElementById("login-username").value.trim();
     const password = document.getElementById("login-password").value;
@@ -828,6 +1061,7 @@ async function init() {
       const res = await API.login(username, password);
       setSession(res.token, res.user);
       state.user = res.user;
+      document.getElementById("login-password").value = "";
       toast(`Selamat datang, ${res.user.displayName || res.user.name || res.user.username}!`, "ok");
       showAppShell();
       await hydrateFromServer(false);
@@ -841,7 +1075,6 @@ async function init() {
     }
   });
 
-  // Auto-resume existing session
   if (getToken() && state.user) {
     try {
       const me = await API.me();
