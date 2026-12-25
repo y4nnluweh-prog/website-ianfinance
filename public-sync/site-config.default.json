@@ -1,9 +1,9 @@
 {
   "schemaVersion": "5.0.0",
   "meta": {
-    "version": 21,
+    "version": 22,
     "status": "published",
-    "updatedAt": "2026-12-25T15:51:52.362Z",
+    "updatedAt": "2026-12-25T15:56:21.039Z",
     "updatedBy": "ianabcd05"
   },
   "branding": {
@@ -215,7 +215,7 @@
     }
   ],
   "footer": {
-    "copyright": "© 2026 IAN Fintech • Dibuat oleh @ianabcd",
+    "copyright": "© 2026 IAN Fintech. Kelola keuangan lebih mudah, gratis tanpa biaya langganan.",
     "note": "Data tersimpan aman & bisa di-backup kapan aja."
   },
   "seo": {
