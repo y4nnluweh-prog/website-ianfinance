@@ -11,7 +11,8 @@
   <meta name="theme-color" content="#eef5f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#dce9f2" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://y4nnluweh-prog.github.io/website-ianfinance/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe66d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='%231e2430'%3EIF%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" id="ianFavicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe66d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='%231e2430'%3EIF%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" id="ianAppleIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe66d'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='700' fill='%231e2430'%3EIF%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="IAN Fintech — Catat Keuangan Harian Tanpa Ribet" />
   <meta property="og:description" content="Catat pemasukan dan pengeluaran harian bersama bot Telegram @IANFintechBot. Data tersimpan di perangkat sendiri dan gratis digunakan." />
@@ -35,7 +36,7 @@
   <header class="nav-wrap">
     <nav class="nav-glass" aria-label="Navigasi utama">
       <a href="#top" class="brand">
-        <span class="brand-badge" data-ian-logo>IF</span>
+        <span class="brand-badge brand-logo" data-ian-logo data-cms-logo-slot>IF</span>
         <span data-ian-brand-name>IAN Fintech</span>
       </a>
       <div class="nav-links" data-ian-nav-desktop>
@@ -66,9 +67,9 @@
     <!-- Hero -->
     <section class="hero container">
       <div class="hero-copy">
-        <span class="pill-sticker">Web &amp; APK • Terhubung ke @IANFintechBot</span>
-        <h1>Catat dan pantau keuanganmu <span>dengan lebih mudah.</span></h1>
-        <p class="lead">
+        <span class="pill-sticker" data-cms-hero-badge>Web &amp; APK • Terhubung ke @IANFintechBot</span>
+        <h1 data-cms-hero-title>Catat dan pantau keuanganmu <span>dengan lebih mudah.</span></h1>
+        <p class="lead" data-cms-hero-subtitle>
           Aplikasi web dan APK untuk mencatat uang masuk dan keluar bersama bot Telegram.
           Semua data disimpan di HP kamu sendiri, gratis tanpa biaya langganan.
         </p>
@@ -149,7 +150,7 @@
 
         <!-- Maskot Kawaii Interaktif -->
         <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Fintech">
-          <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot">
+          <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot" data-cms-mascot>
             <span class="mascot-face" id="mascotFace" aria-hidden="true">
               <span class="eye left"></span>
               <span class="eye right"></span>
@@ -201,7 +202,7 @@
       </div>
 
       <div class="gallery-carousel" id="galleryCarousel" aria-roledescription="carousel">
-        <!-- Slide 1: Dashboard Utama (sesuai screenshot referensi 1000852969.jpg) -->
+        <!-- Slide 1: Dashboard Utama -->
         <article
           class="glass-card gallery-card is-active"
           tabindex="0"
@@ -259,7 +260,7 @@
           </div>
         </article>
 
-        <!-- Slide 2: Catat via Telegram (sesuai screenshot referensi 1000852961.png) -->
+        <!-- Slide 2: Catat via Telegram -->
         <article
           class="glass-card gallery-card"
           tabindex="0"
@@ -315,7 +316,7 @@
           </div>
         </article>
 
-        <!-- Slide 3: Laporan Transaksi PDF (sesuai screenshot referensi 1000852966.png) -->
+        <!-- Slide 3: Laporan Transaksi PDF -->
         <article
           class="glass-card gallery-card"
           tabindex="0"
@@ -694,7 +695,7 @@
     </div>
   </footer>
 
-  <script src="public-sync/brand-sync.js?v=2" defer></script>
+  <script src="public-sync/brand-sync.js?v=3" defer></script>
   <script src="script.js"></script>
   <script src="./private-acces/modules/liquid-glass-motion.js"></script>
 </body>
