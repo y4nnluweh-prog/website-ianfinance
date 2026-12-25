@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="./private-acces/liquid-glass.css" />
 </head>
-<body>
+<body data-ian-section="body" data-ian-label="Halaman Utama">
   <!-- Latar belakang lembut untuk efek Liquid Glass -->
   <div class="liquid-bg" aria-hidden="true">
     <span class="blob blob-1"></span>
@@ -33,13 +33,13 @@
   </div>
 
   <!-- Navbar Atas + Mobile Navigation Drawer (Draggable) -->
-  <header class="nav-wrap">
+  <header class="nav-wrap" data-ian-section="header" data-ian-label="Header &amp; Navigasi">
     <nav class="nav-glass" aria-label="Navigasi utama">
-      <a href="#top" class="brand">
-        <span class="brand-badge brand-logo" data-ian-logo data-cms-logo-slot>IF</span>
-        <span data-ian-brand-name>IAN Fintech</span>
+      <a href="#top" class="brand" data-ian-section="brand" data-ian-label="Identitas Brand">
+        <span class="brand-badge brand-logo" data-ian-logo data-cms-logo-slot data-ian-part="logo" data-ian-label="Logo Brand">IF</span>
+        <span data-ian-brand-name data-ian-part="brand_name" data-ian-label="Nama Brand">IAN Fintech</span>
       </a>
-      <div class="nav-links" data-ian-nav-desktop>
+      <div class="nav-links" data-ian-nav-desktop data-ian-section="nav_desktop" data-ian-label="Menu Desktop">
         <a href="#fitur">Fitur</a>
         <a href="#galeri">Galeri</a>
         <a href="#alur">Cara Pakai</a>
@@ -52,7 +52,7 @@
       </button>
     </nav>
 
-    <aside class="drawer-glass" id="mobileDrawer" hidden aria-label="Menu navigasi" data-ian-nav-mobile>
+    <aside class="drawer-glass" id="mobileDrawer" hidden aria-label="Menu navigasi" data-ian-nav-mobile data-ian-section="nav_mobile" data-ian-label="Menu Mobile">
       <div class="drawer-drag-handle" aria-hidden="true"><span></span></div>
       <a href="#fitur">Fitur</a>
       <a href="#galeri">Galeri</a>
@@ -65,18 +65,18 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero container">
+    <section class="hero container" data-ian-section="hero" data-ian-label="Bagian Hero">
       <div class="hero-copy">
-        <span class="pill-sticker" data-cms-hero-badge>Web &amp; APK • Terhubung ke @IANFintechBot</span>
-        <h1 data-cms-hero-title>Catat dan pantau keuanganmu <span>dengan lebih mudah.</span></h1>
-        <p class="lead" data-cms-hero-subtitle>
+        <span class="pill-sticker" data-cms-hero-badge data-ian-part="hero_badge" data-ian-label="Badge Hero">Web &amp; APK • Terhubung ke @IANFintechBot</span>
+        <h1 data-cms-hero-title data-ian-part="hero_title" data-ian-label="Judul Utama Hero">Catat dan pantau keuanganmu <span>dengan lebih mudah.</span></h1>
+        <p class="lead" data-cms-hero-subtitle data-ian-part="hero_subtitle" data-ian-label="Subjudul Hero">
           Aplikasi web dan APK untuk mencatat uang masuk dan keluar bersama bot Telegram.
           Semua data disimpan di HP kamu sendiri, gratis tanpa biaya langganan.
         </p>
 
         <!-- Live Demo iPhone Mockup -->
-        <div class="hero-stage" id="live-demo" aria-label="Pratinjau langsung IAN Fintech">
-          <div class="float-glass note-top">⏰ Pengingat • Tagihan jatuh tempo</div>
+        <div class="hero-stage" id="live-demo" aria-label="Pratinjau langsung IAN Fintech" data-ian-section="live_demo" data-ian-label="Live Demo iPhone">
+          <div class="float-glass note-top" data-ian-part="demo_note_top" data-ian-label="Catatan Atas Demo">⏰ Pengingat • Tagihan jatuh tempo</div>
 
           <div class="iphone-frame" id="iphoneMockup">
             <div class="iphone-screen">
@@ -131,26 +131,26 @@
             </div>
           </div>
 
-          <div class="float-glass note-bottom">🔒 PIN &amp; Sidik Jari aktif</div>
+          <div class="float-glass note-bottom" data-ian-part="demo_note_bottom" data-ian-label="Catatan Bawah Demo">🔒 PIN &amp; Sidik Jari aktif</div>
         </div>
 
-        <div class="hero-cta">
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-glass-tint" data-mood="happy">Buka Demo Layar Penuh</a>
-          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink">Halaman Aplikasi</a>
-          <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus">
+        <div class="hero-cta" data-ian-section="hero_cta" data-ian-label="Tombol CTA Hero">
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" target="_blank" rel="noopener noreferrer" class="btn btn-glass-tint" data-mood="happy" data-ian-part="cta_demo" data-ian-label="CTA Demo Layar Penuh">Buka Demo Layar Penuh</a>
+          <a href="https://y4nnluweh-prog.github.io/IAN-Finance-apk/" class="btn btn-white" data-mood="wink" data-ian-part="cta_app" data-ian-label="CTA Halaman Aplikasi">Halaman Aplikasi</a>
+          <button type="button" class="btn btn-white" id="copyDemoBtn" data-copy="https://y4nnluweh-prog.github.io/IAN-Finance-apk/fullscreen-demo/index.html?demo=1" data-mood="focus" data-ian-part="cta_copy" data-ian-label="Tombol Salin Link">
             Salin Link Demo
           </button>
         </div>
         <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
-        <div class="mini-chips">
+        <div class="mini-chips" data-ian-part="hero_chips" data-ian-label="Chip Ringkas Hero">
           <span>12 Kategori</span>
           <span>PIN 6 Digit + Sidik Jari</span>
           <span>Bisa Dipakai Offline</span>
         </div>
 
         <!-- Maskot Kawaii Interaktif -->
-        <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Fintech">
-          <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot" data-cms-mascot>
+        <div class="mascot-bar glass-card" aria-label="Maskot interaktif IAN Fintech" data-ian-section="mascot" data-ian-label="Maskot Interaktif">
+          <button type="button" class="mascot-btn" id="mascotBtn" data-mood="happy" aria-label="Ubah ekspresi maskot" data-cms-mascot data-ian-part="mascot_btn" data-ian-label="Tombol Maskot">
             <span class="mascot-face" id="mascotFace" aria-hidden="true">
               <span class="eye left"></span>
               <span class="eye right"></span>
@@ -160,40 +160,40 @@
             </span>
           </button>
           <div class="mascot-copy">
-            <strong id="mascotLabel">Siap mencatat pengeluaran hari ini</strong>
-            <span id="mascotHint">Arahkan kursor ke tombol atau ketuk maskot untuk ganti ekspresi.</span>
+            <strong id="mascotLabel" data-ian-part="mascot_label" data-ian-label="Label Maskot">Siap mencatat pengeluaran hari ini</strong>
+            <span id="mascotHint" data-ian-part="mascot_hint" data-ian-label="Petunjuk Maskot">Arahkan kursor ke tombol atau ketuk maskot untuk ganti ekspresi.</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Angka Ringkas -->
-    <section class="container strip-grid">
-      <div class="glass-card strip-card tint-mint">
+    <section class="container strip-grid" data-ian-section="stats" data-ian-label="Angka Ringkas">
+      <div class="glass-card strip-card tint-mint" data-ian-part="stat_1" data-ian-label="Statistik 1">
         <strong data-target="12">0</strong>
         <span>Kategori harian</span>
       </div>
-      <div class="glass-card strip-card tint-yellow">
+      <div class="glass-card strip-card tint-yellow" data-ian-part="stat_2" data-ian-label="Statistik 2">
         <strong data-target="6">0</strong>
         <span>Digit PIN + sidik jari</span>
       </div>
-      <div class="glass-card strip-card tint-sky">
+      <div class="glass-card strip-card tint-sky" data-ian-part="stat_3" data-ian-label="Statistik 3">
         <strong data-target="100">0</strong>
         <span>% gratis, tanpa iklan</span>
       </div>
-      <div class="glass-card strip-card tint-mint">
+      <div class="glass-card strip-card tint-mint" data-ian-part="stat_4" data-ian-label="Statistik 4">
         <strong data-target="3">0</strong>
         <span>Jalur: Web, APK, Bot</span>
       </div>
     </section>
 
     <!-- Galeri Layar: 1 Kolom Carousel + Draggable Pagination Dots -->
-    <section id="galeri" class="container section">
+    <section id="galeri" class="container section" data-ian-section="gallery" data-ian-label="Galeri Layar">
       <div class="section-head gallery-head-row">
         <div>
-          <span class="pill-sticker tint-mint">Galeri Layar</span>
-          <h2>Cuplikan layar aplikasi IAN Fintech</h2>
-          <p class="sublead">Geser untuk melihat tampilan lainnya. Ketuk salah satu gambar kalau ingin melihat lebih jelas.</p>
+          <span class="pill-sticker tint-mint" data-ian-part="gallery_badge" data-ian-label="Badge Galeri">Galeri Layar</span>
+          <h2 data-ian-part="gallery_title" data-ian-label="Judul Galeri">Cuplikan layar aplikasi IAN Fintech</h2>
+          <p class="sublead" data-ian-part="gallery_subtitle" data-ian-label="Subjudul Galeri">Geser untuk melihat tampilan lainnya. Ketuk salah satu gambar kalau ingin melihat lebih jelas.</p>
         </div>
         <div class="carousel-controls" aria-label="Navigasi galeri">
           <button type="button" class="icon-glass-btn" id="galleryPrev" aria-label="Geser ke kiri">‹</button>
@@ -211,6 +211,8 @@
           data-shot-title="Beranda &amp; Ringkasan Utama"
           data-shot-badge="01 • Beranda"
           data-shot-desc="Sapaan sesuai waktu, jam analog, ringkasan saldo, pemasukan, pengeluaran, tabungan, cicilan, hingga grafik 6 bulan."
+          data-ian-part="gallery_slide_1"
+          data-ian-label="Slide Galeri 1: Beranda"
         >
           <div class="shot-frame auto-preview tint-mint">
             <div class="mini-app-ui ref-dashboard">
@@ -269,6 +271,8 @@
           data-shot-title="Catat via Telegram"
           data-shot-badge="02 • Bot Telegram"
           data-shot-desc="Kirim catatan langsung seperti 'Makan siang 20rb' atau unggah foto struk lewat @IANFintechBot."
+          data-ian-part="gallery_slide_2"
+          data-ian-label="Slide Galeri 2: Telegram"
         >
           <div class="shot-frame auto-preview tint-yellow">
             <div class="mini-app-ui ref-telegram">
@@ -325,6 +329,8 @@
           data-shot-title="Laporan Transaksi PDF"
           data-shot-badge="03 • Laporan"
           data-shot-desc="Cetak laporan transaksi bulanan berbingkai rapi dengan ringkasan pemasukan, pengeluaran, dan arus kas bersih."
+          data-ian-part="gallery_slide_3"
+          data-ian-label="Slide Galeri 3: Laporan PDF"
         >
           <div class="shot-frame auto-preview tint-sky">
             <div class="mini-app-ui ref-pdf">
@@ -377,14 +383,14 @@
     </section>
 
     <!-- Isi Proyek: Kolom Chat Bot -->
-    <section id="fitur" class="container section">
+    <section id="fitur" class="container section" data-ian-section="features" data-ian-label="Fitur &amp; Bot">
       <div class="section-head">
-        <span class="pill-sticker tint-sky">Isi Proyek</span>
-        <h2>Semua fitur bisa langsung kamu gunakan tanpa biaya tambahan</h2>
-        <p class="sublead">Setiap layar dibuat sederhana agar kamu cepat mencatat dan melihat kondisi uangmu.</p>
+        <span class="pill-sticker tint-sky" data-ian-part="features_badge" data-ian-label="Badge Fitur">Isi Proyek</span>
+        <h2 data-ian-part="features_title" data-ian-label="Judul Fitur">Semua fitur bisa langsung kamu gunakan tanpa biaya tambahan</h2>
+        <p class="sublead" data-ian-part="features_subtitle" data-ian-label="Subjudul Fitur">Setiap layar dibuat sederhana agar kamu cepat mencatat dan melihat kondisi uangmu.</p>
       </div>
       <div class="bento-layout">
-        <article class="glass-card pad-card bento-wide chat-window" id="bot">
+        <article class="glass-card pad-card bento-wide chat-window" id="bot" data-ian-part="bot_simulator" data-ian-label="Simulator Bot Telegram">
           <div class="chat-win-head">
             <div class="chat-avatar">🤖</div>
             <div>
@@ -411,11 +417,11 @@
             </div>
           </div>
         </article>
-        <article class="glass-card pad-card tint-mint">
+        <article class="glass-card pad-card tint-mint" data-ian-part="feature_local_data" data-ian-label="Kartu Data Lokal">
           <h3>Data di HP sendiri</h3>
           <p>Catatan disimpan lokal di perangkatmu pakai IndexedDB, lengkap dengan PIN 6 digit dan opsi sidik jari.</p>
         </article>
-        <article class="glass-card pad-card tint-yellow">
+        <article class="glass-card pad-card tint-yellow" data-ian-part="feature_offline" data-ian-label="Kartu Mode Offline">
           <h3>Tetap jalan tanpa internet</h3>
           <p>Tidak ada internet? Tenang, kamu tetap bisa mencatat transaksi seperti biasa.</p>
         </article>
@@ -423,13 +429,13 @@
     </section>
 
     <!-- 3 Pilar -->
-    <section class="container section">
+    <section class="container section" data-ian-section="pillars" data-ian-label="3 Pilar Utama">
       <div class="section-head">
-        <span class="pill-sticker tint-yellow">Yang Diutamakan</span>
-        <h2>Tiga hal sederhana yang dijaga</h2>
+        <span class="pill-sticker tint-yellow" data-ian-part="pillars_badge" data-ian-label="Badge Pilar">Yang Diutamakan</span>
+        <h2 data-ian-part="pillars_title" data-ian-label="Judul Pilar">Tiga hal sederhana yang dijaga</h2>
       </div>
       <div class="grid-3">
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="pillar_1" data-ian-label="Pilar 1: Jelas">
           <span class="step-badge">3s</span>
           <h3>Jelas</h3>
           <p>Satu tampilan untuk melihat sisa uang hari ini tanpa pindah-pindah banyak halaman.</p>
@@ -439,7 +445,7 @@
             <li>Backup dan restore JSON</li>
           </ul>
         </article>
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="pillar_2" data-ian-label="Pilar 2: Cepat">
           <span class="step-badge">0.4s</span>
           <h3>Cepat</h3>
           <p>Tidak ada internet? Tenang, kamu tetap bisa mencatat transaksi seperti biasa.</p>
@@ -449,7 +455,7 @@
             <li>Laporan PDF siap cetak</li>
           </ul>
         </article>
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="pillar_3" data-ian-label="Pilar 3: Kendali Data">
           <span class="step-badge">0</span>
           <h3>Kendali Data</h3>
           <p>Catatan pribadimu tetap di HP sendiri, tidak dibagikan ke pihak lain.</p>
@@ -463,21 +469,21 @@
     </section>
 
     <!-- Isi Layar -->
-    <section id="layar" class="container section">
+    <section id="layar" class="container section" data-ian-section="screens" data-ian-label="Isi Layar">
       <div class="section-head">
-        <span class="pill-sticker tint-sky">Isi Layar</span>
-        <h2>Bagian yang ada di dalam aplikasi</h2>
+        <span class="pill-sticker tint-sky" data-ian-part="screens_badge" data-ian-label="Badge Isi Layar">Isi Layar</span>
+        <h2 data-ian-part="screens_title" data-ian-label="Judul Isi Layar">Bagian yang ada di dalam aplikasi</h2>
       </div>
       <div class="grid-3">
-        <article class="glass-card pad-card tint-mint">
+        <article class="glass-card pad-card tint-mint" data-ian-part="screen_home" data-ian-label="Layar Beranda">
           <h3>Beranda</h3>
           <p>Saldo aktif, pemasukan, pengeluaran hari ini, dan jam analog langsung terlihat.</p>
         </article>
-        <article class="glass-card pad-card tint-yellow">
+        <article class="glass-card pad-card tint-yellow" data-ian-part="screen_summary" data-ian-label="Layar Ringkasan">
           <h3>Ringkasan</h3>
           <p>Pembagian 12 kategori supaya kelihatan pengeluaran mana yang paling besar.</p>
         </article>
-        <article class="glass-card pad-card tint-sky">
+        <article class="glass-card pad-card tint-sky" data-ian-part="screen_savings" data-ian-label="Layar Tabungan &amp; Cicilan">
           <h3>Tabungan &amp; Cicilan</h3>
           <p>Pantau tabungan, utang atau cicilan, servis kendaraan, dan jadwal tagihan.</p>
         </article>
@@ -485,23 +491,23 @@
     </section>
 
     <!-- Cara Pakai 01 - 03 -->
-    <section id="alur" class="container section">
+    <section id="alur" class="container section" data-ian-section="how_to_use" data-ian-label="Cara Pakai">
       <div class="section-head">
-        <span class="pill-sticker tint-mint">Cara Pakai</span>
-        <h2>Cukup 3 langkah dari struk ke catatan</h2>
+        <span class="pill-sticker tint-mint" data-ian-part="howto_badge" data-ian-label="Badge Cara Pakai">Cara Pakai</span>
+        <h2 data-ian-part="howto_title" data-ian-label="Judul Cara Pakai">Cukup 3 langkah dari struk ke catatan</h2>
       </div>
       <div class="grid-3">
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="step_1" data-ian-label="Langkah 01">
           <span class="step-badge">01</span>
           <h3>Kirim chat atau foto struk</h3>
           <p>Kirim nominal atau foto struk ke @IANFintechBot, atau langsung tulis di aplikasinya.</p>
         </article>
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="step_2" data-ian-label="Langkah 02">
           <span class="step-badge">02</span>
           <h3>Masuk ke kategori yang pas</h3>
           <p>Catatan otomatis masuk ke 12 kategori harian seperti Makan &amp; Minum, Jajan, sampai Tagihan.</p>
         </article>
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="step_3" data-ian-label="Langkah 03">
           <span class="step-badge">03</span>
           <h3>Cek sisa uang &amp; cetak PDF</h3>
           <p>Pantau pengeluaran kapan saja, simpan cadangan JSON, atau cetak laporan bulanan.</p>
@@ -510,23 +516,23 @@
     </section>
 
     <!-- Akses Gratis -->
-    <section id="akses" class="container section">
+    <section id="akses" class="container section" data-ian-section="access" data-ian-label="Akses Gratis">
       <div class="section-head">
-        <span class="pill-sticker tint-yellow">Gratis Tanpa Biaya</span>
-        <h2>Semua fitur bisa langsung dipakai</h2>
+        <span class="pill-sticker tint-yellow" data-ian-part="access_badge" data-ian-label="Badge Akses">Gratis Tanpa Biaya</span>
+        <h2 data-ian-part="access_title" data-ian-label="Judul Akses">Semua fitur bisa langsung dipakai</h2>
       </div>
       <div class="grid-3">
-        <article class="glass-card pad-card">
+        <article class="glass-card pad-card" data-ian-part="access_web" data-ian-label="Akses Demo Web">
           <h3>Demo Web</h3>
           <p class="price-free">Gratis</p>
           <p>Coba tampilan dashboard, scan struk, dan laporan tanpa perlu instal dulu.</p>
         </article>
-        <article class="glass-card pad-card tint-mint">
+        <article class="glass-card pad-card tint-mint" data-ian-part="access_apk" data-ian-label="Akses APK Android">
           <h3>APK Android</h3>
           <p class="price-free">Gratis</p>
           <p>Pakai langsung di HP dengan penyimpanan lokal dan pengingat.</p>
         </article>
-        <article class="glass-card pad-card tint-sky">
+        <article class="glass-card pad-card tint-sky" data-ian-part="access_bot" data-ian-label="Akses Bot Telegram">
           <h3>Bot Telegram</h3>
           <p class="price-free">Gratis</p>
           <p>Kirim catatan cepat ke @IANFintechBot lalu tarik ke dalam aplikasi.</p>
@@ -535,13 +541,13 @@
     </section>
 
     <!-- Catatan Pengguna -->
-    <section class="container section">
+    <section class="container section" data-ian-section="testimonials" data-ian-label="Catatan Pengguna">
       <div class="section-head">
-        <span class="pill-sticker tint-sky">Catatan Pengguna</span>
-        <h2>Dipakai untuk kebutuhan harian</h2>
+        <span class="pill-sticker tint-sky" data-ian-part="testimonials_badge" data-ian-label="Badge Testimoni">Catatan Pengguna</span>
+        <h2 data-ian-part="testimonials_title" data-ian-label="Judul Testimoni">Dipakai untuk kebutuhan harian</h2>
       </div>
       <div class="grid-3 testimonial-grid">
-        <article class="glass-card pad-card testimonial-card tint-sky">
+        <article class="glass-card pad-card testimonial-card tint-sky" data-ian-part="testimonial_1" data-ian-label="Testimoni 1">
           <p class="quote-text">"Membantu banget buat rekap belanja dan jajan harian tanpa harus buka laptop."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=RizkyMale&amp;backgroundColor=b6e3f4" alt="Avatar Rizky" loading="lazy" />
@@ -551,7 +557,7 @@
             </div>
           </div>
         </article>
-        <article class="glass-card pad-card testimonial-card tint-mint">
+        <article class="glass-card pad-card testimonial-card tint-mint" data-ian-part="testimonial_2" data-ian-label="Testimoni 2">
           <p class="quote-text">"Foto struk langsung kebaca kategorinya, jadi akhir bulan lebih gampang dicek."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=NadiaFemale&amp;backgroundColor=c0aede" alt="Avatar Nadia" loading="lazy" />
@@ -561,7 +567,7 @@
             </div>
           </div>
         </article>
-        <article class="glass-card pad-card testimonial-card tint-yellow">
+        <article class="glass-card pad-card testimonial-card tint-yellow" data-ian-part="testimonial_3" data-ian-label="Testimoni 3">
           <p class="quote-text">"Backup JSON-nya bikin tenang kalau sewaktu-waktu ganti HP atau hapus cache."</p>
           <div class="user-row">
             <img class="user-avatar" src="https://api.dicebear.com/9.x/avataaars/svg?seed=DimasMale&amp;backgroundColor=ffdfbf" alt="Avatar Dimas" loading="lazy" />
@@ -575,27 +581,27 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="container section">
+    <section id="faq" class="container section" data-ian-section="faq" data-ian-label="Tanya Jawab (FAQ)">
       <div class="section-head">
-        <span class="pill-sticker tint-yellow">Tanya Jawab</span>
-        <h2>Yang sering ditanyakan</h2>
+        <span class="pill-sticker tint-yellow" data-ian-part="faq_badge" data-ian-label="Badge FAQ">Tanya Jawab</span>
+        <h2 data-ian-part="faq_title" data-ian-label="Judul FAQ">Yang sering ditanyakan</h2>
       </div>
       <div class="faq-wrap">
-        <details class="glass-card" open>
+        <details class="glass-card" open data-ian-part="faq_1" data-ian-label="FAQ 1">
           <summary>
             <span>Apakah IAN Fintech benar-benar gratis?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
           <p>Iya, gratis semua. Tidak ada paket berbayar, biaya langganan, atau fitur yang dikunci.</p>
         </details>
-        <details class="glass-card">
+        <details class="glass-card" data-ian-part="faq_2" data-ian-label="FAQ 2">
           <summary>
             <span>Kalau internet mati masih bisa dipakai?</span>
             <span class="faq-icon" aria-hidden="true"></span>
           </summary>
           <p>Masih bisa. Catatan lokal tetap jalan di HP, nanti sinkron dari Telegram bisa menyusul saat online lagi.</p>
         </details>
-        <details class="glass-card">
+        <details class="glass-card" data-ian-part="faq_3" data-ian-label="FAQ 3">
           <summary>
             <span>Data keuangannya disimpan di mana?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -606,26 +612,26 @@
     </section>
 
     <!-- CTA -->
-    <section id="mulai" class="container section">
+    <section id="mulai" class="container section" data-ian-section="cta" data-ian-label="CTA Bawah">
       <div class="cta-glass">
-        <h2>Yuk langsung coba</h2>
-        <p>Kamu bisa lihat demo langsung di browser atau cek repo GitHub-nya.</p>
+        <h2 data-ian-part="cta_title" data-ian-label="Judul CTA">Yuk langsung coba</h2>
+        <p data-ian-part="cta_subtitle" data-ian-label="Subjudul CTA">Kamu bisa lihat demo langsung di browser atau cek repo GitHub-nya.</p>
         <div class="hero-cta center">
-          <a href="#live-demo" class="btn btn-ink" data-mood="happy">Lihat Live Demo</a>
-          <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white" data-mood="wink">Lihat Repo GitHub</a>
+          <a href="#live-demo" class="btn btn-ink" data-mood="happy" data-ian-part="cta_bottom_demo" data-ian-label="Tombol Demo Bawah">Lihat Live Demo</a>
+          <a href="https://github.com/y4nnluweh-prog/IAN-Finance-apk" class="btn btn-white" data-mood="wink" data-ian-part="cta_bottom_repo" data-ian-label="Tombol Repo Bawah">Lihat Repo GitHub</a>
         </div>
       </div>
     </section>
 
     <!-- Kotak Saran Otomatis -> Cloudflare Worker -> Supabase + @IANFintechNotifyBot -->
-    <section id="kontak" class="container section">
+    <section id="kontak" class="container section" data-ian-section="contact" data-ian-label="Kontak &amp; Kotak Saran">
       <div class="section-head">
-        <span class="pill-sticker tint-mint">Kontak &amp; Saran</span>
-        <h2>Kotak saran &amp; laporan bug</h2>
-        <p class="sublead">Tulis masukan atau kendala di bawah. Saat dikirim, pesan diteruskan ke @IANFintechNotifyBot lewat server tanpa pindah halaman.</p>
+        <span class="pill-sticker tint-mint" data-ian-part="contact_badge" data-ian-label="Badge Kontak">Kontak &amp; Saran</span>
+        <h2 data-ian-part="contact_title" data-ian-label="Judul Kontak">Kotak saran &amp; laporan bug</h2>
+        <p class="sublead" data-ian-part="contact_subtitle" data-ian-label="Subjudul Kontak">Tulis masukan atau kendala di bawah. Saat dikirim, pesan diteruskan ke @IANFintechNotifyBot lewat server tanpa pindah halaman.</p>
       </div>
       <div class="contact-layout">
-        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/public/feedback" novalidate>
+        <form class="glass-card pad-card contact-form" id="contactForm" data-endpoint="https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/public/feedback" novalidate data-ian-part="contact_form" data-ian-label="Form Kotak Saran">
           <div class="form-row-2">
             <label>
               <span>Nama (opsional)</span>
@@ -652,7 +658,7 @@
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
 
-        <aside class="glass-card pad-card dev-card tint-sky">
+        <aside class="glass-card pad-card dev-card tint-sky" data-ian-part="dev_card" data-ian-label="Kartu Developer">
           <div class="dev-badge">Kontak Developer</div>
           <h3>Ian (@ianabcd)</h3>
           <p>Setiap laporan yang masuk lewat kotak saran akan diteruskan ke bot notifikasi <strong>@IANFintechNotifyBot</strong> untuk dicek langsung.</p>
@@ -681,12 +687,12 @@
     </div>
   </div>
 
-  <footer class="container footer">
+  <footer class="container footer" data-ian-section="footer" data-ian-label="Footer">
     <div class="footer-col">
-      <strong data-ian-brand-name>IAN Fintech</strong>
-      <span data-ian-footer>© 2026 IAN Fintech • Gratis digunakan tanpa biaya langganan</span>
+      <strong data-ian-brand-name data-ian-part="footer_brand" data-ian-label="Nama Brand Footer">IAN Fintech</strong>
+      <span data-ian-footer data-ian-part="footer_copy" data-ian-label="Teks Footer">© 2026 IAN Fintech • Gratis digunakan tanpa biaya langganan</span>
     </div>
-    <div class="footer-links">
+    <div class="footer-links" data-ian-part="footer_links" data-ian-label="Link Footer">
       <a href="#fitur">Fitur</a>
       <a href="#galeri">Galeri</a>
       <a href="#faq">FAQ</a>
@@ -698,5 +704,249 @@
   <script src="public-sync/brand-sync.js?v=3" defer></script>
   <script src="script.js"></script>
   <script src="./private-acces/modules/liquid-glass-motion.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isLiveEditor =
+        params.get("liveEditor") === "1" ||
+        params.get("editor") === "1" ||
+        window.name === "IAN_LIVE_VIEW_EDITOR";
+
+      if (!isLiveEditor) return;
+
+      const ALLOWED_ORIGINS = [
+        window.location.origin,
+        "https://y4nnluweh-prog.github.io"
+      ];
+
+      let activeSection = null;
+      let activePart = null;
+      let hoverEl = null;
+
+      const style = document.createElement("style");
+      style.id = "ianLiveViewEditorStyle";
+      style.textContent = `
+        [data-ian-section], [data-ian-part] {
+          scroll-margin-top: 84px;
+        }
+        .ian-ve-hover {
+          outline: 2px dashed rgba(37, 99, 235, 0.78) !important;
+          outline-offset: 3px !important;
+          cursor: pointer !important;
+          position: relative;
+        }
+        .ian-ve-active-section {
+          outline: 2px solid rgba(16, 185, 129, 0.9) !important;
+          outline-offset: 4px !important;
+        }
+        .ian-ve-active-part {
+          outline: 3px solid rgba(245, 158, 11, 0.98) !important;
+          outline-offset: 3px !important;
+          box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2) !important;
+        }
+        .ian-ve-badge {
+          position: fixed;
+          left: 12px;
+          bottom: 12px;
+          z-index: 2147483647;
+          background: rgba(15, 23, 42, 0.92);
+          color: #f8fafc;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          border-radius: 999px;
+          padding: 6px 12px;
+          font: 600 12px/1.2 "Plus Jakarta Sans", system-ui, sans-serif;
+          backdrop-filter: blur(12px);
+          pointer-events: none;
+          max-width: calc(100vw - 24px);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .ian-ve-hidden {
+          display: none !important;
+        }
+      `;
+      document.head.appendChild(style);
+
+      const badge = document.createElement("div");
+      badge.className = "ian-ve-badge";
+      badge.textContent = "Live Editor Aktif • Klik bagian untuk memilih";
+      document.body.appendChild(badge);
+
+      function postToParent(type, payload) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ source: "IAN_LIVE_VIEW_EDITOR", type, payload }, "*");
+        }
+      }
+
+      function getPartMeta(el) {
+        if (!el) return null;
+        const partEl = el.closest("[data-ian-part]");
+        const secEl = el.closest("[data-ian-section]");
+        if (!partEl && !secEl) return null;
+
+        const target = partEl || secEl;
+        return {
+          section: secEl ? secEl.getAttribute("data-ian-section") : null,
+          sectionLabel: secEl ? (secEl.getAttribute("data-ian-label") || secEl.getAttribute("data-ian-section")) : null,
+          part: partEl ? partEl.getAttribute("data-ian-part") : null,
+          label: target.getAttribute("data-ian-label") || target.getAttribute("data-ian-part") || target.getAttribute("data-ian-section"),
+          tagName: target.tagName.toLowerCase(),
+          text: (target.innerText || "").trim().slice(0, 240)
+        };
+      }
+
+      function clearActiveClasses() {
+        document.querySelectorAll(".ian-ve-active-section, .ian-ve-active-part").forEach((node) => {
+          node.classList.remove("ian-ve-active-section", "ian-ve-active-part");
+        });
+      }
+
+      function applyHighlights() {
+        clearActiveClasses();
+        if (activeSection) {
+          document.querySelectorAll(`[data-ian-section="${CSS.escape(activeSection)}"]`).forEach((el) => {
+            el.classList.add("ian-ve-active-section");
+          });
+        }
+        if (activePart) {
+          document.querySelectorAll(`[data-ian-part="${CSS.escape(activePart)}"]`).forEach((el) => {
+            el.classList.add("ian-ve-active-part");
+          });
+        }
+        const labelText = activePart || activeSection || "Siap dipilih";
+        badge.textContent = `Live Editor • ${labelText}`;
+      }
+
+      function collectStructure() {
+        const sections = Array.from(document.querySelectorAll("[data-ian-section]")).map((sec) => {
+          const key = sec.getAttribute("data-ian-section");
+          const parts = Array.from(sec.querySelectorAll("[data-ian-part]")).map((part) => ({
+            key: part.getAttribute("data-ian-part"),
+            label: part.getAttribute("data-ian-label") || part.getAttribute("data-ian-part"),
+            hidden: part.classList.contains("ian-ve-hidden")
+          }));
+          return {
+            key,
+            label: sec.getAttribute("data-ian-label") || key,
+            hidden: sec.classList.contains("ian-ve-hidden"),
+            parts
+          };
+        });
+        return sections;
+      }
+
+      function applyPatch(payload) {
+        if (!payload || typeof payload !== "object") return;
+
+        if (payload.viewport) {
+          document.documentElement.setAttribute("data-ian-preview-viewport", String(payload.viewport));
+        }
+
+        if (typeof payload.activeSection === "string" || payload.activeSection === null) {
+          activeSection = payload.activeSection;
+        }
+        if (typeof payload.activePart === "string" || payload.activePart === null) {
+          activePart = payload.activePart;
+        }
+
+        if (payload.sectionVisibility && typeof payload.sectionVisibility === "object") {
+          Object.entries(payload.sectionVisibility).forEach(([key, visible]) => {
+            document.querySelectorAll(`[data-ian-section="${CSS.escape(key)}"]`).forEach((el) => {
+              el.classList.toggle("ian-ve-hidden", visible === false);
+            });
+          });
+        }
+
+        if (payload.partVisibility && typeof payload.partVisibility === "object") {
+          Object.entries(payload.partVisibility).forEach(([key, visible]) => {
+            document.querySelectorAll(`[data-ian-part="${CSS.escape(key)}"]`).forEach((el) => {
+              el.classList.toggle("ian-ve-hidden", visible === false);
+            });
+          });
+        }
+
+        if (payload.texts && typeof payload.texts === "object") {
+          Object.entries(payload.texts).forEach(([key, value]) => {
+            if (typeof value !== "string") return;
+            document.querySelectorAll(`[data-ian-part="${CSS.escape(key)}"]`).forEach((el) => {
+              if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+                el.value = value;
+              } else if (key === "hero_title" && value.includes("<")) {
+                el.innerHTML = value;
+              } else {
+                el.textContent = value;
+              }
+            });
+          });
+        }
+
+        if (payload.attributes && typeof payload.attributes === "object") {
+          Object.entries(payload.attributes).forEach(([key, attrs]) => {
+            if (!attrs || typeof attrs !== "object") return;
+            document.querySelectorAll(`[data-ian-part="${CSS.escape(key)}"]`).forEach((el) => {
+              Object.entries(attrs).forEach(([attr, val]) => {
+                if (val === null || val === undefined) {
+                  el.removeAttribute(attr);
+                } else {
+                  el.setAttribute(attr, String(val));
+                }
+              });
+            });
+          });
+        }
+
+        if (payload.scrollTo) {
+          const target =
+            document.querySelector(`[data-ian-part="${CSS.escape(payload.scrollTo)}"]`) ||
+            document.querySelector(`[data-ian-section="${CSS.escape(payload.scrollTo)}"]`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+
+        applyHighlights();
+      }
+
+      document.addEventListener("pointermove", (e) => {
+        const candidate = e.target && e.target.closest ? e.target.closest("[data-ian-part], [data-ian-section]") : null;
+        if (candidate === hoverEl) return;
+        if (hoverEl) hoverEl.classList.remove("ian-ve-hover");
+        hoverEl = candidate;
+        if (hoverEl) hoverEl.classList.add("ian-ve-hover");
+      }, { passive: true });
+
+      document.addEventListener("click", (e) => {
+        const meta = getPartMeta(e.target);
+        if (!meta) return;
+        e.preventDefault();
+        e.stopPropagation();
+        activeSection = meta.section;
+        activePart = meta.part;
+        applyHighlights();
+        postToParent("SELECT", meta);
+      }, true);
+
+      window.addEventListener("message", (event) => {
+        if (event.origin && !ALLOWED_ORIGINS.includes(event.origin) && event.origin !== "null") return;
+        const data = event.data;
+        if (!data || data.source !== "IAN_ADMIN_LIVE_EDITOR") return;
+
+        if (data.type === "PING" || data.type === "REQUEST_STRUCTURE") {
+          postToParent("STRUCTURE", { sections: collectStructure() });
+        } else if (data.type === "PATCH" || data.type === "SYNC_STATE") {
+          applyPatch(data.payload);
+        } else if (data.type === "CLEAR_SELECTION") {
+          activeSection = null;
+          activePart = null;
+          applyHighlights();
+        }
+      });
+
+      window.addEventListener("load", () => {
+        postToParent("READY", { sections: collectStructure() });
+      });
+    })();
+  </script>
 </body>
 </html>
