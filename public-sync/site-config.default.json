@@ -1,9 +1,9 @@
 {
   "schemaVersion": "5.0.0",
   "meta": {
-    "version": 14,
+    "version": 15,
     "status": "published",
-    "updatedAt": "2026-12-25T13:58:20.347Z",
+    "updatedAt": "2026-12-25T15:26:02.966Z",
     "updatedBy": "ianabcd05"
   },
   "branding": {
@@ -70,9 +70,9 @@
     }
   ],
   "hero": {
-    "badge": "Web App • Android APK • Bot Telegram",
+    "badge": "Kelola Keuangan dengan Lebih Mudah",
     "headline": "Uang keluar masuk rapi otomatis, tinggal foto struk beres.",
-    "subheadline": "IAN Fintech bantuin kamu nyatet pemasukan & pengeluaran pakai scan struk Gemini AI, terkunci aman dengan PIN + sidik jari, tetap jalan offline, dan nyambung langsung ke Telegram.",
+    "subheadline": "Aplikasi web dan APK untuk mencatat uang masuk dan keluar bersama bot Telegram. Semua data disimpan di HP kamu sendiri, gratis tanpa biaya langganan.",
     "primaryCtaLabel": "Coba Live Demo",
     "primaryCtaUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
     "secondaryCtaLabel": "Chat @IANFintechBot",
