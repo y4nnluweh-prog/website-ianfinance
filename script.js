@@ -2,6 +2,218 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const API_BASE = 'https://ian-fintech-admin-api.y4nnluweh.workers.dev';
+  const SITE_CONFIG_ENDPOINT = `${API_BASE}/api/public/site-config`;
+  const FALLBACK_CONFIG_URL = './public-sync/site-config.default.json';
+  const SITE_CONFIG_CACHE_KEY = 'ian_fintech_site_config_v1';
+
+  // ---------------- LIVE SITE CONFIG SYNC & LOGO RENDERER ----------------
+  const isSafeMediaUrl = (raw) => {
+    const val = String(raw || '').trim();
+    if (!val) return false;
+    if (val.startsWith('./') || val.startsWith('../') || val.startsWith('/')) {
+      return !val.startsWith('//');
+    }
+    try {
+      const parsed = new URL(val);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  };
+
+  const withCacheBust = (rawUrl, version) => {
+    const val = String(rawUrl || '').trim();
+    if (!val) return '';
+    const v = encodeURIComponent(String(version || Date.now()));
+    const sep = val.includes('?') ? '&' : '?';
+    return `${val}${sep}v=${v}`;
+  };
+
+  const pickFirstUrl = (...candidates) => {
+    for (const c of candidates) {
+      if (typeof c === 'string' && isSafeMediaUrl(c)) return c.trim();
+      if (c && typeof c === 'object') {
+        const nested = pickFirstUrl(
+          c.public_url,
+          c.publicUrl,
+          c.url,
+          c.src,
+          c.logoUrl,
+          c.logo_url
+        );
+        if (nested) return nested;
+      }
+    }
+    return '';
+  };
+
+  const replaceLogoElement = (el, src, altText, version) => {
+    if (!el || !src) return;
+    const busted = withCacheBust(src, version);
+    if (el.tagName === 'IMG') {
+      el.src = busted;
+      if (altText) el.alt = altText;
+      el.removeAttribute('hidden');
+      return;
+    }
+    let img = el.querySelector('img[data-cms-logo]');
+    if (!img) {
+      img = document.createElement('img');
+      img.setAttribute('data-cms-logo', '1');
+      img.decoding = 'async';
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.style.borderRadius = 'inherit';
+      img.style.display = 'block';
+      el.textContent = '';
+      el.appendChild(img);
+    }
+    img.src = busted;
+    img.alt = altText || 'Logo IAN Fintech';
+    img.onerror = () => {
+      img.remove();
+      el.textContent = 'IF';
+    };
+  };
+
+  const applySiteConfigBranding = (cfg, version = '') => {
+    if (!cfg || typeof cfg !== 'object') return;
+    const branding = cfg.branding && typeof cfg.branding === 'object' ? cfg.branding : {};
+    const hero = cfg.hero && typeof cfg.hero === 'object' ? cfg.hero : {};
+    const seo = cfg.seo && typeof cfg.seo === 'object' ? cfg.seo : {};
+    const ver = version || cfg.meta?.version || cfg.version || Date.now();
+
+    const logoUrl = pickFirstUrl(
+      branding.logoUrl,
+      branding.logo_url,
+      branding.logo,
+      cfg.logoUrl,
+      cfg.logo_url,
+      hero.logoUrl,
+      hero.logo_url
+    );
+    const iconUrl = pickFirstUrl(
+      branding.icon512Url,
+      branding.icon192Url,
+      branding.faviconUrl,
+      branding.favicon_url,
+      logoUrl
+    );
+    const mascotUrl = pickFirstUrl(
+      branding.mascotUrl,
+      branding.mascot_url,
+      hero.mascotUrl,
+      logoUrl
+    );
+    const brandName = String(
+      branding.brandName || branding.siteName || cfg.siteName || 'IAN Fintech'
+    ).trim();
+
+    if (logoUrl) {
+      const logoSelectors = [
+        '.brand-logo',
+        '.nav-logo',
+        '.site-logo',
+        '.logo-badge',
+        '.brand-mark',
+        '[data-cms-logo-slot]',
+        'a.brand .logo',
+        'header .logo'
+      ];
+      const targets = new Set();
+      logoSelectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => targets.add(el));
+      });
+      targets.forEach((el) => replaceLogoElement(el, logoUrl, `Logo ${brandName}`, ver));
+
+      document.querySelectorAll('img[data-brand-logo], img.brand-img').forEach((img) => {
+        img.src = withCacheBust(logoUrl, ver);
+        img.alt = `Logo ${brandName}`;
+      });
+    }
+
+    if (mascotUrl) {
+      document.querySelectorAll('[data-cms-mascot], .mascot-avatar-img').forEach((el) => {
+        replaceLogoElement(el, mascotUrl, `Maskot ${brandName}`, ver);
+      });
+    }
+
+    if (iconUrl) {
+      const bustedIcon = withCacheBust(iconUrl, ver);
+      let iconLink = document.querySelector('link[rel~="icon"]');
+      if (!iconLink) {
+        iconLink = document.createElement('link');
+        iconLink.rel = 'icon';
+        document.head.appendChild(iconLink);
+      }
+      iconLink.href = bustedIcon;
+
+      const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (appleIcon) appleIcon.href = bustedIcon;
+    }
+
+    if (seo.title && typeof seo.title === 'string') {
+      document.title = seo.title.trim();
+    }
+
+    if (hero.badge && typeof hero.badge === 'string') {
+      const badgeEl = document.querySelector('[data-cms-hero-badge]');
+      if (badgeEl) badgeEl.textContent = hero.badge.trim();
+    }
+    if (hero.title && typeof hero.title === 'string') {
+      const titleEl = document.querySelector('[data-cms-hero-title]');
+      if (titleEl) titleEl.textContent = hero.title.trim();
+    }
+    if (hero.subtitle && typeof hero.subtitle === 'string') {
+      const subEl = document.querySelector('[data-cms-hero-subtitle]');
+      if (subEl) subEl.textContent = hero.subtitle.trim();
+    }
+  };
+
+  const syncLiveSiteConfig = async () => {
+    try {
+      const cachedRaw = localStorage.getItem(SITE_CONFIG_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached?.config) applySiteConfigBranding(cached.config, cached.version);
+      }
+    } catch {}
+
+    const bust = Date.now();
+    try {
+      const res = await fetch(`${SITE_CONFIG_ENDPOINT}?_t=${bust}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data?.ok && data.config) {
+          applySiteConfigBranding(data.config, data.version);
+          try {
+            localStorage.setItem(
+              SITE_CONFIG_CACHE_KEY,
+              JSON.stringify({ config: data.config, version: data.version, ts: bust })
+            );
+          } catch {}
+          return;
+        }
+      }
+    } catch {}
+
+    try {
+      const fallbackRes = await fetch(`${FALLBACK_CONFIG_URL}?_t=${bust}`, { cache: 'no-store' });
+      if (fallbackRes.ok) {
+        const fallbackCfg = await fallbackRes.json().catch(() => null);
+        if (fallbackCfg && typeof fallbackCfg === 'object') {
+          applySiteConfigBranding(fallbackCfg, fallbackCfg.meta?.version || bust);
+        }
+      }
+    } catch {}
+  };
+
+  syncLiveSiteConfig();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncLiveSiteConfig();
+  });
 
   // Dynamic iPhone Mockup: jam real-time & Dynamic Island kosongan interaktif
   const iphoneTime = document.getElementById('iphoneTime');
@@ -455,7 +667,7 @@
   });
 
   // Kotak Saran -> ian-fintech-admin-api (/api/public/feedback) -> Supabase + @IANFintechNotifyBot
-  const FEEDBACK_ENDPOINT = 'https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/public/feedback';
+  const FEEDBACK_ENDPOINT = `${API_BASE}/api/public/feedback`;
   const mapFeedbackCategory = (raw) => {
     const value = String(raw || '').trim();
     const valid = ['Saran Fitur', 'Laporan Bug', 'Kritik & Masukan', 'Tanya Umum'];
@@ -652,5 +864,4 @@
     if (!navigator.onLine) showDemoFallback();
     else startFrameWatch();
   }
-
 })();
