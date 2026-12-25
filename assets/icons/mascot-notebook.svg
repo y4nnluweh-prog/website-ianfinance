@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6CE5B1"/>
+      <stop offset="52%" stop-color="#7CD4FF"/>
+      <stop offset="100%" stop-color="#B8A9FF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="30" y1="20" x2="210" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDFBF7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#EAF7FF" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="216" height="216" rx="52" fill="url(#bgGrad)" stroke="#132238" stroke-width="6"/>
+  <rect x="18" y="18" width="204" height="90" rx="44" fill="#FFFFFF" opacity="0.28"/>
+  <!-- Notebook mascot body -->
+  <g transform="translate(52, 46)">
+    <rect x="8" y="8" width="128" height="146" rx="22" fill="#132238" opacity="0.16"/>
+    <rect x="0" y="0" width="128" height="146" rx="22" fill="url(#glass)" stroke="#132238" stroke-width="6"/>
+    <!-- Spiral binding -->
+    <circle cx="0" cy="30" r="8" fill="#FFE680" stroke="#132238" stroke-width="4.5"/>
+    <circle cx="0" cy="60" r="8" fill="#6CE5B1" stroke="#132238" stroke-width="4.5"/>
+    <circle cx="0" cy="90" r="8" fill="#7CD4FF" stroke="#132238" stroke-width="4.5"/>
+    <circle cx="0" cy="120" r="8" fill="#B8A9FF" stroke="#132238" stroke-width="4.5"/>
+    <!-- Cute kawaii eyes (navy, no pink cheeks - soft butter yellow cheeks!) -->
+    <circle cx="48" cy="64" r="8" fill="#132238"/>
+    <circle cx="88" cy="64" r="8" fill="#132238"/>
+    <circle cx="51" cy="61" r="2.6" fill="#FDFBF7"/>
+    <circle cx="91" cy="61" r="2.6" fill="#FDFBF7"/>
+    <ellipse cx="36" cy="79" rx="9" ry="5" fill="#FFE680" opacity="0.85"/>
+    <ellipse cx="100" cy="79" rx="9" ry="5" fill="#FFE680" opacity="0.85"/>
+    <path d="M58 80 Q68 92 78 80" stroke="#132238" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <!-- Summary bars -->
+    <rect x="26" y="106" width="76" height="10" rx="5" fill="#6CE5B1" stroke="#132238" stroke-width="3"/>
+    <rect x="26" y="122" width="52" height="10" rx="5" fill="#7CD4FF" stroke="#132238" stroke-width="3"/>
+  </g>
+  <!-- Rupiah Coin -->
+  <g transform="translate(152, 136)">
+    <circle cx="28" cy="28" r="28" fill="#FFE680" stroke="#132238" stroke-width="5"/>
+    <circle cx="28" cy="28" r="20" fill="none" stroke="#132238" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <text x="28" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="900" fill="#132238">Rp</text>
+  </g>
+</svg>
