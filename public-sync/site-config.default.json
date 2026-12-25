@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "5.0.0",
+  "meta": {
+    "siteId": "website-ianfinance",
+    "siteUrl": "https://y4nnluweh-prog.github.io/website-ianfinance/",
+    "appDemoUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "repo": "y4nnluweh-prog/website-ianfinance",
+    "version": 1,
+    "status": "published",
+    "updatedAt": "2026-12-25T06:00:00Z",
+    "updatedBy": "Ian (@ianabcd)"
+  },
+  "brand": {
+    "name": "IAN Fintech",
+    "shortName": "IAN Finance",
+    "tagline": "Catat duit harian jadi ringan, rapi, dan nggak bikin pusing.",
+    "description": "Aplikasi keuangan pribadi berbasis web & Android APK dengan scan struk Gemini AI, sinkronisasi Telegram Bot, backup JSON, dan keamanan PIN + sidik jari.",
+    "logoUrl": "./assets/icons/logo-ian-fintech.svg",
+    "faviconUrl": "./assets/icons/favicon.svg",
+    "badgeText": "v5.0 • Liquid Glass Edition",
+    "ownerHandle": "@ianabcd",
+    "supportEmail": "",
+    "copyrightText": "© 2026 IAN Fintech. Dibikin dengan kopi & niat rapi di Indonesia."
+  },
+  "theme": {
+    "modeDefault": "light",
+    "aesthetic": "liquid-glass-neo-brutal",
+    "colors": {
+      "mint": "#6CE5B1",
+      "babyBlue": "#7CD4FF",
+      "butterYellow": "#FFE680",
+      "creamWhite": "#FDFBF7",
+      "softLavender": "#B8A9FF",
+      "darkNavy": "#132238",
+      "accentPrimary": "#132238",
+      "surfaceGlass": "rgba(255, 255, 255, 0.68)",
+      "surfaceBorder": "rgba(19, 34, 56, 0.16)"
+    },
+    "radius": {
+      "card": 24,
+      "button": 16,
+      "badge": 999
+    },
+    "blurStrength": 22,
+    "borderWidth": 1.5,
+    "motionEnabled": true,
+    "glareEnabled": true,
+    "iosBubbleStyle": true
+  },
+  "navigation": {
+    "sticky": true,
+    "showThemeToggle": true,
+    "ctaLabel": "Coba Live Demo",
+    "ctaUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "items": [
+      {
+        "id": "nav-fitur",
+        "label": "Fitur",
+        "href": "#fitur",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "nav-demo",
+        "label": "Live Demo",
+        "href": "#demo",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "nav-galeri",
+        "label": "Tampilan",
+        "href": "#galeri",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "nav-faq",
+        "label": "FAQ",
+        "href": "#faq",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "nav-saran",
+        "label": "Kotak Saran",
+        "href": "#kotak-saran",
+        "visible": true,
+        "order": 5
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "label": "Hero Utama",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "stats",
+      "type": "stats",
+      "label": "Statistik Ringkas",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "features",
+      "type": "features",
+      "label": "Fitur Unggulan",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "demo",
+      "type": "demo",
+      "label": "iPhone Live Demo",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "gallery",
+      "type": "gallery",
+      "label": "Galeri Layar",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "telegram",
+      "type": "telegram",
+      "label": "Integrasi Telegram Bot",
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "label": "Tanya Jawab (FAQ)",
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "feedback",
+      "type": "feedback",
+      "label": "Kotak Saran",
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "label": "Footer",
+      "visible": true,
+      "order": 9
+    }
+  ],
+  "hero": {
+    "pillText": "Gratis • Tanpa ribet • Lokal-first",
+    "title": "Atur uang harian serasa ngobrol santai, nggak perlu jago akuntansi.",
+    "subtitle": "Foto struk biar dibaca Gemini AI, catat kilat lewat Telegram, dan pantau saldo langsung dari HP kamu dengan tampilan bening ala Liquid Glass.",
+    "primaryCtaText": "Buka Live Demo",
+    "primaryCtaUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "secondaryCtaText": "Download APK Android",
+    "secondaryCtaUrl": "https://github.com/y4nnluweh-prog/IAN-Finance-apk/releases",
+    "heroImageUrl": "./assets/icons/mascot-notebook.svg",
+    "showAnnouncement": false,
+    "announcementText": "Update v5.0 udah jalan! Cobain fitur scan struk lebih ngebut."
+  },
+  "stats": [
+    {
+      "id": "stat-1",
+      "value": "100%",
+      "label": "Kontrol Data di Kamu",
+      "color": "mint"
+    },
+    {
+      "id": "stat-2",
+      "value": "2 Bot",
+      "label": "Catat & Notif Terpisah",
+      "color": "babyBlue"
+    },
+    {
+      "id": "stat-3",
+      "value": "AI Scan",
+      "label": "Struk Auto-Kategori",
+      "color": "butterYellow"
+    },
+    {
+      "id": "stat-4",
+      "value": "6-Digit",
+      "label": "PIN + Biometrik",
+      "color": "softLavender"
+    }
+  ],
+  "features": [
+    {
+      "id": "feat-ai",
+      "icon": "sparkles",
+      "title": "Scan Struk Otomatis (Gemini AI)",
+      "description": "Cukup jepret nota belanja, nominal dan kategori langsung keisi rapi tanpa ngetik satu-satu.",
+      "badge": "AI",
+      "accent": "mint",
+      "visible": true
+    },
+    {
+      "id": "feat-tg",
+      "icon": "send",
+      "title": "Telegram Ai Sync",
+      "description": "Lagi di jalan? Tinggal kirim chat singkat ke @IANFintechBot, transaksi langsung sinkron ke aplikasi.",
+      "badge": "Bot",
+      "accent": "babyBlue",
+      "visible": true
+    },
+    {
+      "id": "feat-sec",
+      "icon": "shield",
+      "title": "PIN 6 Digit & Sidik Jari",
+      "description": "Catatan duit pribadi tetap aman pakai kunci ganda PIN + biometrik langsung di perangkat.",
+      "badge": "Aman",
+      "accent": "softLavender",
+      "visible": true
+    },
+    {
+      "id": "feat-backup",
+      "icon": "database",
+      "title": "Backup & Restore JSON",
+      "description": "Pindah HP? Ekspor data sekali klik jadi file JSON dan balikin kapan aja tanpa kehilangan histori.",
+      "badge": "Offline",
+      "accent": "butterYellow",
+      "visible": true
+    }
+  ],
+  "demo": {
+    "heading": "Cobain langsung dari browser",
+    "subheading": "Mode baca-saja (read-only) biar kamu bisa ngintip alur aplikasi sebelum pasang APK di Android.",
+    "iframeUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "fullscreenEnabled": true,
+    "frameLabel": "iPhone Preview • Live Demo"
+  },
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Ringkasan Saldo",
+      "caption": "Tampilan utama yang bersih dengan progres budget harian.",
+      "imageUrl": "",
+      "accent": "mint"
+    },
+    {
+      "id": "gal-2",
+      "title": "Catat via Telegram",
+      "caption": "Kirim teks atau foto struk langsung dari chat.",
+      "imageUrl": "",
+      "accent": "babyBlue"
+    },
+    {
+      "id": "gal-3",
+      "title": "Laporan & Kalender",
+      "caption": "Lacak pengeluaran bulanan dalam format kalender & PDF.",
+      "imageUrl": "",
+      "accent": "butterYellow"
+    }
+  ],
+  "telegram": {
+    "mainBotUsername": "@IANFintechBot",
+    "mainBotUrl": "https://t.me/IANFintechBot",
+    "notifyBotUsername": "@IANFintechNotifyBot",
+    "ctaText": "Buka Telegram Bot",
+    "sectionTitle": "Dua bot terpisah biar nggak tabrakan",
+    "sectionDesc": "Bot utama fokus nyatat transaksi harian kamu, sedangkan bot notifikasi khusus nampung laporan bug & saran dari pengunjung website."
+  },
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "Apakah IAN Fintech gratis dipakai?",
+      "answer": "Iya, versi web dan Android APK bisa dipakai gratis. Fitur AI dan sinkronisasi Telegram bisa diatur langsung dari menu pengaturan.",
+      "visible": true
+    },
+    {
+      "id": "faq-2",
+      "question": "Aman nggak kirim saran lewat Kotak Saran?",
+      "answer": "Aman banget. Semua pesan dikirim lewat backend Cloudflare Worker — nggak ada token bot atau kunci rahasia yang ditaruh di kode halaman depan.",
+      "visible": true
+    },
+    {
+      "id": "faq-3",
+      "question": "Bisa backup data kalau ganti HP?",
+      "answer": "Bisa. Kamu tinggal ekspor backup JSON dari aplikasi, lalu restore di perangkat baru.",
+      "visible": true
+    }
+  ],
+  "feedbackForm": {
+    "enabled": true,
+    "title": "Ada ide, bug, atau masukan?",
+    "subtitle": "Tulis santai aja di bawah. Pesanmu langsung masuk ke Kotak Saran admin dan notif ke @IANFintechNotifyBot.",
+    "categories": [
+      "Saran Fitur",
+      "Laporan Bug",
+      "Kritik & Masukan",
+      "Tanya Umum"
+    ],
+    "submitLabel": "Kirim Masukan",
+    "successMessage": "Makasih ya! Pesan kamu udah masuk ke kotak saran dan langsung diteruskan ke tim."
+  },
+  "links": {
+    "apkDownload": "https://github.com/y4nnluweh-prog/IAN-Finance-apk/releases",
+    "githubRepo": "https://github.com/y4nnluweh-prog/website-ianfinance",
+    "liveDemo": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
+    "telegramMain": "https://t.me/IANFintechBot",
+    "ownerTelegram": "https://t.me/ianabcd"
+  },
+  "seo": {
+    "pageTitle": "IAN Fintech — Aplikasi Keuangan Pribadi & Scan Struk AI",
+    "metaDescription": "Kelola pemasukan, pengeluaran, tabungan, dan struk belanja otomatis dengan Gemini AI & Telegram Bot.",
+    "ogImageUrl": "./assets/icons/mascot-notebook.svg",
+    "robots": "index, follow"
+  },
+  "behavior": {
+    "maintenanceMode": false,
+    "maintenanceMessage": "Lagi beres-beres bentar ya, balik beberapa menit lagi.",
+    "enableAutoSync": true,
+    "syncCacheMinutes": 5,
+    "enableFloatingCta": false,
+    "enableFloatingFeedback": false,
+    "enableAnimations": true,
+    "showBetaBadges": true,
+    "dateFormat": "DD/MM/YYYY",
+    "timezone": "Asia/Jakarta",
+    "currency": "IDR"
+  }
+}
