@@ -5,9 +5,9 @@
     "siteUrl": "https://y4nnluweh-prog.github.io/website-ianfinance/",
     "appDemoUrl": "https://y4nnluweh-prog.github.io/IAN-Finance-apk/",
     "repo": "y4nnluweh-prog/website-ianfinance",
-    "version": 2,
+    "version": 3,
     "status": "published",
-    "updatedAt": "2026-12-25T07:50:22.013Z",
+    "updatedAt": "2026-12-25T08:10:04.539Z",
     "updatedBy": "Ian (Owner)"
   },
   "brand": {
@@ -15,7 +15,7 @@
     "shortName": "IAN Finance",
     "tagline": "Catat duit harian jadi ringan, rapi, dan nggak bikin pusing.",
     "description": "Aplikasi keuangan pribadi berbasis web & Android APK dengan scan struk Gemini AI, sinkronisasi Telegram Bot, backup JSON, dan keamanan PIN + sidik jari.",
-    "logoUrl": "./assets/icons/logo-ian-fintech.svg",
+    "logoUrl": "https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/media/branding/1798185906601-1798045393209.jpg",
     "faviconUrl": "./assets/icons/favicon.svg",
     "badgeText": "v5.0 • Liquid Glass Edition",
     "ownerHandle": "@ianabcd",
@@ -55,38 +55,38 @@
     "items": [
       {
         "id": "nav-fitur",
-        "label": "Fitur",
         "href": "#fitur",
-        "visible": true,
-        "order": 1
+        "label": "Fitur",
+        "order": 1,
+        "visible": true
       },
       {
         "id": "nav-demo",
-        "label": "Live Demo",
         "href": "#demo",
-        "visible": true,
-        "order": 2
+        "label": "Live Demo",
+        "order": 2,
+        "visible": true
       },
       {
         "id": "nav-galeri",
-        "label": "Tampilan",
         "href": "#galeri",
-        "visible": true,
-        "order": 3
+        "label": "Tampilan",
+        "order": 3,
+        "visible": true
       },
       {
         "id": "nav-faq",
-        "label": "FAQ",
         "href": "#faq",
-        "visible": true,
-        "order": 4
+        "label": "FAQ",
+        "order": 4,
+        "visible": true
       },
       {
         "id": "nav-saran",
-        "label": "Kotak Saran",
         "href": "#kotak-saran",
-        "visible": true,
-        "order": 5
+        "label": "Kotak Saran",
+        "order": 5,
+        "visible": true
       }
     ]
   },
@@ -95,64 +95,64 @@
       "id": "hero",
       "type": "hero",
       "label": "Hero Utama",
-      "visible": true,
-      "order": 1
+      "order": 1,
+      "visible": true
     },
     {
       "id": "stats",
       "type": "stats",
       "label": "Statistik Ringkas",
-      "visible": true,
-      "order": 2
+      "order": 2,
+      "visible": true
     },
     {
       "id": "features",
       "type": "features",
       "label": "Fitur Unggulan",
-      "visible": true,
-      "order": 3
+      "order": 3,
+      "visible": true
     },
     {
       "id": "demo",
       "type": "demo",
       "label": "iPhone Live Demo",
-      "visible": true,
-      "order": 4
+      "order": 4,
+      "visible": true
     },
     {
       "id": "gallery",
       "type": "gallery",
       "label": "Galeri Layar",
-      "visible": true,
-      "order": 5
+      "order": 5,
+      "visible": true
     },
     {
       "id": "telegram",
       "type": "telegram",
       "label": "Integrasi Telegram Bot",
-      "visible": true,
-      "order": 6
+      "order": 6,
+      "visible": true
     },
     {
       "id": "faq",
       "type": "faq",
       "label": "Tanya Jawab (FAQ)",
-      "visible": true,
-      "order": 7
+      "order": 7,
+      "visible": true
     },
     {
       "id": "feedback",
       "type": "feedback",
       "label": "Kotak Saran",
-      "visible": true,
-      "order": 8
+      "order": 8,
+      "visible": true
     },
     {
       "id": "footer",
       "type": "footer",
       "label": "Footer",
-      "visible": true,
-      "order": 9
+      "order": 9,
+      "visible": true
     }
   ],
   "hero": {
@@ -170,65 +170,65 @@
   "stats": [
     {
       "id": "stat-1",
-      "value": "100%",
+      "color": "mint",
       "label": "Kontrol Data di Kamu",
-      "color": "mint"
+      "value": "100%"
     },
     {
       "id": "stat-2",
-      "value": "2 Bot",
+      "color": "babyBlue",
       "label": "Catat & Notif Terpisah",
-      "color": "babyBlue"
+      "value": "2 Bot"
     },
     {
       "id": "stat-3",
-      "value": "AI Scan",
+      "color": "butterYellow",
       "label": "Struk Auto-Kategori",
-      "color": "butterYellow"
+      "value": "AI Scan"
     },
     {
       "id": "stat-4",
-      "value": "6-Digit",
+      "color": "softLavender",
       "label": "PIN + Biometrik",
-      "color": "softLavender"
+      "value": "6-Digit"
     }
   ],
   "features": [
     {
       "id": "feat-ai",
       "icon": "sparkles",
-      "title": "Scan Struk Otomatis (Gemini AI)",
-      "description": "Cukup jepret nota belanja, nominal dan kategori langsung keisi rapi tanpa ngetik satu-satu.",
       "badge": "AI",
+      "title": "Scan Struk Otomatis (Gemini AI)",
       "accent": "mint",
-      "visible": true
+      "visible": true,
+      "description": "Cukup jepret nota belanja, nominal dan kategori langsung keisi rapi tanpa ngetik satu-satu."
     },
     {
       "id": "feat-tg",
       "icon": "send",
-      "title": "Telegram Ai Sync",
-      "description": "Lagi di jalan? Tinggal kirim chat singkat ke @IANFintechBot, transaksi langsung sinkron ke aplikasi.",
       "badge": "Bot",
+      "title": "Telegram Ai Sync",
       "accent": "babyBlue",
-      "visible": true
+      "visible": true,
+      "description": "Lagi di jalan? Tinggal kirim chat singkat ke @IANFintechBot, transaksi langsung sinkron ke aplikasi."
     },
     {
       "id": "feat-sec",
       "icon": "shield",
-      "title": "PIN 6 Digit & Sidik Jari",
-      "description": "Catatan duit pribadi tetap aman pakai kunci ganda PIN + biometrik langsung di perangkat.",
       "badge": "Aman",
+      "title": "PIN 6 Digit & Sidik Jari",
       "accent": "softLavender",
-      "visible": true
+      "visible": true,
+      "description": "Catatan duit pribadi tetap aman pakai kunci ganda PIN + biometrik langsung di perangkat."
     },
     {
       "id": "feat-backup",
       "icon": "database",
-      "title": "Backup & Restore JSON",
-      "description": "Pindah HP? Ekspor data sekali klik jadi file JSON dan balikin kapan aja tanpa kehilangan histori.",
       "badge": "Offline",
+      "title": "Backup & Restore JSON",
       "accent": "butterYellow",
-      "visible": true
+      "visible": true,
+      "description": "Pindah HP? Ekspor data sekali klik jadi file JSON dan balikin kapan aja tanpa kehilangan histori."
     }
   ],
   "demo": {
@@ -242,23 +242,23 @@
     {
       "id": "gal-1",
       "title": "Ringkasan Saldo",
+      "accent": "mint",
       "caption": "Tampilan utama yang bersih dengan progres budget harian.",
-      "imageUrl": "",
-      "accent": "mint"
+      "imageUrl": ""
     },
     {
       "id": "gal-2",
       "title": "Catat via Telegram",
+      "accent": "babyBlue",
       "caption": "Kirim teks atau foto struk langsung dari chat.",
-      "imageUrl": "",
-      "accent": "babyBlue"
+      "imageUrl": ""
     },
     {
       "id": "gal-3",
       "title": "Laporan & Kalender",
+      "accent": "butterYellow",
       "caption": "Lacak pengeluaran bulanan dalam format kalender & PDF.",
-      "imageUrl": "",
-      "accent": "butterYellow"
+      "imageUrl": ""
     }
   ],
   "telegram": {
@@ -272,21 +272,21 @@
   "faq": [
     {
       "id": "faq-1",
-      "question": "Apakah IAN Fintech gratis dipakai?",
       "answer": "Iya, versi web dan Android APK bisa dipakai gratis. Fitur AI dan sinkronisasi Telegram bisa diatur langsung dari menu pengaturan.",
-      "visible": true
+      "visible": true,
+      "question": "Apakah IAN Fintech gratis dipakai?"
     },
     {
       "id": "faq-2",
-      "question": "Aman nggak kirim saran lewat Kotak Saran?",
       "answer": "Aman banget. Semua pesan dikirim lewat backend Cloudflare Worker — nggak ada token bot atau kunci rahasia yang ditaruh di kode halaman depan.",
-      "visible": true
+      "visible": true,
+      "question": "Aman nggak kirim saran lewat Kotak Saran?"
     },
     {
       "id": "faq-3",
-      "question": "Bisa backup data kalau ganti HP?",
       "answer": "Bisa. Kamu tinggal ekspor backup JSON dari aplikasi, lalu restore di perangkat baru.",
-      "visible": true
+      "visible": true,
+      "question": "Bisa backup data kalau ganti HP?"
     }
   ],
   "feedbackForm": {
