@@ -41,8 +41,8 @@
   },
   "meta": {
     "status": "published",
-    "version": 12,
-    "updatedAt": "2026-12-25T12:02:42.552Z",
+    "version": 13,
+    "updatedAt": "2026-12-25T12:07:01.237Z",
     "updatedBy": "ianabcd05"
   },
   "stats": [
@@ -101,7 +101,7 @@
   },
   "branding": {
     "name": "IAN Fintech",
-    "logoUrl": "https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/media/branding/1798194264579-1798045393209.jpg",
+    "logoUrl": "https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/media/icons/1798200413279-1798045393209.jpg",
     "repoUrl": "https://github.com/y4nnluweh-prog/website-ianfinance",
     "tagline": "Catat duit harian jadi gampang, rapi, dan anti ribet.",
     "botHandle": "@IANFintechBot",
