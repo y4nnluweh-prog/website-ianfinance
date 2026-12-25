@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      deploy_note:
+        description: "Catatan deploy dari Admin Control Panel"
+        required: false
+        default: "Manual publish dari IAN Fintech Master Control Panel"
 
 permissions:
   contents: read
@@ -15,23 +20,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sanity check (blokir deploy jika ada file .env atau token nyasar)
+        shell: bash
+        run: |
+          if find . -maxdepth 3 -name ".env*" -not -name "*.example*" | grep -q .; then
+            echo "::error::Ditemukan file .env di repository! Hapus dulu sebelum deploy."
+            exit 1
+          fi
+          echo "OK: tidak ada file .env lokal."
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    needs: build
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
