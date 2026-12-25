@@ -104,11 +104,10 @@
     const mascotUrl = pickFirstUrl(
       branding.mascotUrl,
       branding.mascot_url,
-      hero.mascotUrl,
-      logoUrl
+      hero.mascotUrl
     );
     const brandName = String(
-      branding.brandName || branding.siteName || cfg.siteName || 'IAN Fintech'
+      branding.name || branding.brandName || branding.siteName || cfg.siteName || 'IAN Fintech'
     ).trim();
 
     if (logoUrl) {
@@ -118,6 +117,7 @@
         '.site-logo',
         '.logo-badge',
         '.brand-mark',
+        '[data-ian-logo]',
         '[data-cms-logo-slot]',
         'a.brand .logo',
         'header .logo'
@@ -162,13 +162,15 @@
       const badgeEl = document.querySelector('[data-cms-hero-badge]');
       if (badgeEl) badgeEl.textContent = hero.badge.trim();
     }
-    if (hero.title && typeof hero.title === 'string') {
+    const heroTitle = hero.headline || hero.title;
+    if (heroTitle && typeof heroTitle === 'string') {
       const titleEl = document.querySelector('[data-cms-hero-title]');
-      if (titleEl) titleEl.textContent = hero.title.trim();
+      if (titleEl) titleEl.textContent = heroTitle.trim();
     }
-    if (hero.subtitle && typeof hero.subtitle === 'string') {
+    const heroSub = hero.subheadline || hero.subtitle;
+    if (heroSub && typeof heroSub === 'string') {
       const subEl = document.querySelector('[data-cms-hero-subtitle]');
-      if (subEl) subEl.textContent = hero.subtitle.trim();
+      if (subEl) subEl.textContent = heroSub.trim();
     }
   };
 
