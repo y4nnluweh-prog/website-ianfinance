@@ -454,7 +454,19 @@
     });
   });
 
-  // Kotak Saran -> Cloudflare Worker Proxy -> @IANFintechNotifyBot (TANPA menyimpan token di frontend)
+  // Kotak Saran -> ian-fintech-admin-api (/api/public/feedback) -> Supabase + @IANFintechNotifyBot
+  const FEEDBACK_ENDPOINT = 'https://ian-fintech-admin-api.y4nnluweh.workers.dev/api/public/feedback';
+  const mapFeedbackCategory = (raw) => {
+    const value = String(raw || '').trim();
+    const valid = ['Saran Fitur', 'Laporan Bug', 'Kritik & Masukan', 'Tanya Umum'];
+    if (valid.includes(value)) return value;
+    const lower = value.toLowerCase();
+    if (lower.includes('bug') || lower.includes('error') || lower.includes('kendala')) return 'Laporan Bug';
+    if (lower.includes('fitur') || lower.includes('feat')) return 'Saran Fitur';
+    if (lower.includes('kritik') || lower.includes('saran') || lower.includes('masukan')) return 'Kritik & Masukan';
+    return 'Tanya Umum';
+  };
+
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const sendFeedbackBtn = document.getElementById('sendFeedbackBtn');
@@ -468,8 +480,10 @@
 
       const formData = new FormData(contactForm);
       const name = String(formData.get('name') || '').trim();
-      const topic = String(formData.get('topic') || '').trim();
+      const contact = String(formData.get('contact') || '').trim();
+      const topic = String(formData.get('topic') || formData.get('category') || '').trim();
       const message = String(formData.get('message') || '').trim();
+      const websiteHp = String(formData.get('websiteHp') || '').trim();
 
       if (!topic) {
         formStatus.className = 'form-status is-err';
@@ -481,41 +495,28 @@
         formStatus.textContent = 'Tulis pesanmu dulu sebelum menekan kirim.';
         return;
       }
-
-      const sentAt = new Date().toLocaleString('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-
-      const formattedText =
-        `LAPORAN KOTAK SARAN IAN FINTECH\n\n` +
-        `Kategori: ${topic}\n` +
-        (name ? `Nama: ${name}\n` : '') +
-        `\nPesan:\n${message}\n\n` +
-        `Sumber:\nWebsite IAN Fintech\n\n` +
-        `Waktu:\n${sentAt} WIB`;
+      if (message.length < 3) {
+        formStatus.className = 'form-status is-err';
+        formStatus.textContent = 'Pesan terlalu pendek, minimal 3 karakter ya.';
+        return;
+      }
 
       const payload = {
-        name: name || null,
-        topic,
+        name: name || 'Anonim',
+        contact,
+        category: mapFeedbackCategory(topic),
         message,
-        formattedText,
-        source: 'https://y4nnluweh-prog.github.io/website-ianfinance/',
-        sentAt: `${sentAt} WIB`,
+        pageUrl: window.location.href || 'https://y4nnluweh-prog.github.io/website-ianfinance/',
+        websiteHp,
       };
 
-      const endpoint = contactForm.dataset.endpoint || '';
       isSubmitting = true;
       if (sendFeedbackBtn) {
         sendFeedbackBtn.disabled = true;
         sendFeedbackBtn.textContent = 'Mengirim...';
       }
       formStatus.className = 'form-status';
-      formStatus.textContent = 'Sedang mengirim pesan ke @IANFintechNotifyBot...';
+      formStatus.textContent = 'Sedang mengirim pesan ke server & @IANFintechNotifyBot...';
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
@@ -524,35 +525,48 @@
         if (!navigator.onLine) {
           throw new Error('offline');
         }
-        const res = await fetch(endpoint, {
+        const res = await fetch(FEEDBACK_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           signal: controller.signal,
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
 
+        let result = null;
         const responseType = res.headers.get('content-type') || '';
         if (responseType.includes('application/json')) {
-          const result = await res.json();
-          if (result && (result.ok === false || result.success === false || result.error)) {
-            throw new Error('worker-reported-failure');
-          }
+          result = await res.json().catch(() => null);
+        }
+
+        if (!res.ok) {
+          const errMsg = result && typeof result.error === 'string' ? result.error : `HTTP ${res.status}`;
+          const err = new Error(errMsg);
+          err.isServerError = true;
+          throw err;
+        }
+
+        if (result && (result.ok === false || result.success === false || result.error)) {
+          const errMsg = typeof result.error === 'string' ? result.error : 'Pengiriman ditolak server.';
+          const err = new Error(errMsg);
+          err.isServerError = true;
+          throw err;
         }
 
         formStatus.className = 'form-status is-ok';
-        formStatus.textContent = 'Permintaan saran berhasil diterima server. Terima kasih atas masukannya.';
+        if (result && result.telegramNotified === false) {
+          formStatus.textContent = 'Saran berhasil tersimpan di Kotak Saran Admin. Terima kasih atas masukannya.';
+        } else {
+          formStatus.textContent = 'Saran berhasil dikirim ke Kotak Saran & @IANFintechNotifyBot. Terima kasih atas masukannya.';
+        }
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status is-err';
         if (err && err.message === 'offline') {
           formStatus.textContent = 'Koneksi internet terputus. Cek jaringanmu lalu coba kirim lagi.';
-        } else if (err && err.message === 'worker-reported-failure') {
-          formStatus.textContent = 'Server menerima permintaan, tetapi melaporkan pengiriman gagal. Silakan coba lagi nanti.';
         } else if (err && err.name === 'AbortError') {
           formStatus.textContent = 'Permintaan terlalu lama. Coba kirim ulang sebentar lagi.';
+        } else if (err && err.isServerError && err.message) {
+          formStatus.textContent = err.message;
         } else {
           formStatus.textContent = 'Pesan belum berhasil dikirim karena server kotak saran belum merespons. Coba lagi nanti.';
         }
