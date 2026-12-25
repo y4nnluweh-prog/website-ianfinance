@@ -57,6 +57,106 @@ const NAV_ITEMS = [
   { id: "settings", label: "Pengaturan", short: "Setting", icon: "cog", group: "Sistem" },
 ];
 
+const ALLOWED_ID_TZ = new Set([
+  "Asia/Jakarta",
+  "Asia/Pontianak",
+  "Asia/Makassar",
+  "Asia/Ujung_Pandang",
+  "Asia/Jayapura",
+]);
+
+let homeClockTimer = null;
+let lastHomeSec = "";
+
+function resolveIndonesianTimeZone() {
+  try {
+    const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (localTz && ALLOWED_ID_TZ.has(localTz)) return localTz;
+  } catch {}
+  return "Asia/Jakarta";
+}
+
+function getGreetingByHour(hour) {
+  if (hour >= 4 && hour < 11) return "Selamat Pagi";
+  if (hour >= 11 && hour < 15) return "Selamat Siang";
+  if (hour >= 15 && hour < 18) return "Selamat Sore";
+  return "Selamat Malam";
+}
+
+const HOME_TZ = resolveIndonesianTimeZone();
+const HOME_TIME_FMT = new Intl.DateTimeFormat("en-GB", {
+  timeZone: HOME_TZ,
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+const HOME_DATE_FMT = new Intl.DateTimeFormat("id-ID", {
+  timeZone: HOME_TZ,
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+function getHomeTimeSnapshot() {
+  const now = new Date();
+  const tParts = HOME_TIME_FMT.formatToParts(now);
+  const getT = (type) => tParts.find((p) => p.type === type)?.value || "00";
+  const hh = getT("hour");
+  const mm = getT("minute");
+  const ss = getT("second");
+  const greeting = getGreetingByHour(Number(hh));
+
+  const dParts = HOME_DATE_FMT.formatToParts(now);
+  const getD = (type) => dParts.find((p) => p.type === type)?.value || "";
+  const weekday = getD("weekday").replace(/\./g, "").toUpperCase();
+  const day = getD("day");
+  const monthYear = `${getD("month").replace(/\./g, "")} ${getD("year")}`;
+
+  return { hh, mm, ss, greeting, weekday, day, monthYear };
+}
+
+function updateHomeHeroClockDOM(container) {
+  const root = container || document;
+  const greetingEl = root.querySelector("#homeGreeting") || document.getElementById("homeGreeting");
+  const clkH = root.querySelector("#clkH") || document.getElementById("clkH");
+  const clkM = root.querySelector("#clkM") || document.getElementById("clkM");
+  const clkS = root.querySelector("#clkS") || document.getElementById("clkS");
+  const calWeekday = root.querySelector("#calWeekday") || document.getElementById("calWeekday");
+  const calDay = root.querySelector("#calDay") || document.getElementById("calDay");
+  const calMonthYear = root.querySelector("#calMonthYear") || document.getElementById("calMonthYear");
+
+  if (!greetingEl && !clkH && !calDay) return;
+
+  const snap = getHomeTimeSnapshot();
+  const displayName = state.user?.displayName || state.user?.name || state.user?.username || "Ian";
+
+  if (greetingEl) greetingEl.textContent = `${snap.greeting}, ${displayName}!`;
+  if (clkH) clkH.textContent = snap.hh;
+  if (clkM) clkM.textContent = snap.mm;
+  if (clkS && snap.ss !== lastHomeSec) {
+    lastHomeSec = snap.ss;
+    clkS.textContent = snap.ss;
+    clkS.classList.remove("is-tick");
+    void clkS.offsetWidth;
+    clkS.classList.add("is-tick");
+  }
+  if (calWeekday) calWeekday.textContent = snap.weekday;
+  if (calDay) calDay.textContent = snap.day;
+  if (calMonthYear) calMonthYear.textContent = snap.monthYear;
+}
+
+function startHomeClockLoop() {
+  if (homeClockTimer) clearInterval(homeClockTimer);
+  lastHomeSec = "";
+  updateHomeHeroClockDOM(document);
+  homeClockTimer = setInterval(() => {
+    if (state.currentTab !== "dashboard") return;
+    updateHomeHeroClockDOM(document);
+  }, 1000);
+}
+
 const state = {
   user: getStoredUser(),
   currentTab: "dashboard",
@@ -249,21 +349,51 @@ function renderDashboard(container) {
   const configuredCount = ints.filter((b) => b.configured).length;
   const diffs = flattenDiff(state.publishedConfig || {}, state.draftConfig || {}).length;
   const audit = ov.recentAudit || [];
+  const snap = getHomeTimeSnapshot();
+  const displayName = state.user?.displayName || state.user?.name || state.user?.username || "Ian";
+
+  // Sembunyikan duplikat widget statis di admin.html jika ada
+  const staticHero = document.getElementById("home-hero-widget");
+  if (staticHero) staticHero.style.display = "none";
 
   container.innerHTML = `
-    <div class="glass-neo card" style="background:linear-gradient(135deg,rgba(209,250,229,0.85),rgba(224,242,254,0.85),rgba(254,249,195,0.75));">
-      <div class="between">
-        <div>
-          <span class="pill pill-butter">Halo, ${esc(state.user?.displayName || state.user?.name || state.user?.username || "Owner")} 👋</span>
-          <h2 style="margin:10px 0 4px;font-size:21px;font-weight:900;letter-spacing:-0.02em;">Semua kontrol website ada di satu tempat.</h2>
-          <p class="muted" style="margin:0;">Target live: <strong>y4nnluweh-prog.github.io/website-ianfinance/</strong></p>
-        </div>
-        <div class="row">
+    <section class="home-hero-glass" aria-label="Beranda Admin Panel">
+      <div class="home-hero-copy">
+        <span class="pill pill-butter" style="margin-bottom:8px;display:inline-flex;">Pusat Kendali Utama • v5.0</span>
+        <h2 class="home-greeting" id="homeGreeting">${esc(snap.greeting)}, ${esc(displayName)}!</h2>
+        <p class="home-desc">
+          Ini adalah <strong>Master Control Panel IAN Fintech</strong> untuk mengatur isi website,
+          ganti logo dan tampilan lewat Visual Editor, kelola media R2, pantau Kotak Saran,
+          sampai sinkronisasi dan publish ke <strong>y4nnluweh-prog.github.io/website-ianfinance/</strong>.
+        </p>
+        <div class="row mt-12">
           <button class="btn btn-mint" id="dash-go-visual">Buka Visual Editor</button>
           <button class="btn btn-blue" id="dash-refresh">Cek Server</button>
         </div>
       </div>
-    </div>
+
+      <div class="home-hero-widgets">
+        <div class="ios-clock-widget" aria-label="Jam saat ini">
+          <div class="ios-clock-digits" id="homeClock" aria-live="off">
+            <span class="clk-part" id="clkH">${esc(snap.hh)}</span>
+            <span class="clk-colon" aria-hidden="true">:</span>
+            <span class="clk-part" id="clkM">${esc(snap.mm)}</span>
+            <span class="clk-colon" aria-hidden="true">:</span>
+            <span class="clk-sec-wrap">
+              <span class="clk-part clk-sec" id="clkS">${esc(snap.ss)}</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="ios-cal-widget" aria-label="Kalender hari ini">
+          <div class="ios-cal-head" id="calWeekday">${esc(snap.weekday)}</div>
+          <div class="ios-cal-body">
+            <div class="ios-cal-day" id="calDay">${esc(snap.day)}</div>
+            <div class="ios-cal-meta" id="calMonthYear">${esc(snap.monthYear)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="grid-4 mt-12">
       <div class="glass kpi-card"><div class="kpi-label">Tiket Saran Baru</div><div class="kpi-value">${counts.ticketsNew ?? 0}</div><div class="kpi-foot">Total ${counts.ticketsTotal ?? 0} pesan</div></div>
@@ -304,6 +434,8 @@ function renderDashboard(container) {
       </div>
     </div>
   `;
+
+  startHomeClockLoop();
 
   container.querySelector("#dash-go-visual").addEventListener("click", () => navigate("visual"));
   container.querySelector("#dash-refresh").addEventListener("click", async () => {
@@ -482,6 +614,10 @@ function showAppShell() {
 }
 
 function showAuthScreen() {
+  if (homeClockTimer) {
+    clearInterval(homeClockTimer);
+    homeClockTimer = null;
+  }
   document.getElementById("app-shell").classList.add("hidden");
   document.getElementById("auth-screen").classList.remove("hidden");
   document.getElementById("login-api-base").value = getApiBase();
